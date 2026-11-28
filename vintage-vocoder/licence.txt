@@ -1,12 +1,13 @@
 # Vintage Vocoder End User Licence Agreement
 
-**Revision: 2026-10-30**
+Revision: 2026-11-28
 
 ## The short version
 
-Vintage Vocoder is free for personal and commercial use. You do not need to
-buy, install or license TayPE to use it. There is no trial period or paid
-licence tier for Vintage Vocoder.
+Vintage Vocoder is free for personal and commercial use. That includes Vintage
+Vocoder FX and its MIDI companion, Vintage Vocoder Sender for MPC. You do not
+need to buy, install or license TayPE to use it. There is no trial period or
+paid licence tier for Vintage Vocoder.
 
 You may use it to make records, mixes, demos, edits and other audio works,
 including monetised releases, paid client work and work for studios, businesses,
@@ -17,8 +18,9 @@ exports.
 
 ## Full EULA
 
-This agreement covers Vintage Vocoder FX distributed by Ruminant Audio Works.
-By installing, opening or using Vintage Vocoder, you accept this agreement.
+This agreement covers Vintage Vocoder as distributed by Ruminant Audio Works,
+including Vintage Vocoder FX and Vintage Vocoder Sender for MPC. By installing,
+opening or using either component, you accept this agreement.
 
 ## What you can do
 

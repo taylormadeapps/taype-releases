@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="/assets/analytics-consent.css">
+<link rel="stylesheet" href="/assets/youtube-embed.css">
 <script defer src="/assets/analytics-consent.js"></script>
+<script defer src="/assets/youtube-embed.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Made in Taype - Works made in TayPE</title>
 <meta name="description" content="Works made in TayPE, including Wudeva by The Rugged and Shanti by FAAFOE.">
@@ -176,15 +178,15 @@ h1 {
     align-items: center;
 }
 
-.record picture,
-.record img {
+.record-header picture,
+.record-header img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 4px;
 }
 
-.record img {
+.record-header img {
     border: 1px solid var(--border);
 }
 
@@ -218,22 +220,9 @@ h1 {
     font-weight: 700;
 }
 
-.record-video {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.record-video iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+.record-video-link {
+    margin-top: 0.75rem;
+    font-weight: 700;
 }
 
 footer {
@@ -353,8 +342,8 @@ footer {
         overflow-wrap: break-word;
     }
 
-    .record picture,
-    .record img {
+    .record-header picture,
+    .record-header img {
         max-width: 220px;
     }
 
@@ -408,9 +397,15 @@ footer {
                 </div>
             </div>
         </div>
-        <div class="record-video">
-            <iframe src="https://www.youtube-nocookie.com/embed/xz0eMapY_00" title="Wudeva by The Rugged" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="record-video youtube-player" data-youtube-player>
+            <img class="youtube-preview" src="/assets/img/made-in-taype/wudeva-720.webp" alt="" loading="lazy" decoding="async">
+            <button class="youtube-load" type="button" aria-describedby="wudeva-video-notice" data-youtube-load data-youtube-copy="load-video" hidden></button>
+            <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/xz0eMapY_00" title="Wudeva by The Rugged" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </template>
         </div>
+        <p id="wudeva-video-notice" class="youtube-notice" data-youtube-copy="video-notice"></p>
+        <p class="record-video-link"><a href="https://www.youtube.com/watch?v=xz0eMapY_00" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
     </article>
 
     <article class="record" id="shanti" aria-labelledby="shanti-title">
@@ -448,7 +443,7 @@ footer {
         <a href="/site-data/">Cookie Policy</a>
     </div>
     <p class="footer-copy">
-        &copy; 2026 <a href="/ruminant-audio-works/">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
+        &copy; 2026 <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
     </p>
 </footer>
 </body>

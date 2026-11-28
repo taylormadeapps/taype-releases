@@ -141,9 +141,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Drop me a line if our prices are out of reach, you’d like to discuss another way to pay, or you want to upgrade from Personal to Commercial.",
-            "pricing-cadence-note": "Major versions (Eras) are typically released at a yearly cadence.\n\nThe latest Era receives new features. The previous Era stays in Long Term Support (LTS), with maintenance and bug-fix releases.\n\nYour licence includes the current Era and the next, usually giving you 2 years of feature updates and 3 years of maintenance coverage.\n\nOn renewal, existing users receive a significant discount when moving from any previous version.",
+            "pricing-cadence-note": "Major versions (Eras) are typically released at a yearly cadence.\n\nThe latest Era receives new features. The previous Era stays in Long Term Support (LTS), with maintenance and bug-fix releases.\n\nYour licence includes the current Era and the next, usually giving you 2 years of feature updates and 3 years of maintenance coverage.\n\nExisting users receive a significant discount on an optional paid upgrade from any previous version.",
             "pricing-ownership-note": "Your licensed Eras remain yours. They do not stop working when support coverage ends.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Load playlist",
+            "tape-sessions-notice": "Loading the playlist connects to YouTube. Google may use cookies and browser storage when you use the player.",
             "tape-sessions-youtube": "Watch on YouTube →",
 
             "download-heading": "Let's Roll",
@@ -363,9 +365,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "価格が予算に合わない方、別のお支払い方法について相談したい方、個人ライセンスから商用ライセンスへアップグレードしたい方は、お気軽にご連絡ください。",
-            "pricing-cadence-note": "メジャーバージョン（Eras）は通常、年1回のペースでリリースされます。\n\n最新の Era には新機能が追加されます。ひとつ前の Era は Long Term Support (LTS) として、メンテナンスとバグ修正リリースを継続します。\n\nライセンスには現在の Era と次の Era が含まれ、通常は2年分の機能アップデートと3年分のメンテナンス範囲になります。\n\n更新時には、既存ユーザーはどの旧バージョンからでも大幅な割引で移行できます。",
+            "pricing-cadence-note": "メジャーバージョン（Eras）は通常、年1回のペースでリリースされます。\n\n最新の Era には新機能が追加されます。ひとつ前の Era は Long Term Support (LTS) として、メンテナンスとバグ修正リリースを継続します。\n\nライセンスには現在の Era と次の Era が含まれ、通常は2年分の機能アップデートと3年分のメンテナンス範囲になります。\n\n既存ユーザーは、どの旧バージョンからでも、希望に応じて有料でアップグレードする際に大幅な割引を受けられます。",
             "pricing-ownership-note": "ライセンス済みの Era はあなたのものとして残ります。サポート期間が終了しても動作しなくなることはありません。",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "再生リストを読み込む",
+            "tape-sessions-notice": "再生リストを読み込むと YouTube に接続します。プレーヤーの使用時に Google が Cookie やブラウザのストレージを使用する場合があります。",
             "tape-sessions-youtube": "YouTubeで見る →",
 
             "download-heading": "さあ始めよう",
@@ -568,9 +572,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Écrivez-moi si nos tarifs sont hors de votre portée, si vous souhaitez discuter d’un autre mode de paiement ou si vous souhaitez passer de Personnel à Commercial.",
-            "pricing-cadence-note": "Les versions majeures (Eras) sont généralement publiées à cadence annuelle.\n\nLa dernière Era reçoit de nouvelles fonctionnalités. L’Era précédente reste en Long Term Support (LTS), avec des versions de maintenance et de correction de bugs.\n\nVotre licence inclut l’Era actuelle et la suivante, ce qui donne généralement 2 ans de mises à jour de fonctionnalités et 3 ans de couverture de maintenance.\n\nAu renouvellement, les utilisateurs existants bénéficient d’une remise importante pour passer depuis n’importe quelle version précédente.",
+            "pricing-cadence-note": "Les versions majeures (Eras) sont généralement publiées à cadence annuelle.\n\nLa dernière Era reçoit de nouvelles fonctionnalités. L’Era précédente reste en Long Term Support (LTS), avec des versions de maintenance et de correction de bugs.\n\nVotre licence inclut l’Era actuelle et la suivante, ce qui donne généralement 2 ans de mises à jour de fonctionnalités et 3 ans de couverture de maintenance.\n\nLes utilisateurs actuels bénéficient d’une remise importante s’ils choisissent une mise à niveau payante depuis une version antérieure, quelle qu’elle soit.",
             "pricing-ownership-note": "Vos Eras sous licence restent à vous. Elles ne cessent pas de fonctionner quand la période de support prend fin.",
             "tape-sessions-heading": "Sessions Tape",
+            "tape-sessions-load": "Charger la playlist",
+            "tape-sessions-notice": "Le chargement de la playlist établit une connexion à YouTube. Google peut utiliser des cookies et le stockage du navigateur lorsque vous utilisez le lecteur.",
             "tape-sessions-youtube": "Regarder sur YouTube →",
 
             "download-heading": "C'est parti",
@@ -773,9 +779,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Schreib mir, wenn unsere Preise dein Budget übersteigen, du über eine andere Zahlungsart sprechen oder von Privat auf Gewerblich wechseln möchtest.",
-            "pricing-cadence-note": "Major-Versionen (Eras) erscheinen typischerweise in einem jährlichen Rhythmus.\n\nDie neueste Era erhält neue Funktionen. Die vorherige Era bleibt im Long Term Support (LTS), mit Wartungs- und Fehlerbehebungs-Releases.\n\nDeine Lizenz umfasst die aktuelle Era und die nächste, normalerweise also 2 Jahre Funktionsupdates und 3 Jahre Wartungsabdeckung.\n\nBei der Verlängerung erhalten bestehende Nutzer einen deutlichen Rabatt beim Wechsel von jeder früheren Version.",
+            "pricing-cadence-note": "Major-Versionen (Eras) erscheinen typischerweise in einem jährlichen Rhythmus.\n\nDie neueste Era erhält neue Funktionen. Die vorherige Era bleibt im Long Term Support (LTS), mit Wartungs- und Fehlerbehebungs-Releases.\n\nDeine Lizenz umfasst die aktuelle Era und die nächste, normalerweise also 2 Jahre Funktionsupdates und 3 Jahre Wartungsabdeckung.\n\nWenn du dich für ein kostenpflichtiges Upgrade entscheidest, erhältst du als bestehender Nutzer einen deutlichen Rabatt, egal von welcher früheren Version du wechselst.",
             "pricing-ownership-note": "Deine lizenzierten Eras bleiben deine. Sie funktionieren weiter, auch wenn der Supportzeitraum endet.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Playlist laden",
+            "tape-sessions-notice": "Beim Laden der Playlist wird eine Verbindung zu YouTube hergestellt. Google kann Cookies und Browserspeicher verwenden, wenn du den Player nutzt.",
             "tape-sessions-youtube": "Auf YouTube ansehen →",
 
             "download-heading": "Los geht's",
@@ -978,9 +986,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Escríbeme si nuestros precios quedan fuera de tu alcance, si quieres hablar de otra forma de pago o si quieres pasar de Personal a Comercial.",
-            "pricing-cadence-note": "Las versiones mayores (Eras) se publican normalmente con cadencia anual.\n\nLa Era más reciente recibe funciones nuevas. La Era anterior permanece en Long Term Support (LTS), con versiones de mantenimiento y corrección de bugs.\n\nTu licencia incluye la Era actual y la siguiente, normalmente 2 años de actualizaciones de funciones y 3 años de cobertura de mantenimiento.\n\nAl renovar, los usuarios existentes reciben un descuento significativo al pasar desde cualquier versión anterior.",
+            "pricing-cadence-note": "Las versiones mayores (Eras) se publican normalmente con cadencia anual.\n\nLa Era más reciente recibe funciones nuevas. La Era anterior permanece en Long Term Support (LTS), con versiones de mantenimiento y corrección de bugs.\n\nTu licencia incluye la Era actual y la siguiente, normalmente 2 años de actualizaciones de funciones y 3 años de cobertura de mantenimiento.\n\nLos usuarios actuales reciben un descuento importante si optan por una actualización de pago desde cualquier versión anterior.",
             "pricing-ownership-note": "Tus Eras con licencia siguen siendo tuyas. No dejan de funcionar cuando termina la cobertura de soporte.",
             "tape-sessions-heading": "Sesiones Tape",
+            "tape-sessions-load": "Cargar la lista de reproducción",
+            "tape-sessions-notice": "Al cargar la lista de reproducción, se establece una conexión con YouTube. Google puede usar cookies y el almacenamiento del navegador cuando utilizas el reproductor.",
             "tape-sessions-youtube": "Ver en YouTube →",
 
             "download-heading": "A grabar",
@@ -1183,9 +1193,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Sendu mér línu ef þú hefur ekki efni á verðinu okkar, vilt ræða aðra greiðsluleið eða vilt uppfæra úr einstaklingsleyfi í atvinnuleyfi.",
-            "pricing-cadence-note": "Stórar útgáfur (Eras) koma venjulega út með árlegri tíðni.\n\nNýjasta Era fær nýja eiginleika. Fyrri Era helst í Long Term Support (LTS), með viðhalds- og villuleiðréttingum.\n\nLeyfið þitt innifelur núverandi Era og þá næstu, yfirleitt 2 ár af eiginleikauppfærslum og 3 ár af viðhaldsumfjöllun.\n\nVið endurnýjun fá núverandi notendur verulegan afslátt þegar þeir færa sig frá hvaða fyrri útgáfu sem er.",
+            "pricing-cadence-note": "Stórar útgáfur (Eras) koma venjulega út með árlegri tíðni.\n\nNýjasta Era fær nýja eiginleika. Fyrri Era helst í Long Term Support (LTS), með viðhalds- og villuleiðréttingum.\n\nLeyfið þitt innifelur núverandi Era og þá næstu, yfirleitt 2 ár af eiginleikauppfærslum og 3 ár af viðhaldsumfjöllun.\n\nNúverandi notendur fá verulegan afslátt ef þeir kjósa að kaupa uppfærslu úr hvaða fyrri útgáfu sem er.",
             "pricing-ownership-note": "Útgáfurnar sem leyfið þitt nær yfir eru áfram þínar. Þær hætta ekki að virka þegar stuðningstímabilinu lýkur.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Hlaða spilunarlista",
+            "tape-sessions-notice": "Þegar þú hleður spilunarlistanum tengist vafrinn YouTube. Google kann að nota vafrakökur og geymslu vafrans þegar þú notar spilarann.",
             "tape-sessions-youtube": "Horfa á YouTube →",
 
             "download-heading": "Til verks",
@@ -1388,9 +1400,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Stuur me een bericht als onze prijzen buiten je budget vallen, je een andere betaalmethode wilt bespreken of je van Persoonlijk naar Commercieel wilt upgraden.",
-            "pricing-cadence-note": "Major-versies (Era's) komen doorgaans uit in een jaarlijks ritme.\n\nDe nieuwste Era krijgt nieuwe functies. De vorige Era blijft in Long Term Support (LTS), met onderhouds- en bugfix-releases.\n\nJe licentie bevat de huidige Era en de volgende, meestal goed voor 2 jaar functie-updates en 3 jaar onderhoudsdekking.\n\nBij verlenging krijgen bestaande gebruikers een flinke korting bij overstap vanaf elke eerdere versie.",
+            "pricing-cadence-note": "Major-versies (Era's) komen doorgaans uit in een jaarlijks ritme.\n\nDe nieuwste Era krijgt nieuwe functies. De vorige Era blijft in Long Term Support (LTS), met onderhouds- en bugfix-releases.\n\nJe licentie bevat de huidige Era en de volgende, meestal goed voor 2 jaar functie-updates en 3 jaar onderhoudsdekking.\n\nBestaande gebruikers krijgen een flinke korting als ze kiezen voor een betaalde upgrade vanaf een eerdere versie, welke dat ook is.",
             "pricing-ownership-note": "Je gelicentieerde Eras blijven van jou. Ze stoppen niet met werken wanneer de ondersteuningsperiode eindigt.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Afspeellijst laden",
+            "tape-sessions-notice": "Als je de afspeellijst laadt, maakt je browser verbinding met YouTube. Google kan cookies en browseropslag gebruiken wanneer je de speler gebruikt.",
             "tape-sessions-youtube": "Bekijk op YouTube →",
 
             "download-heading": "Laten we beginnen",
@@ -1593,9 +1607,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Scrivimi se i nostri prezzi sono fuori dalla tua portata, se vuoi parlare di un altro modo di pagare o se vuoi passare da Personale a Commerciale.",
-            "pricing-cadence-note": "Le versioni principali (Eras) escono tipicamente con cadenza annuale.\n\nL’Era più recente riceve nuove funzionalità. L’Era precedente resta in Long Term Support (LTS), con rilasci di manutenzione e correzione bug.\n\nLa licenza include l’Era corrente e quella successiva, di solito 2 anni di aggiornamenti funzionali e 3 anni di copertura di manutenzione.\n\nAl rinnovo, gli utenti esistenti ricevono uno sconto significativo passando da qualsiasi versione precedente.",
+            "pricing-cadence-note": "Le versioni principali (Eras) escono tipicamente con cadenza annuale.\n\nL’Era più recente riceve nuove funzionalità. L’Era precedente resta in Long Term Support (LTS), con rilasci di manutenzione e correzione bug.\n\nLa licenza include l’Era corrente e quella successiva, di solito 2 anni di aggiornamenti funzionali e 3 anni di copertura di manutenzione.\n\nGli utenti esistenti che scelgono un aggiornamento a pagamento ricevono uno sconto significativo, qualunque sia la versione precedente.",
             "pricing-ownership-note": "Le Eras incluse nella tua licenza restano tue. Non smettono di funzionare quando termina la copertura di supporto.",
             "tape-sessions-heading": "Sessioni Tape",
+            "tape-sessions-load": "Carica la playlist",
+            "tape-sessions-notice": "Il caricamento della playlist avvia una connessione a YouTube. Google può usare cookie e memoria del browser quando usi il lettore.",
             "tape-sessions-youtube": "Guarda su YouTube →",
 
             "download-heading": "Si parte",
@@ -1798,9 +1814,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Napisz do mnie, jeśli nasze ceny przekraczają Twój budżet, chcesz porozmawiać o innej formie płatności lub chcesz przejść z licencji Osobistej na Komercyjną.",
-            "pricing-cadence-note": "Wersje główne (Eras) ukazują się zwykle w rocznej kadencji.\n\nNajnowsza Era otrzymuje nowe funkcje. Poprzednia Era pozostaje w Long Term Support (LTS), z wydaniami konserwacyjnymi i poprawkami błędów.\n\nLicencja obejmuje bieżącą Erę i następną, zwykle dając 2 lata aktualizacji funkcji i 3 lata utrzymania.\n\nPrzy odnowieniu obecni użytkownicy otrzymują znaczącą zniżkę przy przejściu z dowolnej wcześniejszej wersji.",
+            "pricing-cadence-note": "Wersje główne (Eras) ukazują się zwykle w rocznej kadencji.\n\nNajnowsza Era otrzymuje nowe funkcje. Poprzednia Era pozostaje w Long Term Support (LTS), z wydaniami konserwacyjnymi i poprawkami błędów.\n\nLicencja obejmuje bieżącą Erę i następną, zwykle dając 2 lata aktualizacji funkcji i 3 lata utrzymania.\n\nObecni użytkownicy, którzy zdecydują się na płatną aktualizację, otrzymają znaczną zniżkę niezależnie od tego, z której wcześniejszej wersji przechodzą.",
             "pricing-ownership-note": "Ery objęte twoją licencją pozostają twoje. Nie przestają działać po zakończeniu okresu wsparcia.",
             "tape-sessions-heading": "Sesje Tape",
+            "tape-sessions-load": "Wczytaj playlistę",
+            "tape-sessions-notice": "Wczytanie playlisty łączy Cię z YouTube. Podczas korzystania z odtwarzacza Google może używać plików cookie i pamięci przeglądarki.",
             "tape-sessions-youtube": "Obejrzyj na YouTube →",
 
             "download-heading": "Zaczynamy",
@@ -2003,9 +2021,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Напишіть мені, якщо наші ціни вам не по кишені, ви хочете обговорити інший спосіб оплати або перейти з Особистої ліцензії на Комерційну.",
-            "pricing-cadence-note": "Основні версії (Eras) зазвичай виходять із річною періодичністю.\n\nНайновіша Era отримує нові функції. Попередня Era залишається в Long Term Support (LTS), з релізами обслуговування та виправлення помилок.\n\nЛіцензія включає поточну Era і наступну, зазвичай даючи 2 роки функціональних оновлень і 3 роки обслуговування.\n\nПід час поновлення чинні користувачі отримують значну знижку при переході з будь-якої попередньої версії.",
+            "pricing-cadence-note": "Основні версії (Eras) зазвичай виходять із річною періодичністю.\n\nНайновіша Era отримує нові функції. Попередня Era залишається в Long Term Support (LTS), з релізами обслуговування та виправлення помилок.\n\nЛіцензія включає поточну Era і наступну, зазвичай даючи 2 роки функціональних оновлень і 3 роки обслуговування.\n\nЯкщо ви вже користуєтеся TayPE і вирішите придбати оновлення, ви отримаєте значну знижку незалежно від того, з якої попередньої версії переходите.",
             "pricing-ownership-note": "Ери, включені до вашої ліцензії, залишаються вашими. Вони не припиняють працювати після завершення періоду підтримки.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Завантажити список відтворення",
+            "tape-sessions-notice": "Під час завантаження списку відтворення браузер з’єднується з YouTube. Google може використовувати файли cookie та сховище браузера під час роботи з програвачем.",
             "tape-sessions-youtube": "Дивитися на YouTube →",
 
             "download-heading": "Поїхали",
@@ -2208,9 +2228,11 @@ const locales = {
             "education-instagram": "Instagram \u2192",
             "education-reddit": "Reddit \u2192",
             "accessibility-note": "Γράψτε μου αν οι τιμές μας ξεπερνούν τον προϋπολογισμό σας, αν θέλετε να συζητήσουμε έναν άλλο τρόπο πληρωμής ή αν θέλετε να αναβαθμίσετε από Προσωπικό σε Εμπορικό.",
-            "pricing-cadence-note": "Οι κύριες εκδόσεις (Eras) κυκλοφορούν συνήθως με ετήσια συχνότητα.\n\nΗ νεότερη Era λαμβάνει νέες λειτουργίες. Η προηγούμενη Era παραμένει σε Long Term Support (LTS), με εκδόσεις συντήρησης και διορθώσεων σφαλμάτων.\n\nΗ άδειά σας περιλαμβάνει την τρέχουσα Era και την επόμενη, συνήθως δίνοντας 2 χρόνια ενημερώσεων λειτουργιών και 3 χρόνια κάλυψης συντήρησης.\n\nΚατά την ανανέωση, οι υπάρχοντες χρήστες λαμβάνουν σημαντική έκπτωση όταν μετακινούνται από οποιαδήποτε προηγούμενη έκδοση.",
+            "pricing-cadence-note": "Οι κύριες εκδόσεις (Eras) κυκλοφορούν συνήθως με ετήσια συχνότητα.\n\nΗ νεότερη Era λαμβάνει νέες λειτουργίες. Η προηγούμενη Era παραμένει σε Long Term Support (LTS), με εκδόσεις συντήρησης και διορθώσεων σφαλμάτων.\n\nΗ άδειά σας περιλαμβάνει την τρέχουσα Era και την επόμενη, συνήθως δίνοντας 2 χρόνια ενημερώσεων λειτουργιών και 3 χρόνια κάλυψης συντήρησης.\n\nΟι υπάρχοντες χρήστες έχουν σημαντική έκπτωση αν επιλέξουν αναβάθμιση επί πληρωμή από οποιαδήποτε προηγούμενη έκδοση.",
             "pricing-ownership-note": "Οι Eras που καλύπτει η άδειά σου παραμένουν δικές σου. Δεν σταματούν να λειτουργούν όταν λήγει η περίοδος υποστήριξης.",
             "tape-sessions-heading": "Tape Sessions",
+            "tape-sessions-load": "Φόρτωση λίστας αναπαραγωγής",
+            "tape-sessions-notice": "Η φόρτωση της λίστας αναπαραγωγής συνδέει το πρόγραμμα περιήγησης με το YouTube. Η Google ενδέχεται να χρησιμοποιεί cookie και τον χώρο αποθήκευσης του προγράμματος περιήγησης όταν χρησιμοποιείς το πρόγραμμα αναπαραγωγής.",
             "tape-sessions-youtube": "Δείτε στο YouTube →",
 
             "download-heading": "Ξεκινάμε",
@@ -2428,9 +2450,11 @@ defineSiteLocale("ar", {
         "education-instagram": "Instagram ←",
         "education-reddit": "Reddit ←",
         "accessibility-note": "راسلني إذا كانت أسعارنا خارج ميزانيتك، أو إذا أردت مناقشة طريقة دفع أخرى أو الترقية من الرخصة الشخصية إلى الرخصة التجارية.",
-        "pricing-cadence-note": "تُصدر النسخ الرئيسية (Eras) عادة بإيقاع سنوي.\n\nتحصل أحدث Era على الميزات الجديدة. وتبقى Era السابقة في دعم طويل الأمد (LTS)، مع إصدارات صيانة وإصلاحات.\n\nتشمل رخصتك Era الحالية والتالية، ما يمنحك عادة عامين من تحديثات الميزات وثلاثة أعوام من تغطية الصيانة.\n\nعند التجديد، يحصل المستخدمون الحاليون على خصم كبير عند الانتقال من أي إصدار سابق.",
+        "pricing-cadence-note": "تُصدر النسخ الرئيسية (Eras) عادة بإيقاع سنوي.\n\nتحصل أحدث Era على الميزات الجديدة. وتبقى Era السابقة في دعم طويل الأمد (LTS)، مع إصدارات صيانة وإصلاحات.\n\nتشمل رخصتك Era الحالية والتالية، ما يمنحك عادة عامين من تحديثات الميزات وثلاثة أعوام من تغطية الصيانة.\n\nيحصل المستخدمون الحاليون على خصم كبير إذا اختاروا الترقية المدفوعة من أي إصدار سابق.",
         "pricing-ownership-note": "تبقى Eras المرخّصة ملكك. لا تتوقف عن العمل عند انتهاء تغطية الدعم.",
         "tape-sessions-heading": "جلسات الشريط",
+        "tape-sessions-load": "تحميل قائمة التشغيل",
+        "tape-sessions-notice": "عند تحميل قائمة التشغيل يتصل المتصفح بـ YouTube. قد تستخدم Google ملفات تعريف الارتباط ومساحة تخزين المتصفح عند استخدام المشغّل.",
         "tape-sessions-youtube": "شاهد على YouTube ←",
         "download-heading": "لنبدأ التسجيل",
         "download-copy": "جرّب كل ميزات TayPE من اليوم الأول. بعد 90 يوماً، يظل TayPE بكامل ميزاته ويذكّرك بين الحين والآخر بشراء ترخيص.",
@@ -2592,9 +2616,11 @@ defineSiteLocale("zh-cn", {
         "education-instagram": "Instagram →",
         "education-reddit": "Reddit →",
         "accessibility-note": "如果我们的价格超出你的预算、你想商量其他付款方式，或想从个人许可证升级到商业许可证，请联系我。",
-        "pricing-cadence-note": "大版本（Eras）通常按年度节奏发布。\n\n最新 Era 获得新功能。上一代 Era 进入长期支持（LTS），提供维护和 bug 修复版本。\n\n你的许可证包含当前 Era 和下一代，通常意味着 2 年功能更新和 3 年维护覆盖。\n\n续订时，现有用户从任何旧版本升级都会获得显著折扣。",
+        "pricing-cadence-note": "大版本（Eras）通常按年度节奏发布。\n\n最新 Era 获得新功能。上一代 Era 进入长期支持（LTS），提供维护和 bug 修复版本。\n\n你的许可证包含当前 Era 和下一代，通常意味着 2 年功能更新和 3 年维护覆盖。\n\n现有用户如选择付费升级，无论从哪个旧版本升级，都可享受大幅折扣。",
         "pricing-ownership-note": "你已授权的 Eras 永远属于你。支持覆盖结束后，它们也不会停止工作。",
         "tape-sessions-heading": "Tape Sessions",
+        "tape-sessions-load": "加载播放列表",
+        "tape-sessions-notice": "加载播放列表会连接到 YouTube。使用播放器时，Google 可能会使用 Cookie 和浏览器存储。",
         "tape-sessions-youtube": "在 YouTube 观看 →",
         "download-heading": "开始录吧",
         "download-copy": "从第一天起即可试用 TayPE 的所有功能。90 天后，TayPE 仍可使用全部功能，并会偶尔提醒你购买许可证。",
@@ -2756,9 +2782,11 @@ defineSiteLocale("ko-kr", {
         "education-instagram": "Instagram →",
         "education-reddit": "Reddit →",
         "accessibility-note": "가격이 부담되거나, 다른 결제 방법을 상의하고 싶거나, 개인 라이선스에서 상업용 라이선스로 업그레이드하고 싶다면 연락 주세요.",
-        "pricing-cadence-note": "주요 버전(Eras)은 보통 1년 주기로 출시됩니다.\n\n최신 Era는 새 기능을 받습니다. 이전 Era는 장기 지원(LTS)에 남아 유지보수와 버그 수정 릴리스를 받습니다.\n\n라이선스에는 현재 Era와 다음 Era가 포함되어, 보통 2년의 기능 업데이트와 3년의 유지보수 보장을 제공합니다.\n\n갱신 시 기존 사용자는 이전 버전 어디에서 오더라도 큰 할인을 받습니다.",
+        "pricing-cadence-note": "주요 버전(Eras)은 보통 1년 주기로 출시됩니다.\n\n최신 Era는 새 기능을 받습니다. 이전 Era는 장기 지원(LTS)에 남아 유지보수와 버그 수정 릴리스를 받습니다.\n\n라이선스에는 현재 Era와 다음 Era가 포함되어, 보통 2년의 기능 업데이트와 3년의 유지보수 보장을 제공합니다.\n\n기존 사용자가 유료 업그레이드를 선택하면 이전에 사용하던 버전에 관계없이 큰 할인을 받을 수 있습니다.",
         "pricing-ownership-note": "라이선스를 받은 Eras는 계속 당신의 것입니다. 지원 기간이 끝나도 작동을 멈추지 않습니다.",
         "tape-sessions-heading": "Tape Sessions",
+        "tape-sessions-load": "재생목록 불러오기",
+        "tape-sessions-notice": "재생목록을 불러오면 YouTube에 연결됩니다. 플레이어를 사용하면 Google이 쿠키와 브라우저 저장소를 사용할 수 있습니다.",
         "tape-sessions-youtube": "YouTube에서 보기 →",
         "download-heading": "녹음 시작",
         "download-copy": "첫날부터 TayPE의 모든 기능을 사용해 보세요. 90일 후에도 모든 기능을 계속 사용할 수 있으며 가끔 라이선스 구매 알림이 표시됩니다。",
@@ -3247,7 +3275,11 @@ function applyPricingEraLinks() {
 }
 
 function linkCompanyReferences() {
-    ["community-card-4-body", "footer-copy"].forEach((id) => {
+    const companyLinks = {
+        "community-card-4-body": RAW_ABOUT_URL,
+        "footer-copy": `${RAW_ABOUT_URL}#company-details`,
+    };
+    Object.entries(companyLinks).forEach(([id, href]) => {
         const node = document.getElementById(id);
         if (!node) return;
 
@@ -3266,7 +3298,7 @@ function linkCompanyReferences() {
             }
 
             const link = document.createElement("a");
-            link.href = RAW_ABOUT_URL;
+            link.href = href;
             link.textContent = companyName;
             fragment.append(link);
 

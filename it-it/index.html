@@ -22,7 +22,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/analytics-consent.css">
+<link rel="stylesheet" href="/assets/youtube-embed.css">
 <script defer src="/assets/analytics-consent.js"></script>
+<script defer src="/assets/youtube-embed.js"></script>
 <script defer src="https://raw-download-links.edgeware.workers.dev/form.js"></script>
 
 <style>
@@ -897,28 +899,13 @@ dialog#screenshot-zoom img {
 
 .tape-sessions-link {
     display: inline-flex;
-    margin-top: 1.25rem;
+    margin-top: 0.75rem;
     font-size: 0.9rem;
     font-weight: 700;
 }
 
 .tape-sessions-video {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
-}
-
-.tape-sessions-video iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
 }
 
 /* ---- Testimonials ---- */
@@ -1625,7 +1612,7 @@ with a different kind of DAW</p>
 
         Your licence includes the current Era and the next, usually giving you 2 years of feature updates and 3 years of maintenance coverage.
 
-        On renewal, existing users receive a significant discount when moving from any previous version.
+        Existing users receive a significant discount on an optional paid upgrade from any previous version.
     </p>
     <p id="pricing-ownership-note" class="pricing-ownership-note">
         Your licensed Eras remain yours. They do not stop working when support coverage ends.
@@ -1640,9 +1627,14 @@ with a different kind of DAW</p>
 
 <section id="tape-sessions" class="tape-sessions">
     <h2 id="tape-sessions-heading">Tape Sessions</h2>
-    <div class="tape-sessions-video">
-        <iframe id="tape-sessions-embed" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" title="TayPE Tape Sessions YouTube playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="tape-sessions-video youtube-player" data-youtube-player>
+        <img class="youtube-preview" src="/assets/img/screenshot-tape-machine-960.webp" alt="" loading="lazy" decoding="async">
+        <button id="tape-sessions-load" class="youtube-load" type="button" aria-describedby="tape-sessions-notice" data-youtube-load hidden>Load playlist</button>
+        <template>
+            <iframe id="tape-sessions-embed" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" title="TayPE Tape Sessions YouTube playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </template>
     </div>
+    <p id="tape-sessions-notice" class="youtube-notice">Loading the playlist connects to YouTube. Google may use cookies and browser storage when you use the player.</p>
     <a id="tape-sessions-youtube" class="tape-sessions-link" href="https://www.youtube.com/playlist?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
 </section>
 
@@ -1745,7 +1737,7 @@ with a different kind of DAW</p>
         <a id="footer-site-data" href="/site-data/">Cookie Policy</a>
     </div>
     <p id="footer-copy" class="footer-copy">
-        &copy; 2026 <a href="/ruminant-audio-works/">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
+        &copy; 2026 <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
     </p>
 </footer>
 

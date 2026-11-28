@@ -145,10 +145,19 @@ nav .nav-links a:hover { color: var(--brass); }
     color: var(--text);
 }
 
+.policy-table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1.5rem;
+}
+
+.policy-table-scroll:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
 .policy-content table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 1.5rem;
     font-size: 0.9rem;
 }
 
@@ -236,6 +245,13 @@ footer {
 @media (max-width: 600px) {
     .policy-content { padding: 80px 1rem 2rem; }
     .policy-content h1 { font-size: 0.9rem; }
+    .policy-table-scroll.wide table { min-width: 29rem; }
+    .policy-table-scroll:not(.wide) { overflow-wrap: anywhere; }
+    .policy-content th,
+    .policy-content td {
+        padding: 0.5rem 0.35rem;
+        vertical-align: top;
+    }
     .footer-links { flex-direction: column; gap: 0.75rem; }
 }
 </style>
@@ -255,12 +271,12 @@ footer {
 <main class="policy-content">
 
 <h1>Privacy Policy</h1>
-<p class="last-updated">Last updated: 27 November 2026</p>
+<p class="last-updated">Last updated: 28 November 2026</p>
 
 <p>
     This policy explains what personal data Ruminant Audio Works Ltd
-    ("we", "us") collects through TayPE and our associated websites
-    and services, why we collect it, and what rights you have.
+    ("we", "us") collects through our products, websites and services, why we
+    collect it, and what rights you have.
 </p>
 <p>
     We believe in plain language, minimal data collection, and
@@ -271,15 +287,16 @@ footer {
 <h2>Who we are</h2>
 <p>
     <strong>Ruminant Audio Works Ltd</strong> (Company No. 16978494) is
-    a company registered in England and Wales. We make TayPE, a
-    multitrack recording application for macOS.
+    a company registered in England and Wales. Our audio products include
+    TayPE, Harmonculus, Vintage Vocoder and RAW MPC Plugin Loader.
 </p>
 <p>
     Data controller contact: <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>
 </p>
 
-<h2>What we collect and why</h2>
+<h2 id="what-we-collect">What we collect and why</h2>
 
+<div class="policy-table-scroll wide" role="region" aria-labelledby="what-we-collect" tabindex="0">
 <table>
     <thead>
         <tr>
@@ -298,20 +315,20 @@ footer {
         </tr>
         <tr>
             <td>Email address (Google account)</td>
-            <td>You submit the beta feedback form</td>
+            <td>You submitted the former beta feedback form</td>
             <td>To follow up on your report if needed</td>
             <td>Your consent</td>
         </tr>
         <tr>
             <td>Feedback content</td>
-            <td>You submit the beta feedback form</td>
+            <td>You submitted the former beta feedback form</td>
             <td>To improve TayPE</td>
             <td>Legitimate interest</td>
         </tr>
         <tr>
-            <td>Crash report data</td>
-            <td>You choose to send a crash report from within TayPE</td>
-            <td>To diagnose and fix bugs</td>
+            <td>Crash or feedback report, including any contact email you choose to include</td>
+            <td>You press Send in a TayPE reporting dialog</td>
+            <td>To diagnose and fix issues and follow up if needed</td>
             <td>Your consent (you press Send)</td>
         </tr>
         <tr>
@@ -334,6 +351,29 @@ footer {
         </tr>
     </tbody>
 </table>
+</div>
+
+<h2 id="support">Product support and feedback</h2>
+<p>
+    When you use our Get in Touch form, we collect the product and category you
+    select, the details you share and any reply address you choose to provide.
+    We use the submission to respond to enquiries, investigate issues and improve
+    our products. We use your email address to reply or follow up on your
+    submission. The form is separate from our marketing mailing list.
+</p>
+<p>
+    Google Workspace hosts the form and its linked response spreadsheet and
+    handles notifications and any email correspondence about your enquiry.
+</p>
+
+<h2 id="beta-applications">TayPE beta applications</h2>
+<p>
+    If you apply for the TayPE beta, we use your name, email address and any
+    optional information you provide to handle your application. When we enrol
+    you, we use your email address to send the welcome email, links to beta
+    builds and programme updates. To leave, reply to a beta email or contact
+    <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>.
+</p>
 
 <h2 id="download-email">Emailing download links</h2>
 <p>
@@ -377,44 +417,80 @@ footer {
     <strong>Preferences &gt; General</strong>.
 </p>
 
-<h2>What crash reports contain</h2>
+<h2 id="taype-reports">TayPE crash reports and feedback</h2>
 <p>
-    Crash reports include your TayPE version, macOS version, CPU
-    architecture, audio interface name, sample rate, buffer size,
-    loaded plugin names, track count, transport state, and a technical
-    stack trace. They do <strong>not</strong> contain your name, Apple ID,
-    machine serial number, or any recording content. TayPE may include an
-    email address only when you leave the visible "Include email address"
-    option enabled before sending a report.
+    Reports can contain the TayPE and macOS versions, processor type, audio
+    interface and settings, plugin names, track count, transport state,
+    licence tier, diagnostic log names, timestamps and your description.
+    A crash report may also include a technical stack trace. TayPE sends
+    diagnostic details and any text you supply. Your recordings and complete
+    diagnostic log files stay on your device.
 </p>
 <p>
-    Crash reports are only sent when you explicitly choose to send them.
-    TayPE shows you the full contents before sending. You can also copy
-    the report to your clipboard or save it as a file instead.
+    In TayPE’s reporting dialogs, you can review the displayed diagnostics and
+    choose Send, copy the report or save it to a file. Where the dialog offers
+    an Include email address option, TayPE sends the address only if the option
+    is selected.
+</p>
+<p>
+    If you enable the Model Context Protocol (MCP), a connected client can use
+    TayPE’s <code>submit_feedback</code> tool. The tool asks the client to show
+    you the information and obtain your approval before it calls TayPE. Once
+    called, TayPE sends the description and diagnostics directly without opening
+    its own review dialog.
+</p>
+<p>
+    We use reports to investigate problems and improve TayPE. Our Cloudflare
+    service receives reports and forwards diagnostic details and any included
+    contact email or description to Slack for triage and follow-up.
+</p>
+
+<h2 id="moonbase">Moonbase purchases, accounts and activation</h2>
+<p>
+    When you buy a product through Moonbase, Moonbase AS or, for some US sales,
+    Moonbase LLC is the seller named on your receipt. That company is the
+    data controller for your order, payment and records it keeps for tax and
+    consumer law. Its <a href="https://help.moonbase.sh/en/help/articles/2002025-privacy-policy-for-buyers">buyer privacy notice</a>
+    explains that processing and how to contact Moonbase.
+</p>
+<p>
+    We are the controller for your RAW customer account and our use of licence,
+    trial, activation, download and product review data. Moonbase processes
+    these on our behalf. This can include your contact and account details,
+    licence records, device name and identifier, operating system, app version,
+    IP address and approximate location at licence checks, downloads and any
+    reviews you submit. We use this information to manage your account, deliver
+    products, activate and manage licences and trials, provide support and
+    manage product reviews.
 </p>
 
 <h2>What we do not do</h2>
 <ul>
     <li>We do not use advertising cookies for website analytics</li>
     <li>We do not load affiliate tracking on an ordinary visit; it requires your explicit choice, unless the affiliate cookie from an earlier choice is still present</li>
-    <li><!-- vv:video.policy.ordinary -->Analytics, affiliate tracking and the optional Vintage Vocoder YouTube player each load according to the choices described in this policy.<!-- /vv --></li>
+    <li><!-- vv:video.policy.ordinary -->Analytics, affiliate tracking and optional YouTube players each load according to the choices described in this policy.<!-- /vv --></li>
     <li>We do not sell, rent, or share your personal data with third parties for their marketing</li>
     <li>TayPE keeps licence verification offline. It checks for updates when you ask it to or when you have enabled startup checks.</li>
 </ul>
 
 <h2>Website analytics</h2>
 <p>
-    We use Google Analytics on taype.ruminantaudioworks.com after you opt in.
+    We use Google Analytics after you opt in on taype.ruminantaudioworks.com
+    and on the RAW MPC catalogue at mpc.ruminantaudioworks.com.
     The mailing-list confirmation and unsubscribe page is excluded from
-    analytics. You can withdraw consent at any time in
-    <a href="/site-data/#analytics">Analytics settings</a>.
+    analytics. On the TayPE website, use
+    <a href="/site-data/#analytics">Analytics settings</a> to withdraw consent.
+    On the RAW MPC catalogue, use <strong>Analytics preferences</strong> in
+    the footer. Our <a href="/site-data/#mpc-analytics">MPC analytics notice</a>
+    explains the catalogue’s browser storage.
 </p>
 
-<h2><!-- vv:video.policy.heading -->Optional YouTube video<!-- /vv --></h2>
-<p><!-- vv:video.policy.body -->The Vintage Vocoder introduction uses YouTube’s privacy-enhanced player. We do not load the player or contact YouTube for this video until you choose Load introduction. Once loaded, Google receives connection and playback information and may use cookies or browser storage. We do not save this choice: reloading the page returns to the unloaded preview. The Watch on YouTube link opens YouTube directly, where Google’s own privacy policy applies.<!-- /vv --></p>
+<h2><!-- vv:video.policy.heading -->Optional YouTube players<!-- /vv --></h2>
+<p><!-- vv:video.policy.body -->Tape Sessions, Made in Taype and the Vintage Vocoder introduction use YouTube’s privacy-enhanced player. We load each player and connect to YouTube only when you choose to load it. Google then receives connection and playback information and may use cookies or browser storage. Reloading the page restores the unloaded preview. Watch on YouTube opens YouTube directly, where Google’s privacy policy applies.<!-- /vv --></p>
 
-<h2>Who processes your data</h2>
+<h2 id="service-providers">Services that handle personal data</h2>
 
+<div class="policy-table-scroll wide" role="region" aria-labelledby="service-providers" tabindex="0">
 <table>
     <thead>
         <tr>
@@ -426,8 +502,8 @@ footer {
     <tbody>
         <tr>
             <td>Google Workspace</td>
-            <td>Email addresses, feedback form responses, mailing list subscriptions</td>
-            <td>Form hosting, email delivery, subscriber management</td>
+            <td>Support and feedback submissions, beta applications, optional contact details and mailing list subscriptions</td>
+            <td>Forms, response spreadsheets, email delivery and subscriber management</td>
         </tr>
         <tr>
             <td>Google Analytics</td>
@@ -440,13 +516,18 @@ footer {
             <td>Payment processing, order management and affiliate attribution</td>
         </tr>
         <tr>
+            <td>Moonbase</td>
+            <td>Order and payment information as seller. RAW account, licence, device, download and review information on our behalf</td>
+            <td>Checkout, fulfilment, accounts, trials, licence activation, support and reviews</td>
+        </tr>
+        <tr>
             <td>Resend</td>
-            <td>Email address</td>
+            <td>Recipient email address and the contents of licence and requested-download emails</td>
             <td>Transactional email delivery (licence keys and requested download links)</td>
         </tr>
         <tr>
             <td>Cloudflare</td>
-            <td>IP address (transient, in server logs)</td>
+            <td>Connection information, submitted diagnostic reports, purchase and licence details, and requested-download email details</td>
             <td>Worker hosting for crash report relay, licence signing and requested download emails; Turnstile bot protection</td>
         </tr>
         <tr>
@@ -455,20 +536,35 @@ footer {
             <td>Software update checks and reporting</td>
         </tr>
         <tr>
+            <td>Slack</td>
+            <td>TayPE diagnostic details, your report description and any included contact email. Copies of TayPE licence delivery emails, including recipient details and the licence key</td>
+            <td>Investigating reports, following up on issues and supporting licence delivery</td>
+        </tr>
+        <tr>
             <td>GitHub</td>
             <td>IP address (transient)</td>
             <td>Website hosting (GitHub Pages) and release downloads</td>
         </tr>
     </tbody>
 </table>
+</div>
 
 <p>
-    All processors are based in jurisdictions with adequate data
-    protection standards or operate under standard contractual clauses.
+    Some service providers process personal data outside the UK. For covered
+    Google Workspace transfers to the United States, Google uses the UK
+    Extension to the EU-US Data Privacy Framework. Its
+    <a href="https://cloud.google.com/terms/data-processing-addendum/">processing addendum</a>
+    sets out the contractual safeguards for other restricted transfers where
+    applicable. We use Moonbase AS in Norway for account and licence processing.
+    The UK recognises the European Economic Area as providing adequate data
+    protection. If you would like details or a copy of the safeguards that
+    apply to your data, email
+    <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>.
 </p>
 
-<h2>How long we keep your data</h2>
+<h2 id="privacy-retention">How long we keep your data</h2>
 
+<div class="policy-table-scroll" role="region" aria-labelledby="privacy-retention" tabindex="0">
 <table>
     <thead>
         <tr>
@@ -482,15 +578,19 @@ footer {
             <td>Until you unsubscribe</td>
         </tr>
         <tr>
-            <td>Beta feedback responses</td>
+            <td>Feedback collected through the former beta feedback form</td>
             <td>Until end of beta programme + 6 months</td>
+        </tr>
+        <tr>
+            <td>Get in Touch enquiries and feedback</td>
+            <td>We keep your enquiry and any correspondence while we’re dealing with it and for six months after it closes. We may keep anonymised feedback for longer to help improve our products.</td>
         </tr>
         <tr>
             <td>Crash reports</td>
             <td>12 months from receipt</td>
         </tr>
         <tr>
-            <td>Licence and purchase data</td>
+            <td>TayPE licence and purchase records we hold for licence support</td>
             <td>Lifetime of your licence (required for support and verification)</td>
         </tr>
         <tr>
@@ -499,11 +599,15 @@ footer {
         </tr>
         <tr>
             <td>Analytics cookies and browser preference</td>
-            <td>Up to 180 days</td>
+            <td>Up to 180 days on taype.ruminantaudioworks.com. On mpc.ruminantaudioworks.com, analytics cookies last up to 90 days and browser storage remembers your choice until you change it or clear it.</td>
         </tr>
         <tr>
-            <td>Google Analytics event and user-level data</td>
-            <td>Up to 14 months. This limit applies to identifiable event and user-level data in Google Analytics explorations. Aggregated reports are retained separately.</td>
+            <td>Google Analytics event data</td>
+            <td>14 months on taype.ruminantaudioworks.com and two months on mpc.ruminantaudioworks.com. Google Analytics keeps standard aggregated reports separately.</td>
+        </tr>
+        <tr>
+            <td>Google Analytics user identifiers</td>
+            <td>14 months on both sites. New activity in Google Analytics restarts the 14-month period for that identifier.</td>
         </tr>
         <tr>
             <td>Affiliate click and referral records</td>
@@ -511,6 +615,7 @@ footer {
         </tr>
     </tbody>
 </table>
+</div>
 
 <h2>Your rights</h2>
 <p>
@@ -520,15 +625,28 @@ footer {
     <li><strong>Access</strong> - request a copy of the personal data we hold about you</li>
     <li><strong>Rectification</strong> - ask us to correct inaccurate data</li>
     <li><strong>Erasure</strong> - ask us to delete your data (where we have no ongoing legal obligation to retain it)</li>
+    <li><strong>Restriction</strong> - ask us to limit how we use your data in certain circumstances</li>
     <li><strong>Portability</strong> - receive your data in a structured, machine-readable format</li>
     <li><strong>Withdraw consent</strong> - unsubscribe from the mailing list, change your <a href="/site-data/#analytics">analytics choice</a>, or ask us to stop processing data you've consented to</li>
     <li><strong>Object</strong> - object to processing based on legitimate interest</li>
-    <li><strong>Complain</strong> - lodge a complaint with the <a href="https://ico.org.uk/" target="_blank" rel="noopener">Information Commissioner's Office</a> (ICO) if you believe your rights have been infringed</li>
+    <li><strong>Complain</strong> - raise a data protection complaint <a href="#complaints">with us</a> or with the Information Commissioner’s Office (ICO)</li>
 </ul>
 <p>
     To exercise any of these rights, email
     <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>.
     We will respond within 30 days.
+</p>
+
+<h2 id="complaints">Data protection complaints</h2>
+<p>
+    You can complain directly to Ruminant Audio Works by emailing
+    <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>.
+    We will acknowledge your complaint within 30 days of receiving it. We will
+    look into it, keep you informed and tell you the outcome without undue delay.
+</p>
+<p>
+    You also have the right to
+    <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner’s Office</a>.
 </p>
 
 <h2>Mailing list</h2>
@@ -561,6 +679,7 @@ footer {
 <h2>Contact</h2>
 <p>
     Ruminant Audio Works Ltd (Company No. 16978494)<br>
+    <a href="/ruminant-audio-works/#company-details">Registered Office</a><br>
     <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>
 </p>
 

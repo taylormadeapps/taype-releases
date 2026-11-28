@@ -1,0 +1,61 @@
+.youtube-player {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.youtube-player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.youtube-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+}
+
+.youtube-load {
+    position: relative;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1.5rem;
+    border: 0;
+    border-radius: 4px;
+    background: var(--brass);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.youtube-load:hover {
+    background: var(--brass-hover);
+}
+
+.youtube-load:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}
+
+.youtube-notice {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.youtube-notice:empty {
+    display: none;
+}
