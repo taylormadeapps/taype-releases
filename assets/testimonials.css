@@ -57,6 +57,9 @@ html:is([data-font-mode="arabic"], [data-font-mode="cjk"]) #they-say {
 
 #they-say figure {
     margin: 0;
+    padding: clamp(1rem, 2.2vw, 1.5rem);
+    border-radius: .5rem;
+    background: #faf7f0;
 }
 
 #they-say .testimonial-photo-link,
