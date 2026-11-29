@@ -36,8 +36,8 @@
                 <a href="/ruminant-audio-works/#products">Products</a>
                 <a href="#from-the-vault">From the vault</a>
                 <a href="#kit-mode">Kit Mode</a>
-                <a href="#buy">Buy</a>
                 <a href="#download">Download</a>
+                <a href="#buy">Buy</a>
                 <a class="account-link" href="https://account.ruminantaudioworks.com/">My account</a>
             </nav>
         </div>
@@ -46,34 +46,38 @@
     <main id="main" tabindex="-1">
         <section class="hero" aria-labelledby="product-name">
             <div class="wrap hero-grid">
-                <div class="hero-copy">
+                <div class="hero-heading">
                     <img class="shell" src="images/shell.webp" alt="" width="512" height="512">
                     <h1 id="product-name">Harmonculus</h1>
                     <p class="hero-line">A fresh take on<br>additive synthesis.</p>
-                    <p class="hero-description">Start with a preset, or drop in a sample and turn it into an instrument. Mould the harmonics with your mouse in 3D, like sonic putty.</p>
-                    <p class="hero-description"><strong>Try free for 14 days. No card required.</strong></p>
-                    <a class="primary-link" href="#from-the-vault">Hear the instrument presets <span aria-hidden="true">↓</span></a>
-                    <div class="raw-email-prompt" data-raw-email-prompt hidden>
-                        <a class="raw-email-open" href="#email-download-links" data-raw-email-open>On your phone? Email yourself the download links.</a>
-                        <p class="raw-email-privacy">RAW will not store your email address or add you to a mailing list.</p>
-                    </div>
+                    <p class="hero-category">A virtual instrument for Windows, macOS, Linux and Akai MPC.</p>
                 </div>
                 <figure class="hero-figure">
                     <img class="screen" src="images/spectral-editor.webp" width="1440" height="1095" fetchpriority="high" alt="Harmonculus shows colourful partial envelopes in a 3D graph and a linked 2D editor.">
                     <figcaption>Crossing Harmonic Bands · 45 partials</figcaption>
                 </figure>
+                <section class="hero-copy" id="instrument" aria-labelledby="instrument-heading">
+                    <h2 id="instrument-heading">Sculpt a sonic landscape.</h2>
+                    <p class="hero-description">Explore the inner life of a sound. Start with a preset, or drop in a sample and turn it into an instrument. Mould the harmonics with your mouse in 3D, like sonic putty.</p>
+                    <a class="primary-link" href="#from-the-vault">Hear the instrument presets <span aria-hidden="true">↓</span></a>
+                    <p class="hero-description"><strong>Try free for 14 days. No card or signup required.</strong></p>
+                    <div class="raw-email-prompt" data-raw-email-prompt hidden>
+                        <a class="raw-email-open" href="#email-download-links" data-raw-email-open>On your phone? Email yourself the download links.</a>
+                        <p class="raw-email-privacy">RAW will not store your email address or add you to a mailing list.</p>
+                    </div>
+                </section>
             </div>
         </section>
 
-        <section class="instrument wrap" id="instrument" aria-labelledby="instrument-heading">
+        <div class="instrument instrument-details wrap">
             <div class="instrument-intro">
-                <h2 id="instrument-heading">Make an instrument from a sample.</h2>
-                <p>Import a recording and Harmonculus analyses it into partials. Draw the level of each partial over time, then loop the motion or lock it to the tempo of your session. Turn a drum hit into a sequence or stretch a chord into a drone.</p>
+                <h3>Bring Your Own or Ready to Run</h3>
+                <p>Import your own samples and Harmonculus will analyse them into partials. Or choose from 730 carefully tailored, ready-to-use partial templates in the factory bank. Draw the level of each partial over time, then loop the motion or lock it to the tempo of your session. Turn a drum hit into a sequence or stretch a chord into a drone.</p>
             </div>
             <div class="feature-grid">
                 <article class="feature">
-                    <a class="screen-link" href="images/performance-editor.webp" data-screenshot aria-label="Open full-size Control screenshot">
-                        <img class="screen" src="images/performance-editor.webp" width="1440" height="1095" loading="lazy" decoding="async" alt="Control tab showing voice controls, modulation matrix, arpeggiator, envelopes, ladder filter and FET compressor.">
+                    <a class="screen-link" href="images/performance-editor.webp" data-screenshot aria-label="Open full-size Play screenshot">
+                        <img class="screen" src="images/performance-editor.webp" width="1440" height="1095" loading="lazy" decoding="async" alt="Play tab showing voice and noise controls, modulation matrix, arpeggiator, envelopes, ladder filter and FET compressor.">
                     </a>
                     <h3>Play the partials</h3>
                     <p>Shape how the sound responds with filter key tracking, velocity, polyphonic glide and unison. With MPE, pressure moves the level and slide moves the filter. Turn up Vintage for the slow pitch wander of tape.</p>
@@ -86,7 +90,7 @@
                     <p>Reorder stereo chorus, tempo-synced delay and convolution reverb. Filter the echo into a narrow dub repeat, or give the reverb some predelay to keep the attack up front.</p>
                 </article>
             </div>
-        </section>
+        </div>
 
         <section class="vault" id="from-the-vault" aria-labelledby="vault-heading">
             <div class="wrap">
@@ -104,7 +108,7 @@
                         </a>
                     </figure>
                 </div>
-                <ul class="vault-grid" role="list">
+                <ul class="vault-grid vault-featured" role="list">
                     <li>
                         <h3 id="demo-driven-double-saw-bass">Driven Double Saw Bass</h3>
                         <audio controls preload="none" aria-labelledby="demo-driven-double-saw-bass">
@@ -126,6 +130,14 @@
                             <a href="audio/dub-strings.mp3" aria-describedby="demo-dub-strings">Open MP3</a>
                         </audio>
                     </li>
+                </ul>
+                <div class="demo-trial">
+                    <a class="primary-link demo-trial-download" href="#download">Download the 14-day free trial</a>
+                    <div data-raw-email-prompt hidden>
+                        <a class="primary-link" href="#email-download-links" data-raw-email-open>Email me the download links</a>
+                    </div>
+                </div>
+                <ul class="vault-grid" role="list">
                     <li>
                         <h3 id="demo-round-filter-bass">Round Filter Bass</h3>
                         <audio controls preload="none" aria-labelledby="demo-round-filter-bass">
@@ -246,6 +258,12 @@
                     </audio>
                 </li>
             </ul>
+            <div class="demo-trial">
+                <a class="primary-link demo-trial-download" href="#download">Download the 14-day free trial</a>
+                <div data-raw-email-prompt hidden>
+                    <a class="primary-link" href="#email-download-links" data-raw-email-open>Email me the download links</a>
+                </div>
+            </div>
         </section>
 
         <section class="release" aria-labelledby="release-heading">
@@ -255,21 +273,15 @@
                     <p>Harmonculus is available as VST3 and VST2 for macOS, Windows and Linux, AAX for macOS and Windows, and Audio Unit (AU) for macOS.</p>
                 </div>
                 <div class="release-grid">
-                    <div id="buy" class="release-option">
-                        <h3>Buy</h3>
-                        <p>Early Access costs £24 as a one-off purchase. The standard price after Early Access will be £49. <a href="eula/">Read the licence terms</a></p>
-                        <p>One Harmonculus licence covers macOS, Windows, Linux and supported standalone Akai MPCs. <a href="#activation">How desktop activation works</a></p>
-                        <a class="primary-link" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus">Buy Now</a>
-                        <p><small>Payment processing and licensing services provided by <a href="https://moonbase.sh/">Moonbase.sh</a>.</small></p>
-                    </div>
                     <div id="download" class="release-option">
                         <h3>Download</h3>
-                        <p>Download Harmonculus 0.4.0 and try it free for 14 days. No card required.</p>
+                        <p>Download Harmonculus 0.4.0 and try it free for 14 days.</p>
                         <details id="email-download-links" class="raw-email-details" data-raw-email-details data-raw-email-product="harmonculus" data-raw-email-breakpoint="56rem" hidden>
                             <summary>On your phone? Email yourself the download links.</summary>
                             <div data-raw-email-form data-loading="Loading email form…" data-retry="Try again" data-error="The email form couldn’t load. Try again, or use the download links below."></div>
                         </details>
                         <p class="raw-email-privacy" data-raw-email-prompt hidden>RAW will not store your email address or add you to a mailing list.</p>
+                        <p>Install Harmonculus and open it on an instrument track in your DAW. Choose Activate online, start the free trial in your browser, then return to your DAW. <strong>No card or signup required.</strong></p>
                         <div class="platform-downloads">
                             <a class="download-link" href="https://ruminantaudioworks.moonbase.sh/api/customer/inventory/products/harmonculus/download/mac/latest">Download for macOS</a>
                             <a class="download-link" href="https://ruminantaudioworks.moonbase.sh/api/customer/inventory/products/harmonculus/download/0.4.0/000e0c0e-4588-489f-83c2-8106b5a66acd">Download for Windows (x64)</a>
@@ -284,10 +296,18 @@
                             <a class="download-link" href="https://mpc.ruminantaudioworks.com/harmonculus/">Get Harmonculus for MPC</a>
                         </div>
                     </div>
+                    <div id="buy" class="release-option">
+                        <h3>Buy</h3>
+                        <p>Early Access costs £24 as a one-off purchase. The standard price after Early Access will be £49. <a href="eula/">Read the licence terms</a></p>
+                        <p>One Harmonculus licence covers macOS, Windows, Linux and supported standalone Akai MPCs. <a href="#activation">How desktop activation works</a></p>
+                        <a class="primary-link" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus">Buy Now</a>
+                        <p class="release-small-print"><small>Payment processing and licensing services provided by <a href="https://moonbase.sh/">Moonbase.sh</a>. Ruminant Audio Works store accounts are for people aged 16 or over.</small></p>
+                    </div>
                 </div>
                 <section id="activation" class="release-intro release-activation" aria-labelledby="activation-heading">
                     <h3 id="activation-heading">Desktop activation</h3>
-                    <p>Choose Activate online in Harmonculus to sign in to your Ruminant Audio Works account. The plug-in checks your licence automatically when it opens. It works offline for up to seven days after its last successful online check, then needs to reconnect to check again.</p>
+                    <p>Already own Harmonculus? Choose Activate online and sign in to your Ruminant Audio Works account to use your licence.</p>
+                    <p>The plug-in checks your licence automatically when it opens. It works offline for up to seven days after its last successful online check, then needs to reconnect to check again.</p>
                     <p>For permanent offline use with a paid licence, choose Activate offline in Harmonculus. Save the machine file, then use the activation page on a connected device to exchange it for a licence file. Import that file into Harmonculus. The activated computer can then stay offline. <a href="https://ruminantaudioworks.moonbase.sh/activate">Open the Ruminant Audio Works activation page</a></p>
                     <p><small>Payment processing and licensing services provided by <a href="https://moonbase.sh/">Moonbase.sh</a>.</small></p>
                 </section>

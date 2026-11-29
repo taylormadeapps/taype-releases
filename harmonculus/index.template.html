@@ -36,8 +36,8 @@
                 <a href="/ruminant-audio-works/#products">{{product.nav.products}}</a>
                 <a href="#from-the-vault">{{product.vault.title}}</a>
                 <a href="#kit-mode">{{product.kit.title}}</a>
-                <a href="#buy">{{product.buy.title}}</a>
                 <a href="#download">{{product.download.title}}</a>
+                <a href="#buy">{{product.buy.title}}</a>
                 <a class="account-link" href="https://account.ruminantaudioworks.com/">{{product.nav.account}}</a>
             </nav>
         </div>
@@ -46,28 +46,32 @@
     <main id="main" tabindex="-1">
         <section class="hero" aria-labelledby="product-name">
             <div class="wrap hero-grid">
-                <div class="hero-copy">
+                <div class="hero-heading">
                     <img class="shell" src="images/shell.webp" alt="" width="512" height="512">
                     <h1 id="product-name">{{product.name}}</h1>
                     <p class="hero-line">{{product.hero.line1}}<br>{{product.hero.line2}}</p>
-                    <p class="hero-description">{{product.hero.description}}</p>
-                    <p class="hero-description"><strong>{{product.hero.trial}}</strong></p>
-                    <a class="primary-link" href="#from-the-vault">{{product.hero.listen}} <span aria-hidden="true">↓</span></a>
-                    <div class="raw-email-prompt" data-raw-email-prompt hidden>
-                        <a class="raw-email-open" href="#email-download-links" data-raw-email-open>{{product.email.link}}</a>
-                        <p class="raw-email-privacy">{{product.email.privacy}}</p>
-                    </div>
+                    <p class="hero-category">{{product.hero.category}}</p>
                 </div>
                 <figure class="hero-figure">
                     <img class="screen" src="images/spectral-editor.webp" width="1440" height="1095" fetchpriority="high" alt="{{product.hero.image}}">
                     <figcaption>{{product.hero.caption}}</figcaption>
                 </figure>
+                <section class="hero-copy" id="instrument" aria-labelledby="instrument-heading">
+                    <h2 id="instrument-heading">{{product.sample.title}}</h2>
+                    <p class="hero-description">{{product.sample.subtitle}} {{product.hero.description}}</p>
+                    <a class="primary-link" href="#from-the-vault">{{product.hero.listen}} <span aria-hidden="true">↓</span></a>
+                    <p class="hero-description"><strong>{{product.hero.trial}} {{product.trial.requirements}}</strong></p>
+                    <div class="raw-email-prompt" data-raw-email-prompt hidden>
+                        <a class="raw-email-open" href="#email-download-links" data-raw-email-open>{{product.email.link}}</a>
+                        <p class="raw-email-privacy">{{product.email.privacy}}</p>
+                    </div>
+                </section>
             </div>
         </section>
 
-        <section class="instrument wrap" id="instrument" aria-labelledby="instrument-heading">
+        <div class="instrument instrument-details wrap">
             <div class="instrument-intro">
-                <h2 id="instrument-heading">{{product.sample.title}}</h2>
+                <h3>{{product.sample.import_heading}}</h3>
                 <p>{{product.sample.description}}</p>
             </div>
             <div class="feature-grid">
@@ -86,7 +90,7 @@
                     <p>{{product.effects.description}}</p>
                 </article>
             </div>
-        </section>
+        </div>
 
         <section class="vault" id="from-the-vault" aria-labelledby="vault-heading">
             <div class="wrap">
@@ -104,7 +108,7 @@
                         </a>
                     </figure>
                 </div>
-                <ul class="vault-grid" role="list">
+                <ul class="vault-grid vault-featured" role="list">
                     <li>
                         <h3 id="demo-driven-double-saw-bass">{{product.vault.track.driven_double_saw_bass}}</h3>
                         <audio controls preload="none" aria-labelledby="demo-driven-double-saw-bass">
@@ -126,6 +130,14 @@
                             <a href="audio/dub-strings.mp3" aria-describedby="demo-dub-strings">{{product.vault.fallback}}</a>
                         </audio>
                     </li>
+                </ul>
+                <div class="demo-trial">
+                    <a class="primary-link demo-trial-download" href="#download">{{product.download.trialAction}}</a>
+                    <div data-raw-email-prompt hidden>
+                        <a class="primary-link" href="#email-download-links" data-raw-email-open>{{product.email.action}}</a>
+                    </div>
+                </div>
+                <ul class="vault-grid" role="list">
                     <li>
                         <h3 id="demo-round-filter-bass">{{product.vault.track.round_filter_bass}}</h3>
                         <audio controls preload="none" aria-labelledby="demo-round-filter-bass">
@@ -246,6 +258,12 @@
                     </audio>
                 </li>
             </ul>
+            <div class="demo-trial">
+                <a class="primary-link demo-trial-download" href="#download">{{product.download.trialAction}}</a>
+                <div data-raw-email-prompt hidden>
+                    <a class="primary-link" href="#email-download-links" data-raw-email-open>{{product.email.action}}</a>
+                </div>
+            </div>
         </section>
 
         <section class="release" aria-labelledby="release-heading">
@@ -255,13 +273,6 @@
                     <p>{{product.release.formats}}</p>
                 </div>
                 <div class="release-grid">
-                    <div id="buy" class="release-option">
-                        <h3>{{product.buy.title}}</h3>
-                        <p>{{product.buy.description}} <a href="eula/">{{product.buy.terms}}</a></p>
-                        <p>{{product.buy.platforms}} <a href="#activation">{{product.activation.jumpLink}}</a></p>
-                        <a class="primary-link" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus">{{product.buy.button}}</a>
-                        <p><small>{{product.activation.attribution}} <a href="https://moonbase.sh/">{{product.activation.provider}}</a>.</small></p>
-                    </div>
                     <div id="download" class="release-option">
                         <h3>{{product.download.title}}</h3>
                         <p>{{product.download.description}}</p>
@@ -270,6 +281,7 @@
                             <div data-raw-email-form data-loading="{{product.email.loading}}" data-retry="{{product.email.retry}}" data-error="{{product.email.error}}"></div>
                         </details>
                         <p class="raw-email-privacy" data-raw-email-prompt hidden>{{product.email.privacy}}</p>
+                        <p>{{product.activation.trial}} <strong>{{product.trial.requirements}}</strong></p>
                         <div class="platform-downloads">
                             <a class="download-link" href="https://ruminantaudioworks.moonbase.sh/api/customer/inventory/products/harmonculus/download/mac/latest">{{product.download.button}}</a>
                             <a class="download-link" href="https://ruminantaudioworks.moonbase.sh/api/customer/inventory/products/harmonculus/download/0.4.0/000e0c0e-4588-489f-83c2-8106b5a66acd">{{product.download.windows}}</a>
@@ -284,10 +296,18 @@
                             <a class="download-link" href="https://mpc.ruminantaudioworks.com/harmonculus/">{{product.download.mpc}}</a>
                         </div>
                     </div>
+                    <div id="buy" class="release-option">
+                        <h3>{{product.buy.title}}</h3>
+                        <p>{{product.buy.description}} <a href="eula/">{{product.buy.terms}}</a></p>
+                        <p>{{product.buy.platforms}} <a href="#activation">{{product.activation.jumpLink}}</a></p>
+                        <a class="primary-link" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus">{{product.buy.button}}</a>
+                        <p class="release-small-print"><small>{{product.activation.attribution}} <a href="https://moonbase.sh/">{{product.activation.provider}}</a>. {{product.buy.storeAccountAge}}</small></p>
+                    </div>
                 </div>
                 <section id="activation" class="release-intro release-activation" aria-labelledby="activation-heading">
                     <h3 id="activation-heading">{{product.activation.title}}</h3>
                     <p>{{product.activation.online}}</p>
+                    <p>{{product.activation.checks}}</p>
                     <p>{{product.activation.offline}} <a href="https://ruminantaudioworks.moonbase.sh/activate">{{product.activation.offlineLink}}</a></p>
                     <p><small>{{product.activation.attribution}} <a href="https://moonbase.sh/">{{product.activation.provider}}</a>.</small></p>
                 </section>
