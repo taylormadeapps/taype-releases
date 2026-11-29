@@ -22,7 +22,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/analytics-consent.css">
+<link rel="stylesheet" href="/assets/youtube-embed.css">
+<link rel="stylesheet" href="/assets/testimonials.css?v=9dc7ee3">
 <script defer src="/assets/analytics-consent.js"></script>
+<script defer src="/assets/youtube-embed.js"></script>
+<script defer src="https://raw-download-links.edgeware.workers.dev/form.js"></script>
 
 <style>
 /* ============================================================
@@ -896,102 +900,13 @@ dialog#screenshot-zoom img {
 
 .tape-sessions-link {
     display: inline-flex;
-    margin-top: 1.25rem;
+    margin-top: 0.75rem;
     font-size: 0.9rem;
     font-weight: 700;
 }
 
 .tape-sessions-video {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
-}
-
-.tape-sessions-video iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-
-/* ---- Testimonials ---- */
-
-.saying {
-    text-align: center;
-}
-
-.saying-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3rem 2.5rem;
-    max-width: 920px;
-    margin: 2rem auto 0;
-    align-items: start;
-}
-
-.saying-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.saying-photo-link,
-.saying-card picture,
-.saying-card img {
-    display: block;
-    width: 148px;
-    height: 148px;
-    border-radius: 50%;
-}
-
-.saying-card img {
-    object-fit: cover;
-    border: 1px solid var(--border);
-}
-
-.saying-card blockquote {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    font-weight: 400;
-    line-height: 1.65;
-    margin: 1.35rem 0 1.15rem;
-}
-
-.saying-name {
-    color: var(--text);
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-}
-
-.saying-name a {
-    color: inherit;
-}
-
-.saying-name a:hover {
-    color: var(--brass);
-}
-
-.saying-credit {
-    color: var(--brass);
-    font-size: 0.88rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 0.25rem;
-}
-
-.saying-credits {
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    font-weight: 400;
-    line-height: 1.5;
 }
 
 /* ---- Community ---- */
@@ -1222,10 +1137,6 @@ footer {
     .hero-logo { width: min(240px, 62vw); height: auto; }
     .pricing-cards { grid-template-columns: 1fr; }
     .community-grid { grid-template-columns: 1fr; }
-    .saying-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-    }
 }
 
 /* ---- Gregism (rotating tagline) ---- */
@@ -1338,6 +1249,10 @@ with a different kind of DAW</p>
             Fewer modes, fewer menus, more music.
         </p>
     </div>
+    <div class="raw-email-prompt " data-raw-email-prompt lang="en-GB" hidden>
+        <a class="raw-email-open" href="#email-download-links" data-raw-email-open id="email-hero-link">On your phone? Email yourself the download link.</a>
+        <p class="raw-email-privacy" id="email-hero-privacy">RAW will not store your email address or add you to a mailing list.</p>
+      </div>
     <p class="gregism" id="gregism"></p>
 </section>
 
@@ -1503,8 +1418,14 @@ with a different kind of DAW</p>
     <p id="download-copy" style="color: var(--text-muted); margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;">
         Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence.
     </p>
+    <p id="download-no-card" lang="en-GB" style="color: var(--text-muted); margin-bottom: 1rem;">No card or email signup required.</p>
+    <details id="email-download-links" class="raw-email-details raw-email-centered" data-raw-email-details data-raw-email-product="taype" data-raw-email-breakpoint="640px" lang="en-GB" hidden>
+        <summary id="email-download-summary">On your phone? Email yourself the download link.</summary>
+        <div data-raw-email-form data-loading="Loading email form…" data-retry="Try again" data-error="The email form couldn’t load. Try again, or use the download links below."></div>
+      </details>
+      <p class="raw-email-privacy" data-raw-email-prompt id="email-download-privacy" lang="en-GB" hidden>RAW will not store your email address or add you to a mailing list.</p>
     <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 0.75rem;">
-        <a id="download-apply" href="https://github.com/taylormadeapps/taype-releases/releases/download/v1.6.0/Taype-1.6.0.pkg" class="btn-primary" target="_blank" rel="noopener">
+        <a id="download-apply" href="https://github.com/taylormadeapps/taype-releases/releases/download/v1.6.1/Taype-1.6.1.pkg" class="btn-primary" target="_blank" rel="noopener">
             Download now
         </a>
     </div>
@@ -1614,7 +1535,7 @@ with a different kind of DAW</p>
 
         Your licence includes the current Era and the next, usually giving you 2 years of feature updates and 3 years of maintenance coverage.
 
-        On renewal, existing users receive a significant discount when moving from any previous version.
+        Existing users receive a significant discount on an optional paid upgrade from any previous version.
     </p>
     <p id="pricing-ownership-note" class="pricing-ownership-note">
         Your licensed Eras remain yours. They do not stop working when support coverage ends.
@@ -1629,9 +1550,14 @@ with a different kind of DAW</p>
 
 <section id="tape-sessions" class="tape-sessions">
     <h2 id="tape-sessions-heading">Tape Sessions</h2>
-    <div class="tape-sessions-video">
-        <iframe id="tape-sessions-embed" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" title="TayPE Tape Sessions YouTube playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <div class="tape-sessions-video youtube-player" data-youtube-player>
+        <img class="youtube-preview" src="/assets/img/screenshot-tape-machine-960.webp" alt="" loading="lazy" decoding="async">
+        <button id="tape-sessions-load" class="youtube-load" type="button" aria-describedby="tape-sessions-notice" data-youtube-load hidden>Load playlist</button>
+        <template>
+            <iframe id="tape-sessions-embed" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" title="TayPE Tape Sessions YouTube playlist" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </template>
     </div>
+    <p id="tape-sessions-notice" class="youtube-notice">Loading the playlist connects to YouTube. Google may use cookies and browser storage when you use the player.</p>
     <a id="tape-sessions-youtube" class="tape-sessions-link" href="https://www.youtube.com/playlist?list=PLSENy4ukLmJafWKpKxoTzFAtqF6x4UzVA" target="_blank" rel="noopener">Watch on YouTube &rarr;</a>
 </section>
 
@@ -1682,33 +1608,39 @@ with a different kind of DAW</p>
 <!-- Testimonials                                                 -->
 <!-- ============================================================ -->
 
-<section class="saying" id="they-say">
-    <h2 id="saying-heading">Testimonials</h2>
-    <div class="saying-grid">
-        <article class="saying-card">
-            <a class="saying-photo-link" href="https://soundbetter.com/profiles/514874-charles-goodan" target="_blank" rel="noopener">
-                <picture>
-                    <source type="image/webp" srcset="/assets/img/made-in-taype/charles-goodan-320.webp 320w, /assets/img/made-in-taype/charles-goodan-640.webp 640w, /assets/img/made-in-taype/charles-goodan-720.webp 720w" sizes="148px">
-                    <img id="saying-photo" src="/assets/img/made-in-taype/charles-goodan-320.jpg" srcset="/assets/img/made-in-taype/charles-goodan-320.jpg 320w, /assets/img/made-in-taype/charles-goodan-640.jpg 640w, /assets/img/made-in-taype/charles-goodan-720.jpg 720w" sizes="148px" alt="Charles Goodan" width="320" height="320" loading="lazy" decoding="async">
-                </picture>
-            </a>
-            <blockquote id="saying-quote">“When I don’t feel like using a DAW, I use Taype.”</blockquote>
-            <p class="saying-name"><a id="saying-name" href="https://soundbetter.com/profiles/514874-charles-goodan" target="_blank" rel="noopener">Charles Goodan</a></p>
-            <p id="saying-credit" class="saying-credit">Grammy, Album of the Year — Supernatural by Santana, Producer</p>
-            <p id="saying-credits" class="saying-credits">Santana, Dust Brothers, The Rolling Stones, Beck, Fight Club, Hanson, Linkin Park, Morphine, Scissors for Lefty, Harper Simon, Garfunkel and Oates</p>
-        </article>
-        <article class="saying-card">
-            <a class="saying-photo-link" href="https://www.itsofficialrugged.com/#music" target="_blank" rel="noopener">
-                <picture>
-                    <source type="image/webp" srcset="/assets/img/made-in-taype/the-rugged-320.webp 320w, /assets/img/made-in-taype/the-rugged-640.webp 640w, /assets/img/made-in-taype/the-rugged-720.webp 720w" sizes="148px">
-                    <img src="/assets/img/made-in-taype/the-rugged-320.jpg" srcset="/assets/img/made-in-taype/the-rugged-320.jpg 320w, /assets/img/made-in-taype/the-rugged-640.jpg 640w, /assets/img/made-in-taype/the-rugged-720.jpg 720w" sizes="148px" alt="The Rugged" width="320" height="320" loading="lazy" decoding="async">
-                </picture>
-            </a>
-            <blockquote id="saying-rugged-quote">“TAYPE feels like somebody figured out how to bottle the sonics and visual language of the golden eras of recording, then wire it into a modern workflow. You get the warmth, character, and tactile vibe that made those records special, without giving up the speed, flexibility, and precision we expect from today’s technology. It’s nostalgia without the limitations — and that’s a pretty damn cool place to make music.”</blockquote>
-            <p class="saying-name"><a id="saying-rugged-name" href="https://www.itsofficialrugged.com/#music" target="_blank" rel="noopener">The Rugged</a></p>
-            <p id="saying-rugged-credit" class="saying-credit">Producer · Artist · Bassist</p>
-            <p id="saying-rugged-credits" class="saying-credits">Official Biz, Brownmark (Prince &amp; The Revolution), Sananda Maitreya (formerly Terence Trent D’Arby)</p>
-        </article>
+<section id="they-say" aria-labelledby="saying-heading">
+    <div class="testimonials-inner">
+        <h2 id="saying-heading">Testimonials</h2>
+        <div class="testimonials-grid">
+            <figure>
+                <a class="testimonial-photo-link" href="https://soundbetter.com/profiles/514874-charles-goodan" target="_blank" rel="noopener">
+                    <picture>
+                        <source type="image/webp" srcset="/assets/img/made-in-taype/charles-goodan-320.webp 320w, /assets/img/made-in-taype/charles-goodan-640.webp 640w, /assets/img/made-in-taype/charles-goodan-720.webp 720w" sizes="80px">
+                        <img id="saying-photo" src="/assets/img/made-in-taype/charles-goodan-320.jpg" srcset="/assets/img/made-in-taype/charles-goodan-320.jpg 320w, /assets/img/made-in-taype/charles-goodan-640.jpg 640w, /assets/img/made-in-taype/charles-goodan-720.jpg 720w" sizes="80px" alt="Charles Goodan" width="320" height="320" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <blockquote dir="auto" id="saying-quote">“When I don’t feel like using a DAW, I use Taype.”</blockquote>
+                <figcaption dir="auto">
+                    <a id="saying-name" href="https://soundbetter.com/profiles/514874-charles-goodan" target="_blank" rel="noopener">Charles Goodan</a>
+                    <p id="saying-credit">Grammy, Album of the Year — Supernatural by Santana, Producer</p>
+                    <p id="saying-credits">Santana, Dust Brothers, The Rolling Stones, Beck, Fight Club, Hanson, Linkin Park, Morphine, Scissors for Lefty, Harper Simon, Garfunkel and Oates</p>
+                </figcaption>
+            </figure>
+            <figure>
+                <a class="testimonial-photo-link" href="https://www.itsofficialrugged.com/#music" target="_blank" rel="noopener">
+                    <picture>
+                        <source type="image/webp" srcset="/assets/img/made-in-taype/the-rugged-320.webp 320w, /assets/img/made-in-taype/the-rugged-640.webp 640w, /assets/img/made-in-taype/the-rugged-720.webp 720w" sizes="80px">
+                        <img src="/assets/img/made-in-taype/the-rugged-320.jpg" srcset="/assets/img/made-in-taype/the-rugged-320.jpg 320w, /assets/img/made-in-taype/the-rugged-640.jpg 640w, /assets/img/made-in-taype/the-rugged-720.jpg 720w" sizes="80px" alt="The Rugged" width="320" height="320" loading="lazy" decoding="async">
+                    </picture>
+                </a>
+                <blockquote dir="auto" id="saying-rugged-quote">“TAYPE feels like somebody figured out how to bottle the sonics and visual language of the golden eras of recording, then wire it into a modern workflow. You get the warmth, character, and tactile vibe that made those records special, without giving up the speed, flexibility, and precision we expect from today’s technology. It’s nostalgia without the limitations — and that’s a pretty damn cool place to make music.”</blockquote>
+                <figcaption dir="auto">
+                    <a id="saying-rugged-name" href="https://www.itsofficialrugged.com/#music" target="_blank" rel="noopener">The Rugged</a>
+                    <p id="saying-rugged-credit">Producer · Artist · Bassist</p>
+                    <p id="saying-rugged-credits">Official Biz, Brownmark (Prince &amp; The Revolution), Sananda Maitreya (formerly Terence Trent D’Arby)</p>
+                </figcaption>
+            </figure>
+        </div>
     </div>
 </section>
 
@@ -1734,7 +1666,7 @@ with a different kind of DAW</p>
         <a id="footer-site-data" href="/site-data/">Cookie Policy</a>
     </div>
     <p id="footer-copy" class="footer-copy">
-        &copy; 2026 <a href="/ruminant-audio-works/">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
+        &copy; 2026 <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
     </p>
 </footer>
 
