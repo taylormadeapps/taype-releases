@@ -175,6 +175,16 @@ body > footer a {
 #taype-landing figure img {
   border-radius: .4rem;
 }
+#taype-landing .session-testimonials {
+  --cream: #211b16;
+  --copy: #5e5347;
+  --brass: #714817;
+  --brass-hover: #4b2f15;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: .4rem;
+  background: #fff;
+  color-scheme: light;
+}
 #taype-landing .session-testimonials .session-pair {
   margin-top: 1.4rem;
 }
@@ -199,6 +209,14 @@ body > footer a {
 #taype-landing .session-testimonials a {
   color: var(--brass);
   font-weight: 650;
+  text-underline-offset: .16em;
+}
+#taype-landing .session-testimonials a:hover {
+  color: var(--brass-hover);
+}
+#taype-landing .session-testimonials a:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
 }
 #taype-landing .session-closing {
   display: grid;

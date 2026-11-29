@@ -911,6 +911,19 @@ dialog#screenshot-zoom img {
 /* ---- Testimonials ---- */
 
 .saying {
+    --text: #211b16;
+    --text-muted: #332b23;
+    --text-dim: #5e5347;
+    --brass: #714817;
+    --brass-hover: #4b2f15;
+    --border: #ded6ca;
+    inline-size: calc(100% - 2.5rem);
+    margin-block: clamp(1.75rem, 5vw, 3.25rem);
+    padding: clamp(1.75rem, 5.5vw, 3.75rem) clamp(1.25rem, 4vw, 3rem);
+    border-radius: .4rem;
+    background: #fff;
+    color: var(--text);
+    color-scheme: light;
     text-align: center;
 }
 
@@ -961,10 +974,17 @@ dialog#screenshot-zoom img {
 
 .saying-name a {
     color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .16em;
 }
 
 .saying-name a:hover {
     color: var(--brass);
+}
+
+.saying a:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
 }
 
 .saying-credit {
