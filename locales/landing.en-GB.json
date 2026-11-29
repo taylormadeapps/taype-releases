@@ -1,0 +1,16 @@
+{
+  "new_tricks.logo_alt": "Model Context Protocol (MCP)",
+  "new_tricks.heading": "New Tricks",
+  "new_tricks.voice": "Ready for another take? Ask a connected AI voice assistant to roll while you keep your hands on your instrument.",
+  "new_tricks.accessibility": "You can also ask what’s in the session, hear the answer and make changes by voice. That can help if you’re visually impaired, have limited mobility or find physical controls difficult or tiring to use.",
+  "new_tricks.optional": "TayPE has no built-in AI. However, you can connect Claude, Codex or any other MCP-compatible software. The connection is entirely optional and off by default.",
+  "new_tricks.workflows": "More involved workflows can run through assistant skills or simply old-school scripting. That keeps TayPE’s human surface lean so you can stay in the flow.",
+  "new_tricks.video_play": "Play the TayPE voice-control demo",
+  "new_tricks.video_label": "Tom records eight bars in TayPE using voice commands with Codex",
+  "new_tricks.video_error": "The video couldn’t load. Select play to try again, or open the transcript below.",
+  "new_tricks.transcript_heading": "Video transcript",
+  "new_tricks.transcript_opening": "Tom asks, “Hey TayPE, are you there?” Codex replies, “Yep, I’m here.”",
+  "new_tricks.transcript_request": "Tom says, “Okay, you’re gonna record eight bars of that, please.” Codex replies, “Sure, I’ll set that up.”",
+  "new_tricks.transcript_count_in": "Codex says, “Counting in now, then recording eight bars on track one. Here we go.”",
+  "new_tricks.transcript_take": "Tom plays the part and the recorded take appears on track one in TayPE. The closing card reads “DAW AI done right” and describes using AI to support the craft."
+}

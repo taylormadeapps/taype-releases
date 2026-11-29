@@ -175,6 +175,92 @@ body > footer a {
 #taype-landing figure img {
   border-radius: .4rem;
 }
+#taype-landing .session-new-tricks {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 58ch);
+  grid-template-areas: "demo copy";
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.35rem, 3vw, 2rem);
+  margin-block-start: 1lh;
+}
+#taype-landing .session-new-tricks-copy {
+  grid-area: copy;
+}
+#taype-landing .session-new-tricks-demo {
+  grid-area: demo;
+}
+#taype-landing .session-new-tricks-heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+#taype-landing .session-mcp-logo {
+  flex: none;
+  width: 2.5rem;
+  border-radius: .4rem;
+}
+#taype-landing .session-demo-poster,
+#taype-landing .session-new-tricks-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: .4rem;
+}
+#taype-landing .session-demo-poster {
+  display: grid;
+  place-items: center;
+}
+#taype-landing .session-demo-poster > * {
+  grid-area: 1 / 1;
+}
+#taype-landing .session-demo-poster img {
+  border-radius: inherit;
+}
+#taype-landing .session-demo-play {
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--room);
+}
+#taype-landing .session-demo-play::before {
+  content: "";
+  border-block: .55rem solid transparent;
+  border-inline-start: .85rem solid currentColor;
+  margin-inline-start: .15rem;
+}
+#taype-landing .session-demo-poster:hover .session-demo-play {
+  background: var(--brass-hover);
+}
+#taype-landing .session-demo-poster:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+#taype-landing .session-demo-status:not(:empty) {
+  margin-block-start: .65rem;
+}
+#taype-landing .session-new-tricks-demo details {
+  margin-top: .65rem;
+}
+#taype-landing .session-new-tricks-demo summary {
+  color: var(--brass);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  #taype-landing .session-new-tricks {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "demo";
+  }
+  #taype-landing .session-new-tricks-demo {
+    width: min(100%, 16rem);
+    justify-self: center;
+  }
+}
 #taype-landing .session-closing {
   display: grid;
   gap: 1.5rem;
