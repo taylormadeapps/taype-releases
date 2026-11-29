@@ -1,0 +1,31 @@
+    <section id="new-tricks" class="session-new-tricks" aria-labelledby="taype-new-tricks-heading">
+      <div class="session-new-tricks-copy">
+        <header class="session-new-tricks-heading">
+          <h2 id="taype-new-tricks-heading">{{new_tricks.heading}}</h2>
+          <img class="session-mcp-logo" src="/assets/img/mcp-logo.png" alt="{{new_tricks.logo_alt}}" width="200" height="200" loading="lazy" decoding="async">
+        </header>
+        <p>{{new_tricks.voice}}</p>
+        <p>{{new_tricks.accessibility}}</p>
+        <p>{{new_tricks.optional}}</p>
+        <p>{{new_tricks.workflows}}</p>
+      </div>
+      <div class="session-new-tricks-demo">
+        <div data-session-demo>
+          <a class="session-demo-poster" href="/assets/video/taype-mcp-demo.mp4" aria-label="{{new_tricks.video_play}}">
+            <img src="/assets/img/campaign/taype-mcp-demo.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="">
+            <span class="session-demo-play" aria-hidden="true"></span>
+          </a>
+          <template>
+            <video controls playsinline width="1080" height="1920" tabindex="0" aria-label="{{new_tricks.video_label}}"></video>
+          </template>
+          <p class="session-demo-status" role="status" data-video-error="{{new_tricks.video_error}}"></p>
+        </div>
+        <details>
+          <summary>{{new_tricks.transcript_heading}}</summary>
+          <p>{{new_tricks.transcript_opening}}</p>
+          <p>{{new_tricks.transcript_request}}</p>
+          <p>{{new_tricks.transcript_count_in}}</p>
+          <p>{{new_tricks.transcript_take}}</p>
+        </details>
+      </div>
+    </section>
