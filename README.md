@@ -50,8 +50,9 @@ The desktop release history uses the published Moonbase notes. The desktop
 release workflow refreshes its data, HTML and `harmonculus/pluginhub.json` with
 `python3 scripts/render_harmonculus.py --refresh-release-history --expected-version VERSION`.
 Moonbase must list the matching macOS and Windows installers before the refresh.
-PluginHub uses the manifest to check for updates and links to the desktop
-download section. Regular rendering and `--check` use the saved data offline.
+PluginHub uses the manifest to check for updates, link to the desktop download
+section and the release history, and file Harmonculus as a synth. Regular
+rendering and `--check` use the saved data offline.
 
 ## Documentation
 

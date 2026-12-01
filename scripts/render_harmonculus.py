@@ -22,6 +22,7 @@ HISTORY_DATA = HISTORY_PAGE.with_name("published-releases.json")
 HISTORY_ENTRIES = "<!-- Published releases -->"
 PLUGINHUB_MANIFEST = PRODUCT / "pluginhub.json"
 DOWNLOAD_PAGE = "https://taype.ruminantaudioworks.com/harmonculus/#download"
+RELEASE_NOTES_PAGE = "https://taype.ruminantaudioworks.com/harmonculus/releases/"
 PAGES = (PRODUCT / "index.html", PRODUCT / "eula/index.html", HISTORY_PAGE)
 MOONBASE = "https://ruminantaudioworks.moonbase.sh"
 MOONBASE_PRODUCT = f"{MOONBASE}/api/customer/inventory/products/harmonculus"
@@ -143,6 +144,9 @@ def render_pluginhub_manifest(version: str) -> str:
             "version": version,
             "platform": "all",
             "download_url": DOWNLOAD_PAGE,
+            "release_notes_url": RELEASE_NOTES_PAGE,
+            "category": "Synth",
+            "subtype": "Additive resynthesis",
         }],
     }
     return json.dumps(manifest, indent=2) + "\n"
