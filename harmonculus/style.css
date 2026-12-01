@@ -366,6 +366,31 @@ html.screenshot-viewer-open { overflow: hidden; }
 
 .release-option .primary-link { margin-top: 0; }
 
+.release-history-link, .release-history-entry > p a {
+    color: var(--gold);
+    text-underline-offset: 0.22em;
+}
+
+.release-history {
+    max-width: 76ch;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+}
+
+.release-history h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+.release-history header p { margin-top: 0.75rem; color: var(--muted); }
+.release-history-entry { margin-top: 1.75rem; }
+.release-history-entry > h2 { font-size: 1.6rem; letter-spacing: -0.03em; }
+.release-history-entry + .release-history-entry {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+.release-history-entry time { color: var(--muted); }
+.release-history-notes { margin-top: 0.65rem; }
+.release-history-notes > * + * { margin-top: 0.65rem; }
+.release-history-notes pre { overflow-x: auto; }
+.release-history-entry > p { margin-top: 0.65rem; }
+
 .platform-downloads {
     display: grid;
     gap: 0.75rem;

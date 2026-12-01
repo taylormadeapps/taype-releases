@@ -138,5 +138,9 @@
   "product.vault.track.dub_strings": "Dub Strings",
   "product.vault.track.hollow_whistle_sweep": "Hollow Whistle Sweep",
   "product.vault.track.round_filter_bass": "Round Filter Bass",
-  "product.vault.track.tape_triangle_pad": "Tape Triangle Pad"
+  "product.vault.track.tape_triangle_pad": "Tape Triangle Pad",
+  "release_history.description": "Desktop release notes and downloads for Harmonculus.",
+  "release_history.heading": "Harmonculus desktop release history",
+  "release_history.older_downloads": "Sign in with the account that owns Harmonculus to download earlier versions.",
+  "release_history.title": "Release history"
 }
