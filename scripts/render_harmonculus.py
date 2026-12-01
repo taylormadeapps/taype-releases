@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render or check the Harmonculus product and licence pages."""
+"""Render or check the Harmonculus product, licence and user guide pages."""
 
 import argparse
 import html
@@ -13,6 +13,10 @@ from render_product_sections import render_product_sections
 PRODUCT = Path(__file__).resolve().parents[1] / "harmonculus"
 TOKEN = re.compile(r"\{\{([a-zA-Z0-9_.]+)\}\}")
 PAGES = (PRODUCT / "index.html", PRODUCT / "eula/index.html")
+GUIDE_DOWNLOADS = {
+    "desktop": "../../#download",
+    "mpc": "https://mpc.ruminantaudioworks.com/harmonculus/#download",
+}
 TAYPE_PREVIEW = """
         <a class="screen-link taype-preview" href="/product/">
             <img class="screen" src="/assets/img/screenshot-tape-machine-960.webp"
@@ -20,6 +24,23 @@ TAYPE_PREVIEW = """
                  sizes="(max-width: 56rem) 92vw, 50vw" width="960" height="591" loading="lazy" decoding="async"
                  alt="{{product.taype.preview.alt}}">
         </a>"""
+
+
+def guide_templates() -> dict[Path, str]:
+    directory = PRODUCT / "guides"
+    template = (directory / "index.template.html").read_text(encoding="utf-8")
+    pages = {}
+    for platform, download_url in GUIDE_DOWNLOADS.items():
+        source = template.replace("{{guide.platform}}", platform)
+        source = source.replace("{{guide.download_url}}", download_url)
+        for key in ("title", "description"):
+            source = source.replace("{{guide.page." + key + "}}", "{{guide." + platform + "." + key + "}}")
+        for edition in GUIDE_DOWNLOADS:
+            current = ' aria-current="page"' if edition == platform else ""
+            source = source.replace("{{guide." + edition + ".current}}", current)
+        content = (directory / platform / "content.html").read_text(encoding="utf-8")
+        pages[directory / platform / "index.html"] = source.replace("{{guide.content}}", content.rstrip("\n"))
+    return pages
 
 
 def render() -> dict[Path, str]:
@@ -34,6 +55,7 @@ def render() -> dict[Path, str]:
         extra_footer_links='<a href="eula/">{{product.footer.eula}}</a>',
         taype_preview=TAYPE_PREVIEW,
     )
+    templates.update(guide_templates())
     used_keys = {key for template in templates.values() for key in TOKEN.findall(template)}
     missing = used_keys - catalogue.keys()
     unused = catalogue.keys() - used_keys
@@ -57,7 +79,7 @@ def main() -> None:
                 raise SystemExit(f"{page} is stale. Run scripts/render_harmonculus.py")
         else:
             page.write_text(source, encoding="utf-8")
-    print("Harmonculus product and licence pages match their templates and source locale")
+    print("Harmonculus product, licence and user guide pages match their sources")
 
 
 if __name__ == "__main__":

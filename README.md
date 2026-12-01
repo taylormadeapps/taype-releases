@@ -40,7 +40,8 @@ for supported Gen 1 and Gen 2 standalone Akai MPCs via RAW Catalogue, with ZIPs
 for manual installation.
 One Harmonculus licence covers all supported platforms.
 
-Edit the templates and source locale under `harmonculus/`, then run
+The Harmonculus product page links to English desktop and MPC user guides.
+Edit the templates, source locale and guide content under `harmonculus/`, then run
 `python3 scripts/render_harmonculus.py`. Run it with `--check` to verify the
 published HTML matches. The matching company showcase is generated with
 `python3 scripts/render_company_products.py`.
