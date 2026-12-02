@@ -145,8 +145,7 @@ h1 {
 
 .screen {
     width: 100%;
-    border: 1px solid #5b5040;
-    border-radius: 0.65rem;
+    border: 1px solid transparent;
     background: #17140f;
 }
 
@@ -211,8 +210,6 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.025em; }
     list-style: none;
 }
 
-.faceplate-grid .screen-link, .faceplate-grid .screen { border-radius: 0.35rem; }
-
 .faceplate-grid p {
     margin-top: 0.45rem;
     font-size: 0.8rem;
@@ -220,7 +217,7 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.025em; }
     text-align: center;
 }
 
-.screen-link { display: block; border-radius: 0.65rem; }
+.screen-link { display: block; }
 .screen-link:hover .screen { border-color: var(--gold); }
 .screen-link[data-screenshot] { cursor: zoom-in; }
 
