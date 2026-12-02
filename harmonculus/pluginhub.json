@@ -3,7 +3,7 @@
   "plugins": [
     {
       "name": "Harmonculus",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "platform": "all",
       "download_url": "https://taype.ruminantaudioworks.com/harmonculus/#download",
       "release_notes_url": "https://taype.ruminantaudioworks.com/harmonculus/releases/",

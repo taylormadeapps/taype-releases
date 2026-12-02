@@ -1,6 +1,11 @@
 {
-  "currentVersion": "0.6.0",
+  "currentVersion": "0.6.1",
   "releases": [
+    {
+      "version": "0.6.1",
+      "published": "2026-12-02",
+      "notesHtml": "<p>Harmonculus 0.6.1 revoices the factory presets so they no longer drive the output compressor hard. Pads, drones and other held sounds keep their sustain open instead of pumping, no instrument preset uses an instant compressor attack, and each preset's level is set with Output Trim so its peaks sit at about -12 dBFS. Percussion presets return to their original compression, and the factory kits are unchanged. Reload a factory preset in a saved project to hear its new voicing.</p>"
+    },
     {
       "version": "0.6.0",
       "published": "2026-12-02",
