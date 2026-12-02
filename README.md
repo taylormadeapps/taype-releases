@@ -46,6 +46,14 @@ Edit the templates, source locale and guide content under `harmonculus/`, then r
 published HTML matches. The matching company showcase is generated with
 `python3 scripts/render_company_products.py`.
 
+The desktop release history uses the published Moonbase notes. The desktop
+release workflow refreshes its data, HTML and `harmonculus/pluginhub.json` with
+`python3 scripts/render_harmonculus.py --refresh-release-history --expected-version VERSION`.
+Moonbase must list the matching macOS and Windows installers before the refresh.
+PluginHub uses the manifest to check for updates, link to the desktop download
+section and the release history, and file Harmonculus as a synth. Regular
+rendering and `--check` use the saved data offline.
+
 ## Documentation
 
 Full user guide and reference at [ruminant-audio-works.gitbook.io/taype](https://ruminant-audio-works.gitbook.io/taype/)

@@ -60,7 +60,6 @@
                 <section class="hero-copy" id="instrument" aria-labelledby="instrument-heading">
                     <h2 id="instrument-heading">{{product.sample.title}}</h2>
                     <p class="hero-description">{{product.sample.subtitle}} {{product.hero.description}}</p>
-                    <a class="primary-link" href="#from-the-vault">{{product.hero.listen}} <span aria-hidden="true">↓</span></a>
                     <p class="hero-description"><strong>{{product.hero.trial}} {{product.trial.requirements}}</strong></p>
                     <div class="raw-email-prompt" data-raw-email-prompt hidden>
                         <a class="raw-email-open" href="#email-download-links" data-raw-email-open>{{product.email.link}}</a>
@@ -71,9 +70,72 @@
         </section>
 
         <div class="instrument instrument-details wrap">
-            <div class="instrument-intro">
-                <h3>{{product.sample.import_heading}}</h3>
-                <p>{{product.sample.description}}</p>
+            <ul class="faceplate-grid" role="list">
+                <li>
+                    <a class="screen-link" href="images/faceplates/red.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/red-480.webp" srcset="images/faceplates/red-480.webp 480w, images/faceplates/red.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.red}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.red}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/orange.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/orange-480.webp" srcset="images/faceplates/orange-480.webp 480w, images/faceplates/orange.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.orange}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.orange}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/yellow.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/yellow-480.webp" srcset="images/faceplates/yellow-480.webp 480w, images/faceplates/yellow.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.yellow}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.yellow}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/green.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/green-480.webp" srcset="images/faceplates/green-480.webp 480w, images/faceplates/green.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.green}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.green}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/blue.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/blue-480.webp" srcset="images/faceplates/blue-480.webp 480w, images/faceplates/blue.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.blue}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.blue}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/indigo.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/indigo-480.webp" srcset="images/faceplates/indigo-480.webp 480w, images/faceplates/indigo.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.indigo}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.indigo}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/violet.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/violet-480.webp" srcset="images/faceplates/violet-480.webp 480w, images/faceplates/violet.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.violet}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.violet}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/pink.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/pink-480.webp" srcset="images/faceplates/pink-480.webp 480w, images/faceplates/pink.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.pink}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.pink}}</p>
+                </li>
+                <li>
+                    <a class="screen-link" href="images/faceplates/powder-pink.webp" data-screenshot>
+                        <img class="screen" src="images/faceplates/powder-pink-480.webp" srcset="images/faceplates/powder-pink-480.webp 480w, images/faceplates/powder-pink.webp 1440w" sizes="(max-width: 65rem) 31vw, 8rem" width="480" height="365" loading="lazy" decoding="async" alt="{{product.faceplates.image.powder_pink}}">
+                    </a>
+                    <p aria-hidden="true">{{product.faceplates.name.powder_pink}}</p>
+                </li>
+            </ul>
+            <div class="instrument-columns">
+                <div class="instrument-intro">
+                    <h3>{{product.faceplates.title}}</h3>
+                    <p>{{product.faceplates.description}}</p>
+                    <a class="primary-link" href="#from-the-vault">{{product.hero.listen}} <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="instrument-intro">
+                    <h3>{{product.sample.import_heading}}</h3>
+                    <p>{{product.sample.description}}</p>
+                </div>
             </div>
             <div class="feature-grid">
                 <article class="feature">
@@ -132,12 +194,6 @@
                         </audio>
                     </li>
                 </ul>
-                <div class="demo-trial">
-                    <a class="primary-link demo-trial-download" href="#download">{{product.download.trialAction}}</a>
-                    <div data-raw-email-prompt hidden>
-                        <a class="primary-link" href="#email-download-links" data-raw-email-open>{{product.email.action}}</a>
-                    </div>
-                </div>
                 <ul class="vault-grid" role="list">
                     <li>
                         <h3 id="demo-round-filter-bass">{{product.vault.track.round_filter_bass}}</h3>
@@ -175,6 +231,12 @@
                         </audio>
                     </li>
                 </ul>
+                <div class="demo-trial">
+                    <a class="primary-link demo-trial-download" href="#download">{{product.download.trialAction}}</a>
+                    <div data-raw-email-prompt hidden>
+                        <a class="primary-link" href="#email-download-links" data-raw-email-open>{{product.email.action}}</a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -277,6 +339,7 @@
                     <div id="download" class="release-option">
                         <h3>{{product.download.title}}</h3>
                         <p>{{product.download.description}}</p>
+                        <p><a class="release-history-link" href="releases/">{{release_history.title}}</a></p>
                         <details id="email-download-links" class="raw-email-details" data-raw-email-details data-raw-email-product="harmonculus" data-raw-email-breakpoint="56rem" hidden>
                             <summary>{{product.email.link}}</summary>
                             <div data-raw-email-form data-loading="{{product.email.loading}}" data-retry="{{product.email.retry}}" data-error="{{product.email.error}}"></div>

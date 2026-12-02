@@ -141,7 +141,6 @@ h1 {
 }
 
 .primary-link { margin-top: 1.55rem; background: var(--gold); color: var(--ink); }
-.hero-copy .primary-link { margin-top: 0.95rem; }
 .primary-link:hover { background: #ffe3a3; color: var(--ink); }
 
 .screen {
@@ -190,6 +189,35 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.025em; }
 .instrument-details > .feature-grid {
     border-top: 1px solid var(--line);
     padding-top: clamp(1.6rem, 4vw, 3rem);
+}
+
+.instrument-details > .faceplate-grid { margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem); }
+
+.instrument-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.3rem, 3vw, 3rem);
+    margin-bottom: clamp(1.6rem, 4vw, 3rem);
+}
+
+.instrument-columns .instrument-intro { max-width: none; margin-bottom: 0; }
+
+.faceplate-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 0.9rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faceplate-grid .screen-link, .faceplate-grid .screen { border-radius: 0.35rem; }
+
+.faceplate-grid p {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
 }
 
 .screen-link { display: block; border-radius: 0.65rem; }
@@ -366,6 +394,31 @@ html.screenshot-viewer-open { overflow: hidden; }
 
 .release-option .primary-link { margin-top: 0; }
 
+.release-history-link, .release-history-entry > p a {
+    color: var(--gold);
+    text-underline-offset: 0.22em;
+}
+
+.release-history {
+    max-width: 76ch;
+    padding-block: clamp(2rem, 5vw, 4rem);
+    overflow-wrap: anywhere;
+}
+
+.release-history h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+.release-history header p { margin-top: 0.75rem; color: var(--muted); }
+.release-history-entry { margin-top: 1.75rem; }
+.release-history-entry > h2 { font-size: 1.6rem; letter-spacing: -0.03em; }
+.release-history-entry + .release-history-entry {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+.release-history-entry time { color: var(--muted); }
+.release-history-notes { margin-top: 0.65rem; }
+.release-history-notes > * + * { margin-top: 0.65rem; }
+.release-history-notes pre { overflow-x: auto; }
+.release-history-entry > p { margin-top: 0.65rem; }
+
 .platform-downloads {
     display: grid;
     gap: 0.75rem;
@@ -448,6 +501,7 @@ main .taype-link {
     }
 
     .hero-figure { max-width: 38rem; }
+    .instrument-columns { grid-template-columns: minmax(0, 1fr); }
     .hero-copy { max-width: 38rem; }
     h1 { font-size: clamp(2.35rem, 10vw, 5rem); }
     .hero-line { font-size: clamp(1.55rem, 5.7vw, 3.25rem); }
@@ -456,6 +510,7 @@ main .taype-link {
 @media (max-width: 65rem) {
     .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vault-featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .faceplate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1rem; }
 }
 
 @media (max-width: 39rem) {
