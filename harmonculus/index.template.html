@@ -22,6 +22,7 @@
     <script defer src="/assets/analytics-consent.js"></script>
     <script defer src="https://raw-download-links.edgeware.workers.dev/form.js"></script>
     <script defer src="vault.js"></script>
+    <script defer src="referral.js"></script>
     <script defer src="screenshot-viewer.js"></script>
 </head>
 <body>
@@ -45,6 +46,18 @@
     </header>
 
     <main id="main" tabindex="-1">
+        <div class="wrap">
+            <section id="referral-consent" class="referral-consent" aria-labelledby="referral-consent-title" data-error-text="{{product.referral.error}}" hidden>
+                <h2 id="referral-consent-title">{{product.referral.title}}</h2>
+                <p>{{product.referral.copy}}</p>
+                <p><a href="/site-data/#harmonculus-affiliate-tracking" target="_blank" rel="noopener noreferrer">{{product.referral.details}}</a></p>
+                <p class="referral-consent-status" data-referral-status role="status" aria-live="polite"></p>
+                <div class="referral-consent-actions">
+                    <button type="button" data-referral-allow>{{product.referral.allow}}</button>
+                    <button type="button" data-referral-decline>{{product.referral.decline}}</button>
+                </div>
+            </section>
+        </div>
         <section class="hero" aria-labelledby="product-name">
             <div class="wrap hero-grid">
                 <div class="hero-heading">

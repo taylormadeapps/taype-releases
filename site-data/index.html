@@ -249,7 +249,7 @@ footer {
 <main class="policy-content">
 
 <h1>Cookie Policy</h1>
-<p class="last-updated">Last updated: 28 November 2026</p>
+<p class="last-updated">Last updated: 2 December 2026</p>
 
 <p>
     <!-- vv:video.policy.cookies -->Analytics cookies, affiliate tracking and optional YouTube players each follow the choices described below.<!-- /vv -->
@@ -311,6 +311,28 @@ footer {
     and no affiliate cookie is created.
 </p>
 
+<h2 id="harmonculus-affiliate-tracking">Harmonculus affiliate tracking</h2>
+<p>
+    Harmonculus affiliate links end in a short referral code, for example
+    <strong>?ref=name</strong>. On the Harmonculus page here or on the
+    Harmonculus page at mpc.ruminantaudioworks.com, we ask whether you want
+    to allow referral tracking. No third-party script is loaded.
+</p>
+<p>
+    If you choose <strong>Allow referral tracking</strong>, we store the
+    referral code in a cookie named <strong>raw_hm_ref</strong> on
+    ruminantaudioworks.com, so both Harmonculus pages can read it. The cookie
+    lasts for 90 days. While it is present, the Buy links on those pages send
+    the code to Moonbase, our store, which records it with your order so the
+    person who referred you can be paid commission. Your price does not
+    change. If you later follow another Harmonculus affiliate link, its code
+    replaces the stored one.
+</p>
+<p>
+    If you choose <strong>Continue without tracking</strong>, the referral
+    code is removed from the address and no cookie is created.
+</p>
+
 <h2><!-- vv:video.policy.heading -->Optional YouTube players<!-- /vv --></h2>
 <p><!-- vv:video.policy.body -->Tape Sessions, Made in Taype and the Vintage Vocoder introduction use YouTube’s privacy-enhanced player. We load each player and connect to YouTube only when you choose to load it. Google then receives connection and playback information and may use cookies or browser storage. Reloading the page restores the unloaded preview. Watch on YouTube opens YouTube directly, where Google’s privacy policy applies.<!-- /vv --></p>
 
@@ -327,12 +349,12 @@ footer {
 <h2>Change your affiliate choice</h2>
 <div class="cookie-control">
     <p>
-        You can remove the affiliate cookie from this browser here. This
-        prevents this site from using the existing click identifier on future
-        visits. To request erasure of a referral record already held by Lemon
-        Squeezy on our behalf, email us at the address below.
+        You can remove the TayPE and Harmonculus affiliate cookies from this
+        browser here. This stops this site from using an existing referral on
+        future visits. To request erasure of a referral record already held by
+        Lemon Squeezy or Moonbase on our behalf, email us at the address below.
     </p>
-    <button id="remove-affiliate-cookie" type="button">Remove affiliate tracking cookie</button>
+    <button id="remove-affiliate-cookie" type="button">Remove affiliate tracking cookies</button>
     <p id="remove-affiliate-cookie-status" class="cookie-control-status" role="status" aria-live="polite"></p>
 </div>
 
@@ -377,7 +399,6 @@ const removeAffiliateCookie = document.getElementById("remove-affiliate-cookie")
 const removeAffiliateCookieStatus = document.getElementById("remove-affiliate-cookie-status");
 
 removeAffiliateCookie.addEventListener("click", () => {
-    const cookieName = "ls_aff_ref";
     const hostname = window.location.hostname;
     const registrableDomain = hostname.split(".").slice(-2).join(".");
     const domains = new Set([
@@ -387,13 +408,15 @@ removeAffiliateCookie.addEventListener("click", () => {
         `.${registrableDomain}`,
     ]);
 
-    document.cookie = `${cookieName}=; Max-Age=0; path=/`;
-    domains.forEach((domain) => {
-        document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
+    ["ls_aff_ref", "raw_hm_ref"].forEach((cookieName) => {
+        document.cookie = `${cookieName}=; Max-Age=0; path=/`;
+        domains.forEach((domain) => {
+            document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
+        });
     });
 
     removeAffiliateCookieStatus.textContent =
-        "The affiliate tracking cookie has been removed from this browser.";
+        "The affiliate tracking cookies have been removed from this browser.";
 });
 </script>
 

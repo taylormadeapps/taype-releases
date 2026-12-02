@@ -22,6 +22,7 @@
     <script defer src="/assets/analytics-consent.js"></script>
     <script defer src="https://raw-download-links.edgeware.workers.dev/form.js"></script>
     <script defer src="vault.js"></script>
+    <script defer src="referral.js"></script>
     <script defer src="screenshot-viewer.js"></script>
 </head>
 <body>
@@ -45,6 +46,18 @@
     </header>
 
     <main id="main" tabindex="-1">
+        <div class="wrap">
+            <section id="referral-consent" class="referral-consent" aria-labelledby="referral-consent-title" data-error-text="This browser did not accept the referral cookie. You can continue without it." hidden>
+                <h2 id="referral-consent-title">Support the person who sent you</h2>
+                <p>This is an affiliate link. With your permission, we will keep the referral code in a cookie on this browser for 90 days, so the person who sent you can earn commission if you buy Harmonculus here or on the MPC site. It costs you nothing.</p>
+                <p><a href="/site-data/#harmonculus-affiliate-tracking" target="_blank" rel="noopener noreferrer">How affiliate tracking works</a></p>
+                <p class="referral-consent-status" data-referral-status role="status" aria-live="polite"></p>
+                <div class="referral-consent-actions">
+                    <button type="button" data-referral-allow>Allow referral tracking</button>
+                    <button type="button" data-referral-decline>Continue without tracking</button>
+                </div>
+            </section>
+        </div>
         <section class="hero" aria-labelledby="product-name">
             <div class="wrap hero-grid">
                 <div class="hero-heading">
