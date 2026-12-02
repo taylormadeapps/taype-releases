@@ -509,3 +509,34 @@ main .taype-link {
     .feature-grid { row-gap: 2rem; }
     .site-header nav { width: 100%; }
 }
+
+/* Affiliate referral consent, shown only for a ?ref= link (referral.js). */
+.referral-consent {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 45rem;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    border-radius: 0.35rem;
+}
+.referral-consent[hidden] { display: none; }
+.referral-consent h2 { margin: 0; font-size: 1.05rem; }
+.referral-consent p { margin: 0; color: var(--muted); line-height: 1.6; }
+.referral-consent a { color: var(--gold); text-underline-offset: 3px; }
+.referral-consent-status:empty { display: none; }
+.referral-consent-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.referral-consent-actions button {
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--gold);
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--gold);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.referral-consent-actions button:hover { background: var(--gold); color: var(--ink); }
+.referral-consent-actions button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
