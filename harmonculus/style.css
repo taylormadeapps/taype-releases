@@ -210,13 +210,6 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.025em; }
     list-style: none;
 }
 
-.faceplate-grid p {
-    margin-top: 0.45rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-align: center;
-}
-
 .screen-link { display: block; }
 .screen-link:hover .screen { border-color: var(--gold); }
 .screen-link[data-screenshot] { cursor: zoom-in; }
@@ -507,7 +500,7 @@ main .taype-link {
 @media (max-width: 65rem) {
     .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .vault-featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .faceplate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1rem; }
+    .faceplate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 39rem) {
