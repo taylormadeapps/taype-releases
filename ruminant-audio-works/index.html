@@ -374,9 +374,12 @@ h1,
     line-height: 1.06;
 }
 
-.product-feature .product-tagline {
+.product-details .product-tagline {
     margin-bottom: 0.65rem;
     color: var(--brass);
+}
+
+.product-feature .product-tagline {
     font-size: clamp(1.06rem, 1.6vw, 1.23rem);
 }
 
@@ -782,23 +785,24 @@ footer {
     <section id="products" class="page-section products" aria-labelledby="products-heading">
         <h2 id="products-heading">Our products</h2>
         <div class="product-grid">
-            <a class="product-card product-feature" href="/harmonculus/" aria-labelledby="product-harmonculus">
+            <a class="product-card product-feature" href="/" aria-labelledby="product-taype">
+                <div class="product-details">
+                    <h3 id="product-taype" class="product-title">TayPE <span class="product-arrow" aria-hidden="true">→</span></h3>
+                    <p class="product-tagline">Old Skool. New Tricks.</p>
+                    <p>A tape-inspired DAW for making records with the immediacy of an analogue studio.</p>
+                </div>
+                <div class="product-media">
+                    <img src="/assets/img/screenshot-tape-machine-960.webp" width="960" height="591" alt="TayPE’s tape machine with two white reels above a multitrack mixer" loading="lazy" decoding="async">
+                </div>
+            </a>
+            <a class="product-card" href="/harmonculus/" aria-labelledby="product-harmonculus">
+                <div class="product-media">
+                    <img src="/harmonculus/images/spectral-editor.webp" width="1440" height="1095" alt="Harmonculus showing the Crossing Harmonic Bands preset and its multicoloured 3D partial surface" loading="lazy" decoding="async">
+                </div>
                 <div class="product-details">
                     <h3 id="product-harmonculus" class="product-title">Harmonculus <span class="product-arrow" aria-hidden="true">→</span></h3>
                     <p class="product-tagline">Sculpt the sound. Play the music.</p>
                     <p>An additive synthesiser that turns samples into playable instruments. Shape the individual harmonics and how they move over time.</p>
-                </div>
-                <div class="product-media">
-                    <img src="/harmonculus/images/spectral-editor.webp" width="1440" height="1095" alt="Harmonculus showing the Crossing Harmonic Bands preset and its multicoloured 3D partial surface" loading="lazy" decoding="async">
-                </div>
-            </a>
-            <a class="product-card" href="/" aria-labelledby="product-taype">
-                <div class="product-media">
-                    <img src="/assets/img/screenshot-tape-machine-960.webp" width="960" height="591" alt="TayPE’s tape machine with two white reels above a multitrack mixer" loading="lazy" decoding="async">
-                </div>
-                <div class="product-details">
-                    <h3 id="product-taype" class="product-title">TayPE <span class="product-arrow" aria-hidden="true">→</span></h3>
-                    <p>A tape-inspired recording workstation for making records with the immediacy of an analogue studio.</p>
                 </div>
             </a>
             <a class="product-card" href="/vintage-vocoder/" aria-labelledby="product-vocoder">

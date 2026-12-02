@@ -143,7 +143,8 @@
   <h2>Shape and play a sound</h2>
   <h3 id="voicing">Voicing, pitch and glide</h3>
   <p>On <strong>Voicing</strong>, set <strong>Mode</strong> to <strong>Poly</strong> for chords, <strong>Mono</strong> to retrigger on each note, or <strong>Legato</strong> to carry playback and envelopes across overlapping notes.</p>
-  <p>Held notes, unison and release tails share six voices. In Poly, two unison voices allow up to three notes. The last adjustment to <strong>Polyphony</strong> or unison <strong>Voices</strong> takes priority. The other drops if needed. <strong>Detune</strong> offsets the unison pitches and <strong>Spread</strong> sets their stereo width.</p>
+  <p>Held notes, unison and release tails share six voices on Gen 1 and twelve on Gen 2. Unison allows up to six voices per note on both. In Poly, two unison voices per note allow up to three notes on Gen 1 and six on Gen 2.</p>
+  <p>The last adjustment to <strong>Polyphony</strong> or unison <strong>Voices</strong> takes priority. The other drops if needed. <strong>Detune</strong> offsets the unison pitches and <strong>Spread</strong> sets their stereo width. Imported patches keep their saved counts until you adjust them. A patch can play more of its requested voices on Gen 2.</p>
   <p>Use <strong>Transpose</strong> for semitones, <strong>Fine Tune</strong> for cents, <strong>Bend Range</strong> for the pitch wheel and <strong>Vintage</strong> for slow pitch drift. Turn on <strong>Glide</strong> and set <strong>Time</strong>. Use <strong>Legato Only</strong> for overlapping notes and <strong>Quantise</strong> for semitone steps.</p>
   <h3 id="arpeggiator">Arpeggiator</h3>
   <p>On <strong>Arp</strong>, switch <strong>Arp</strong> on and hold a chord. Set the note order with <strong>Direction</strong>, the range with <strong>Octaves</strong> and the step length with <strong>Division</strong>. <strong>Gate</strong> sets the percentage of each step before the note releases. A MIDI sustain pedal holds the input chord.</p>
@@ -187,7 +188,7 @@
   <p>Kit’s Root Note applies to every Harmonculus instance on the MPC. The Root Note on Source tunes the selected sound.</p>
   <h3 id="edit-kit-pads">Load and edit a pad</h3>
   <p>Tap a tile to select its pad silently. Tap <strong>Load Sound</strong> or <strong>Replace Sound</strong> to load a preset. Use <strong>Source</strong> to import a WAV or partial design for the selected pad. <strong>Clear Pad</strong> empties it.</p>
-  <p>Set <strong>Pitch</strong>, <strong>Fine Tune</strong>, <strong>Pan</strong> and <strong>Trim</strong> on Kit. Assign pads to the same <strong>Mute Group</strong> to have one hit cut the others, such as a closed hi-hat cutting an open one. The sound pages edit the selected pad. All pads share six voices, including tails and unison.</p>
+  <p>Set <strong>Pitch</strong>, <strong>Fine Tune</strong>, <strong>Pan</strong> and <strong>Trim</strong> on Kit. Assign pads to the same <strong>Mute Group</strong> to have one hit cut the others, such as a closed hi-hat cutting an open one. The sound pages edit the selected pad. All pads share the instance’s voice limit, including unison and release tails.</p>
   <h3 id="kit-effect-buses">Send a pad to an effect bus</h3>
   <p>On <strong>FX</strong>, choose <strong>Bus A</strong>, <strong>Bus B</strong> or <strong>Bus C</strong> and set up its effects. On Kit, raise the matching <strong>Send A</strong>, <strong>Send B</strong> or <strong>Send C</strong> for the pad. The sends follow its compression, Trim and pan.</p>
   <p>Kit Mode uses the shared buses in place of the pad preset’s insert effects. <strong>Return %</strong> sends part of an effect’s wet signal to the kit mix and passes the rest to the next enabled effect. The last enabled effect returns its full wet signal. For parallel delay and reverb, put them on separate buses and raise both sends.</p>
@@ -238,6 +239,9 @@
 
 <section id="system">
   <h2>System settings and troubleshooting</h2>
+  <h3 id="check-for-updates">Check for updates</h3>
+  <p><strong>System</strong> shows the <a href="https://mpc.ruminantaudioworks.com/harmonculus/">Harmonculus MPC product address</a> before you check for updates. Open it on a phone or computer for release and download information. With your MPC online, tap <strong>Check for updates</strong> to compare the running and available revisions.</p>
+  <p>To install on the MPC, open <strong>RAW MPC Plugin Loader</strong>, refresh <strong>RAW Catalogue</strong> and select <strong>Harmonculus</strong>. Save your project before installing the update and restarting MPC.</p>
   <h3 id="high-quality">High Quality</h3>
   <p><strong>System → High Quality</strong> defaults to Off to save CPU. Turn it on to reduce aliasing from the filter and Soft Clip on bright or heavily driven sounds. The setting applies to all Harmonculus instances on the MPC. Changing it briefly fades the output.</p>
   <h3 id="troubleshooting">If something is missing</h3>

@@ -68,6 +68,7 @@
             <dt>Linux x86-64 or ARM64, glibc 2.35 or later</dt>
             <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans.</dd>
         </dl>
+        <p>Click the RAW badge in the footer to open About. <strong>Release history</strong> opens the desktop release page in your browser. Use <strong>Check for updates</strong> to look for a newer version. Choose <strong>Download update</strong> if an installer is available for your platform. Close your DAW before installing.</p>
     </section>
 
     <section id="activation" aria-labelledby="activation-heading">
@@ -96,7 +97,7 @@
             </a>
             <figcaption>Beating Mallet is at the top of the right-hand column.</figcaption>
         </figure>
-        <p>If your editor shows a <strong>?</strong> beside the RAW badge, click it to turn hover instructions on or off. It starts on and remembers your choice across DAW restarts. Full file paths and partial frequencies remain available on hover.</p>
+        <p>Click the <strong>?</strong> immediately to the left of the RAW badge to turn hover instructions on or off. It starts on and remembers your choice across DAW restarts. Full file paths and partial frequencies remain available on hover.</p>
     </section>
 
     <section id="sculpt" aria-labelledby="sculpt-heading">
@@ -105,9 +106,11 @@
         <ol>
             <li>Choose <strong>Import sample</strong> on <strong>Sculpt</strong> or drop one audio file onto Harmonculus. Try a recording of a sustained note. If analysis fails, the alert gives the reason and the current sound stays loaded.</li>
             <li>Play MIDI notes to hear the analysed sound. Click <strong>Preview</strong> to hear the original. If the analyser guessed the wrong note, set <strong>Root</strong> to the note you recorded.</li>
-            <li>Drag the middle handle on the playback rail to choose a time slice. Drag along a ridge in the 3D graph to edit one partial over time, or draw across the bars in the 2D graph to edit partials in the selected slice.</li>
-            <li>At 1%, <strong>Time Brush</strong> reaches one slice and <strong>Freq Brush</strong> one partial. Increase either for a wider brush. Hold <kbd>Shift</kbd> and drag to adjust all partials in a slice together. Right-drag to rotate the 3D plot. Scroll or pinch to zoom.</li>
+            <li>Drag the middle handle on the playback rail to choose a time slice. In the 3D graph, drag along a ridge to draw over time, or hold <kbd>Command</kbd> on macOS or <kbd>Ctrl</kbd> on Windows and Linux to draw across partials in the selected slice. In the 2D graph, draw across the bars to set their levels.</li>
+            <li>At 1%, <strong>Time Brush</strong> reaches one slice and <strong>Freq Brush</strong> one partial. Widen either brush to spread a 3D edit. Nearby points move toward the drawn level as you draw along time or across partials. The change fades to zero at the brush edge.</li>
+            <li>On the 3D graph, hold <kbd>Shift</kbd> and drag along time. The grabbed partial follows the cursor as usual. The other sounding partials follow your vertical movement even after the grabbed partial reaches the floor or ceiling. Their cuts stop just above silence. Only <strong>Time Brush</strong> sets how far the edit fades past the stroke.</li>
         </ol>
+        <p>Right-drag to rotate the 3D graph. Scroll or pinch to zoom.</p>
         <figure>
             <a class="screen-link" href="../../images/spectral-editor.webp" data-screenshot aria-label="Enlarge the Sculpt screenshot">
                 <img class="screen" src="../../images/spectral-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
