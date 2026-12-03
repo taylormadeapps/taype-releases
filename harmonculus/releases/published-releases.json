@@ -1,6 +1,11 @@
 {
-  "currentVersion": "0.6.1",
+  "currentVersion": "0.6.3",
   "releases": [
+    {
+      "version": "0.6.3",
+      "published": "2026-12-02",
+      "notesHtml": "<p>Harmonculus 0.6.3 is a smaller download. The factory partial designs for Starter Partials now come as a separate download, the Harmonculus Factory Partials pack, with install steps in the Harmonculus guide. The installer creates an empty Factory Partials folder for the pack, and upgrading keeps a pack that is already installed. Factory presets and kits are unchanged.</p>"
+    },
     {
       "version": "0.6.1",
       "published": "2026-12-02",
