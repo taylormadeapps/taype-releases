@@ -36,6 +36,8 @@ changes to either instance do not alter the other.
 
 Drop a dragged insert onto a row you can see. Letting go over the fader, or
 over a part of the rack scrolled out of view, leaves the inserts as they were.
+Letting go below the eighth row puts the insert in the eighth row, and the
+plug-in that was there leaves the rack.
 
 Deleting an insert from the strip keeps playback running, although the change
 may cause a brief audio discontinuity. Its window closes and stays closed when
