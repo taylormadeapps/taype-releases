@@ -2,6 +2,7 @@
     <p>On this page</p>
     <ul>
         <li><a href="#install">Installation</a></li>
+        <li><a href="#factory-partials">Factory partials</a></li>
         <li><a href="#activation">Activation</a></li>
         <li><a href="#first-sound">First sound</a></li>
         <li><a href="#sculpt">Sculpt</a></li>
@@ -26,6 +27,26 @@
             <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans.</dd>
         </dl>
         <p>Click the RAW badge in the footer to open About. <strong>Release history</strong> opens the desktop release page in your browser. Use <strong>Check for updates</strong> to look for a newer version. Choose <strong>Download update</strong> if an installer is available for your platform. Close your DAW before installing.</p>
+    </section>
+
+    <section id="factory-partials" aria-labelledby="factory-partials-heading">
+        <h2 id="factory-partials-heading">Install the factory partials</h2>
+        <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials…</strong>. The installer creates an empty <strong>Factory Partials</strong> folder for it.</p>
+        <ol>
+            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v1/Harmonculus-Factory-Partials-v1.zip">Download the Harmonculus Factory Partials pack</a> (119 MB) and extract the ZIP.</li>
+            <li>In Harmonculus, open <strong>Starter Partials…</strong> and choose <strong>Open Factory Folder</strong>.</li>
+            <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into the folder that opens. macOS asks for an administrator password. Windows may ask for administrator permission.</li>
+            <li>Close and reopen <strong>Starter Partials…</strong>.</li>
+        </ol>
+        <dl>
+            <dt>macOS</dt>
+            <dd><code>/Library/Application Support/Ruminant Audio Works/Harmonculus/Factory Partials</code></dd>
+            <dt>Windows</dt>
+            <dd><code>C:\ProgramData\Ruminant Audio Works\Harmonculus\Factory Partials</code></dd>
+            <dt>Linux</dt>
+            <dd><code>~/.local/share/Ruminant Audio Works/Harmonculus/Factory Partials</code>, or under <code>$XDG_DATA_HOME</code> when it is set to an absolute path</dd>
+        </dl>
+        <p>The pack includes these steps as a README for each platform. Harmonculus updates keep the pack. To turn any factory preset into a partial design without the pack, load the preset, open <strong>Starter Partials…</strong> and choose <strong>Save Partials As…</strong>.</p>
     </section>
 
     <section id="activation" aria-labelledby="activation-heading">
@@ -79,7 +100,7 @@
         <p>Drag the upper grip on the playback rail to set the start and the lower grip to set the end. Turn on <strong>Loop</strong> and set its points on the second rail. The loop repeats while you hold a note. <strong>Ping-Pong</strong> alternates between forward and backward playback. When you release the key, playback continues forward during the VCA release.</p>
         <p>Use <strong>Speed</strong> to change playback time independently of pitch. For a duration tied to the DAW tempo, enable <strong>Tempo Lock</strong> and choose a note length or number of bars. With Loop on, that duration covers one full cycle, including both directions in Ping-Pong. Turning Tempo Lock off restores the manual Speed setting.</p>
         <h3>Start from an existing partial design</h3>
-        <p>Open <strong>Starter Partials…</strong> to load a factory design or your own partial CSV. It replaces the partials and starts at full range with Loop off. Your synth and effects settings stay in place.</p>
+        <p>Open <strong>Starter Partials…</strong> to load a factory design or your own partial CSV. Factory designs need the <a href="#factory-partials">factory partials pack</a>. It replaces the partials and starts at full range with Loop off. Your synth and effects settings stay in place.</p>
         <p><strong>Reset Sample</strong> restores the partials and root note from the original analysis or starter design. Undo with <kbd>Command</kbd>+<kbd>Z</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux. Add <kbd>Shift</kbd> to redo.</p>
     </section>
 

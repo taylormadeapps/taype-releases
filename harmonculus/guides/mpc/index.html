@@ -45,6 +45,7 @@
   <p>On this page</p>
   <ul>
     <li><a href="#install">Install and open Harmonculus</a></li>
+    <li><a href="#factory-partials">Install the factory partials</a></li>
     <li><a href="#activation">Activate Harmonculus</a></li>
     <li><a href="#interface">Find your way around</a></li>
     <li><a href="#source">Load and save sounds</a></li>
@@ -75,6 +76,18 @@
     <li><strong>Online.</strong> Connect the MPC to the internet. Open <strong>RAW Catalogue</strong> and select <strong>Harmonculus</strong>.</li>
   </ul>
   <p>On MPC OS 3.10.1 or later, use <strong>Install to</strong> to choose a drive for a fresh install. Tap <strong>Install</strong>, save your project, then return to RAW and tap <strong>Continue</strong> followed by <strong>Restart Now</strong>. After restarting, open Harmonculus on a Plugin track.</p>
+</section>
+
+<section id="factory-partials">
+  <h2>Install the factory partials</h2>
+  <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials</strong>. Harmonculus installs with an empty <code>Partials</code> folder for it.</p>
+  <ol>
+    <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v1/Harmonculus-Factory-Partials-v1.zip">Download the Harmonculus Factory Partials pack</a> (119 MB) and extract the ZIP on your computer.</li>
+    <li>Connect the drive Harmonculus is installed on. Connect an SD card or USB drive to your computer, or connect the MPC in Computer Mode for its internal drive.</li>
+    <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into <code>VST2 Plugins/Ruminant Audio Works - VST - Harmonculus/Content/Partials</code> on that drive.</li>
+    <li>Eject the drive or leave Computer Mode, then open <strong>Starter Partials</strong>.</li>
+  </ol>
+  <p>Installing a Harmonculus update replaces the plug-in folder, so copy the pack in again after each update. To turn any factory preset into a partial design without the pack, load the preset, open <strong>Starter Partials</strong> and tap <strong>Save Partials</strong>.</p>
 </section>
 
 <section id="activation">
@@ -118,7 +131,7 @@
     <li>Use <strong>Root Note</strong> to correct the estimated note if the sound plays out of tune. C4 is MIDI note 60 on Source.</li>
   </ol>
   <h3 id="starter-partials">Start from a partial design</h3>
-  <p>Tap <strong>Starter Partials</strong> to load a factory design or a partials CSV. Loading a WAV or design opens the full playback range and switches Loop off. The synth and effect settings carry over.</p>
+  <p>Tap <strong>Starter Partials</strong> to load a factory design or a partials CSV. Factory designs need the <a href="#factory-partials">factory partials pack</a>. Loading a WAV or design opens the full playback range and switches Loop off. The synth and effect settings carry over.</p>
   <p>To save only the partials, open <strong>Starter Partials</strong>, tap <strong>Save Partials</strong>, enter a unique name and tap <strong>Save Partials</strong> again. The CSV appears under <strong>User</strong> and opens in the desktop edition. Use <strong>Save Preset</strong> for the whole sound.</p>
 </section>
 
