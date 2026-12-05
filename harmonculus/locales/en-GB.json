@@ -131,7 +131,7 @@
   "product.referral.details": "How affiliate tracking works",
   "product.referral.error": "This browser did not accept the referral cookie. You can continue without it.",
   "product.referral.title": "Support the person who sent you",
-  "product.release.formats": "Harmonculus is available as VST3 and VST2 for macOS, Windows and Linux, AAX for macOS and Windows, and Audio Unit (AU) for macOS.",
+  "product.release.formats": "Harmonculus is available as VST3 and VST2 for macOS, Windows and Linux, AAX for macOS and Windows, Audio Unit (AU) for macOS, and a standalone app for macOS, Windows and Linux.",
   "product.release.title": "Get Harmonculus",
   "product.sample.description": "Import your own samples and Harmonculus will analyse them into partials. Or choose from 730 carefully tailored, ready-to-use partial templates in the factory bank. Draw the level of each partial over time, then loop the motion or lock it to the tempo of your session. Turn a drum hit into a sequence or stretch a chord into a drone.",
   "product.sample.import_heading": "Bring Your Own or Ready to Run",

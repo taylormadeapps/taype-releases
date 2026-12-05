@@ -4,6 +4,7 @@
         <li><a href="#install">Installation</a></li>
         <li><a href="#factory-partials">Factory partials</a></li>
         <li><a href="#activation">Activation</a></li>
+        <li><a href="#app">Standalone app</a></li>
         <li><a href="#first-sound">First sound</a></li>
         <li><a href="#sculpt">Sculpt</a></li>
         <li><a href="#play">Play</a></li>
@@ -17,14 +18,14 @@
 <article class="guide-content">
     <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install Harmonculus</h2>
-        <p><a href="../../#download">Download Harmonculus</a> and close your DAW before installing. Reopen the DAW and add Harmonculus to an instrument track.</p>
+        <p><a href="../../#download">Download Harmonculus</a> and close your DAW before installing. Reopen the DAW and add Harmonculus to an instrument track, or <a href="#app">open the Harmonculus app</a>.</p>
         <dl>
             <dt>macOS 12 or later</dt>
-            <dd>Run the universal <code>.pkg</code> installer. It supports Apple Silicon and Intel and includes Audio Unit (AUv2), VST3, VST2 and AAX Native.</dd>
+            <dd>Run the universal <code>.pkg</code> installer. It supports Apple Silicon and Intel and includes Audio Unit (AUv2), VST3, VST2, AAX Native and the Harmonculus app.</dd>
             <dt>Windows x64</dt>
-            <dd>Run the <code>.exe</code> installer and choose the formats you need. It includes VST3, VST2 and AAX Native. For VST2, add <code>Program Files\Common Files\VST2</code> to your DAW’s scan paths.</dd>
+            <dd>Run the <code>.exe</code> installer and choose the formats you need. It includes VST3, VST2, AAX Native and the Harmonculus app. For VST2, add <code>Program Files\Common Files\VST2</code> to your DAW’s scan paths.</dd>
             <dt>Linux x86-64 or ARM64, glibc 2.35 or later</dt>
-            <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans.</dd>
+            <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans. The Harmonculus app installs to <code>~/.local/bin/harmonculus</code>, in your applications menu under Sound &amp; Video or Multimedia.</dd>
         </dl>
         <p>Click the RAW badge in the footer to open About. <strong>Release history</strong> opens the desktop release page in your browser. Use <strong>Check for updates</strong> to look for a newer version. Choose <strong>Download update</strong> if an installer is available for your platform. Close your DAW before installing.</p>
     </section>
@@ -33,7 +34,7 @@
         <h2 id="factory-partials-heading">Install the factory partials</h2>
         <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials…</strong>. The installer creates an empty <strong>Factory Partials</strong> folder for it.</p>
         <ol>
-            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v1/Harmonculus-Factory-Partials-v1.zip">Download the Harmonculus Factory Partials pack</a> (119 MB) and extract the ZIP.</li>
+            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v2/Harmonculus-Factory-Partials-v2.zip">Download the Harmonculus Factory Partials pack</a> (125 MB) and extract the ZIP.</li>
             <li>In Harmonculus, open <strong>Starter Partials…</strong> and choose <strong>Open Factory Folder</strong>.</li>
             <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into the folder that opens. macOS asks for an administrator password. Windows may ask for administrator permission.</li>
             <li>Close and reopen <strong>Starter Partials…</strong>.</li>
@@ -59,6 +60,21 @@
             <li>On the offline computer, select or drop the returned <code>.mb</code> file into Harmonculus and click <strong>Activate offline</strong>.</li>
         </ol>
         <p>Open <strong>About Harmonculus</strong> from the RAW badge in the footer or from the activation screen to check your version, licence status or trial days remaining. Use <strong>Deactivate…</strong> to remove activation from this computer.</p>
+    </section>
+
+    <section id="app" aria-labelledby="app-heading">
+        <h2 id="app-heading">Play without a DAW</h2>
+        <p>The Harmonculus app plays the instrument through your audio interface and MIDI keyboard. It uses the same activation as the plug-ins. Open it from Applications on macOS, the Start menu on Windows, or Sound &amp; Video, or Multimedia, in your Linux applications menu.</p>
+        <p>The bar above the instrument holds <strong>Tempo</strong> and <strong>Audio/MIDI Settings</strong>. Tempo Lock, the arpeggiator and tempo-synced effects follow <strong>Tempo</strong>, from 20 to 300 BPM. <strong>Audio/MIDI Settings</strong> chooses the audio output, sample rate, buffer size and MIDI inputs. Every MIDI input starts enabled the first time you open the app.</p>
+        <dl>
+            <dt>macOS</dt>
+            <dd>Plays through Core Audio.</dd>
+            <dt>Windows</dt>
+            <dd>Plays through Windows Audio, DirectSound or ASIO.</dd>
+            <dt>Linux</dt>
+            <dd>Plays through ALSA, or through JACK while a JACK server runs.</dd>
+        </dl>
+        <p>The app remembers the sound, tempo, audio and MIDI settings and window position when you quit. If it cannot save or read them, it tells you.</p>
     </section>
 
     <section id="first-sound" aria-labelledby="first-sound-heading">
