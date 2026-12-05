@@ -47,6 +47,7 @@
         <li><a href="#install">Installation</a></li>
         <li><a href="#factory-partials">Factory partials</a></li>
         <li><a href="#activation">Activation</a></li>
+        <li><a href="#app">Standalone app</a></li>
         <li><a href="#first-sound">First sound</a></li>
         <li><a href="#sculpt">Sculpt</a></li>
         <li><a href="#play">Play</a></li>
@@ -60,14 +61,14 @@
 <article class="guide-content">
     <section id="install" aria-labelledby="install-heading">
         <h2 id="install-heading">Install Harmonculus</h2>
-        <p><a href="../../#download">Download Harmonculus</a> and close your DAW before installing. Reopen the DAW and add Harmonculus to an instrument track.</p>
+        <p><a href="../../#download">Download Harmonculus</a> and close your DAW before installing. Reopen the DAW and add Harmonculus to an instrument track, or <a href="#app">open the Harmonculus app</a>.</p>
         <dl>
             <dt>macOS 12 or later</dt>
-            <dd>Run the universal <code>.pkg</code> installer. It supports Apple Silicon and Intel and includes Audio Unit (AUv2), VST3, VST2 and AAX Native.</dd>
+            <dd>Run the universal <code>.pkg</code> installer. It supports Apple Silicon and Intel and includes Audio Unit (AUv2), VST3, VST2, AAX Native and the Harmonculus app.</dd>
             <dt>Windows x64</dt>
-            <dd>Run the <code>.exe</code> installer and choose the formats you need. It includes VST3, VST2 and AAX Native. For VST2, add <code>Program Files\Common Files\VST2</code> to your DAW’s scan paths.</dd>
+            <dd>Run the <code>.exe</code> installer and choose the formats you need. It includes VST3, VST2, AAX Native and the Harmonculus app. For VST2, add <code>Program Files\Common Files\VST2</code> to your DAW’s scan paths.</dd>
             <dt>Linux x86-64 or ARM64, glibc 2.35 or later</dt>
-            <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans.</dd>
+            <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans. The Harmonculus app installs to <code>~/.local/bin/harmonculus</code>, in your applications menu under Sound &amp; Video or Multimedia.</dd>
         </dl>
         <p>Click the RAW badge in the footer to open About. <strong>Release history</strong> opens the desktop release page in your browser. Use <strong>Check for updates</strong> to look for a newer version. Choose <strong>Download update</strong> if an installer is available for your platform. Close your DAW before installing.</p>
     </section>
@@ -76,7 +77,7 @@
         <h2 id="factory-partials-heading">Install the factory partials</h2>
         <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials…</strong>. The installer creates an empty <strong>Factory Partials</strong> folder for it.</p>
         <ol>
-            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v1/Harmonculus-Factory-Partials-v1.zip">Download the Harmonculus Factory Partials pack</a> (119 MB) and extract the ZIP.</li>
+            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v2/Harmonculus-Factory-Partials-v2.zip">Download the Harmonculus Factory Partials pack</a> (125 MB) and extract the ZIP.</li>
             <li>In Harmonculus, open <strong>Starter Partials…</strong> and choose <strong>Open Factory Folder</strong>.</li>
             <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into the folder that opens. macOS asks for an administrator password. Windows may ask for administrator permission.</li>
             <li>Close and reopen <strong>Starter Partials…</strong>.</li>
@@ -102,6 +103,21 @@
             <li>On the offline computer, select or drop the returned <code>.mb</code> file into Harmonculus and click <strong>Activate offline</strong>.</li>
         </ol>
         <p>Open <strong>About Harmonculus</strong> from the RAW badge in the footer or from the activation screen to check your version, licence status or trial days remaining. Use <strong>Deactivate…</strong> to remove activation from this computer.</p>
+    </section>
+
+    <section id="app" aria-labelledby="app-heading">
+        <h2 id="app-heading">Play without a DAW</h2>
+        <p>The Harmonculus app plays the instrument through your audio interface and MIDI keyboard. It uses the same activation as the plug-ins. Open it from Applications on macOS, the Start menu on Windows, or Sound &amp; Video, or Multimedia, in your Linux applications menu.</p>
+        <p>The bar above the instrument holds <strong>Tempo</strong> and <strong>Audio/MIDI Settings</strong>. Tempo Lock, the arpeggiator and tempo-synced effects follow <strong>Tempo</strong>, from 20 to 300 BPM. <strong>Audio/MIDI Settings</strong> chooses the audio output, sample rate, buffer size and MIDI inputs. Every MIDI input starts enabled the first time you open the app.</p>
+        <dl>
+            <dt>macOS</dt>
+            <dd>Plays through Core Audio.</dd>
+            <dt>Windows</dt>
+            <dd>Plays through Windows Audio, DirectSound or ASIO.</dd>
+            <dt>Linux</dt>
+            <dd>Plays through ALSA, or through JACK while a JACK server runs.</dd>
+        </dl>
+        <p>The app remembers the sound, tempo, audio and MIDI settings and window position when you quit. If it cannot save or read them, it tells you.</p>
     </section>
 
     <section id="first-sound" aria-labelledby="first-sound-heading">
@@ -149,13 +165,14 @@
 
     <section id="play" aria-labelledby="play-heading">
         <h2 id="play-heading">Set how the sound plays</h2>
-        <p>Set <strong>Play Mode</strong> to <strong>Poly</strong> for chords, <strong>Mono</strong> to retrigger on each note, or <strong>Legato</strong> to continue playback and envelopes across overlapping notes. Raise <strong>Voices</strong> under <strong>Unison</strong> to layer voices per note. In Poly, that can reduce how many notes you can play at once.</p>
+        <p>Set <strong>Play Mode</strong> to <strong>Poly</strong> for chords, <strong>Mono</strong> to retrigger on each note, or <strong>Legato</strong> to continue playback and envelopes across overlapping notes. Raise the <strong>Voices</strong> knob under <strong>Unison</strong> to layer voices per note. In Poly, that can reduce how many notes you can play at once. The <strong>Polyphony</strong> knob in <strong>Voice</strong> sets that note limit.</p>
         <ul>
             <li>Use the <strong>VCA Envelope</strong> to shape the note’s volume. Attack sets how fast it rises, Decay how fast it falls to Sustain, and Release how long it fades after you let go.</li>
-            <li>Enable <strong>Filter On</strong> and set <strong>Filter Mode</strong>, <strong>Cutoff</strong> and <strong>Resonance</strong>. The <strong>VCF Envelope</strong> moves the cutoff as the note plays. Use <strong>Amount</strong> to set how far it moves and in which direction.</li>
+            <li>Enable <strong>Filter</strong> and set <strong>Filter Mode</strong>, <strong>Cutoff</strong> and <strong>Resonance</strong>. <strong>Cutoff</strong> is the largest knob on Play and sits in <strong>Ladder Filter</strong>. The <strong>VCF Envelope</strong> moves the cutoff as the note plays. Use <strong>Amount</strong> to set how far it moves and in which direction.</li>
+            <li>Switch on <strong>Modern</strong> beside <strong>Filter</strong> in <strong>Ladder Filter</strong> to retain more low end as you raise <strong>Resonance</strong> in either low-pass mode. The choice is saved per sound. Sounds saved before Modern was added open with it off. A preset saved with Modern on requires an updated version of Harmonculus.</li>
             <li>In the <strong>Modulation Matrix</strong>, tick <strong>Mod Wheel</strong> on the row you want to control and set its <strong>Amount</strong>. With <strong>MPE</strong> on, each row also accepts one of Pitch (X), Slide (Y) or Pressure (Z) per note.</li>
-            <li>Use <strong>Arp On</strong> to play held notes as a sequence and set <strong>Direction</strong> to choose their order. <strong>Division</strong> sets the step length and <strong>Gate</strong> sets when the note releases within that step.</li>
-            <li><strong>Noise On</strong> adds noise before the filter. <strong>FET On</strong> enables the compressor.</li>
+            <li>Use <strong>Arp</strong> to play held notes as a sequence and set <strong>Direction</strong> to choose their order. <strong>Division</strong> sets the step length and <strong>Gate</strong> sets when the note releases within that step.</li>
+            <li><strong>Noise</strong> adds noise before the filter. Use the <strong>Gain</strong> knob below <strong>Colour</strong> to blend it with the partials. <strong>Compress</strong> enables the FET compressor.</li>
         </ul>
         <figure>
             <a class="screen-link" href="../../images/performance-editor.webp" data-screenshot aria-label="Enlarge the Play screenshot">
@@ -200,6 +217,12 @@
             <figcaption>Bentley Rhythm Ace Circuit Kit, with the Circuit Kick selected.</figcaption>
         </figure>
         <p>Kit Mode uses three shared effects buses in place of each pad’s insert effects. <strong>Return</strong> sends a share of an effect’s wet signal to the kit mix. The rest feeds the next enabled effect. The last enabled effect returns its entire wet signal.</p>
+        <p>In AUv2 and VST3, choose a pad’s <strong>Output</strong> beside <strong>Mute Group</strong>. <strong>Output 1</strong> through <strong>Output 16</strong> send the dry pad sound to mono outputs before pan. Turn on <strong>Also to Main</strong> to add the panned dry sound to <strong>Main</strong>. Choosing <strong>Main</strong> clears that option. Shared kit effects, the synth and raw sample preview play through <strong>Main</strong>.</p>
+        <ul>
+            <li><strong>AUv2</strong> makes all sixteen mono outputs available. If your DAW reads only <strong>Main</strong>, dry sound assigned only to a mono output is unheard. Route the output to a mixer channel or turn on <strong>Also to Main</strong>.</li>
+            <li><strong>VST3</strong> plays the pad once through <strong>Main</strong> when its assigned mono output is inactive. The pad keeps its assignment. Enable the output and route it to a mixer channel to hear it separately.</li>
+        </ul>
+        <p>Older kits open with every pad on <strong>Main</strong>. A kit saved with an auxiliary assignment needs a reader that supports HKIT version 5. If any pad uses <strong>Also to Main</strong>, the kit needs a version 6 reader. These requirements apply on MPC as well.</p>
     </section>
 
     <section id="presets" aria-labelledby="presets-heading">
@@ -207,7 +230,10 @@
         <p>Toggle <strong>Factory</strong> and <strong>User</strong> to control which libraries appear. Use <kbd>Up</kbd> and <kbd>Down</kbd> within a column, <kbd>Right</kbd> to open a folder and <kbd>Left</kbd> to go back a column. Moving to a preset loads it. <kbd>Escape</kbd> or <strong>Close</strong> keeps the last preset you loaded.</p>
         <p>Click a star to rate a file or click the same star again to clear it. Use the rating filter to find unrated files or files at or above a rating.</p>
         <p>The footer arrows step through the library. An asterisk marks edits to the loaded synth preset. Choose <strong>Init</strong> to reset the active slot to the initial patch.</p>
-        <p>Use <strong>A</strong> and <strong>B</strong> to compare two versions of a patch. The first switch to B copies A. <strong>A → B</strong> replaces B with A and keeps the current slot selected. A DAW project saves the active patch and restores it into A. Save both as separate presets to keep both versions.</p>
+        <p>Use <strong>A</strong> and <strong>B</strong> at the right of the footer, beside <strong>?</strong>, to compare two versions of a patch. The first switch to B copies A. <strong>A → B</strong> replaces B with A and keeps the current slot selected. A DAW project saves the active patch and restores it into A. Save both as separate presets to keep both versions.</p>
+        <p>Use the stars after the preset arrows to rate the active slot’s original library preset. The browser shows the same rating. Click the selected star again to clear it. If the preset name has an asterisk, rating it still applies to the original and keeps your edits.</p>
+        <p>In <strong>Kit Mode</strong>, the stars on the <strong>Kit</strong> tab rate the whole kit. On the sound tabs they rate the selected pad’s source preset, including after you edit the pad. The stars are available when Harmonculus can identify the original file in the library.</p>
+        <p>Existing ratings carry over when they belong to one file. If an older version shared a rating between a sound and a kit with matching library paths, rate each item separately after updating.</p>
         <ul>
             <li><strong>Save Preset As...</strong> in the preset browser saves the full sound. Enter a path such as <code>Bass/Sub/Warm</code> to create folders in your library, or use <strong>Browse…</strong> to choose a location.</li>
             <li><strong>Save Partials As…</strong> in <strong>Starter Partials…</strong> saves a reusable CSV under <code>Partials/</code>.</li>

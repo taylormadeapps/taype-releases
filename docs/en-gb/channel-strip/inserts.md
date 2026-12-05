@@ -39,6 +39,11 @@ over a part of the rack scrolled out of view, leaves the inserts as they were.
 Letting go below the eighth row puts the insert in the eighth row, and the
 plug-in that was there leaves the rack.
 
+If the row your drop would fill is out of view, hold the pointer still for a
+moment: the rack shows that row, opening to all eight rows if it has to, and
+lights it before you let go. Let go sooner and it shows the row once the
+plug-in lands.
+
 Deleting an insert from the strip keeps playback running, although the change
 may cause a brief audio discontinuity. Its window closes and stays closed when
 you restore the other plug-in windows. You can then load another insert. When
