@@ -12,7 +12,7 @@ The arranger and transport have no right endpoint. You can seek, scroll, edit, r
 
 The transport position follows that ruler format. Its larger lower line shows the current time or bar and beat. Click the readout to toggle between the single display and a two-line display with the alternate value above it; TayPE remembers that choice globally. Double-click the larger value to type a new position in the format shown, then press Return to seek there. Escape or clicking away cancels the entry.
 
-The selected track drives the docked channel strip, hardware-control focus, and many keyboard operations. TayPE keeps that selection visible when you change view, scale, or strip width.
+The selected track drives the docked channel strip on the left, hardware-control focus, and many keyboard operations. TayPE keeps that selection visible when you change view, scale, or strip width.
 
 ## Ruler Header Controls
 

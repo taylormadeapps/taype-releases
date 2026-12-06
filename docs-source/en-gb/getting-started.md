@@ -105,9 +105,11 @@ MIDI clips open in the MIDI editor. ARA-only plug-ins open from a clip, not as n
 
 ## The Channel Strip
 
-Every track has a built-in strip: Trim, Preamp, Filters, EQ, Compressor, Inserts, Fader, Pan, Meter, and Output. The docked strip follows the selected track. The mixer shows many strips at once and has its own width mode.
+Every track has a built-in strip: Trim, Preamp, Filters, EQ, Compressor, Inserts, Fader, Pan, Meter, and Output. The docked strip on the left follows the selected track. As in the mixer, its buttons, In/Out and name sit below the fader. The mixer shows many strips at once and has its own width mode.
 
-Use **W** to toggle the focused width context. In the timeline it controls the docked strip. In the mixer or detached mixer it controls the mixer rack. TayPE remembers those width choices separately.
+To keep the master in view as well, press **Cmd+I**, Cmd-click the strip button at the far left of the ruler header, or choose **View > Master Strip**. The master strip docks on the right without selecting the master, and the button gets an orange outline. The two strips work on their own: click the button or press **I** to show or hide the track strip, Cmd-click it or press **Cmd+I** to show or hide the master strip, and keep both open if you like. The master strip stays on the master as you change the selection or open another reel.
+
+Use **W** to toggle the focused width context. In the timeline it controls both docked strips. In the mixer or detached mixer it controls the mixer rack. TayPE remembers those width choices separately.
 
 ## App Scale
 

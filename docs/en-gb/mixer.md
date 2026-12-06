@@ -11,7 +11,7 @@ The mixer has two width modes:
 * **Narrow desk mode** shows compact strips so more tracks fit on screen.
 * **Full strip mode** gives each track the wider channel-strip layout.
 
-Press **W** while the mixer is focused, or use the Mixer Width toolbar button. The timeline's docked strip has its own width mode, so changing mixer width does not clobber the arranger strip width.
+Press **W** while the mixer is focused, or use the Mixer Width toolbar button. The timeline's docked strips have their own width mode, so changing mixer width does not clobber the arranger strip width.
 
 When the pointer is over a track or bus strip, a width change positions the centre of that strip at the pointer's horizontal position, as close as the visible rack and its scroll limits allow. Otherwise the first selected strip remains the scroll target. The master strip is pinned, so changing width while the pointer is over master leaves the rack's horizontal position alone.
 
