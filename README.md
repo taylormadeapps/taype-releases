@@ -18,7 +18,7 @@ updates that URL and the static installer links together.
 
 **Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plugin hosting.
 
-TayPE is fully functional for a 90-day demo. After that, audio export requires a licence; saving sessions, recording and editing are never blocked. Use TayPE alongside your existing DAW, or make the whole record here.
+Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
 
 Linux and Windows interest lists:
 [taype.ruminantaudioworks.com/other-platforms/](https://taype.ruminantaudioworks.com/other-platforms/).

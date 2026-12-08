@@ -10,7 +10,8 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="TayPE">
     <meta property="og:title" content="TayPE – Tape DAW for Mac">
-    <meta property="og:description" content="Get back to the flow, with a different kind of tape DAW.">
+    <meta property="og:description" content="TayPE is a multitrack tape DAW for Mac with an analogue-inspired mixer and full non-linear editing.">
+    <meta property="og:locale" content="en_GB">
     <meta property="og:url" content="https://taype.ruminantaudioworks.com/">
     <meta property="og:image" content="https://taype.ruminantaudioworks.com/assets/img/campaign/taype-studio-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -20,15 +21,40 @@
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "@id": "https://taype.ruminantaudioworks.com/#taype",
-    "name": "TayPE",
-    "url": "https://taype.ruminantaudioworks.com/",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "macOS 12 or later",
-    "publisher": {
-        "@id": "https://taype.ruminantaudioworks.com/ruminant-audio-works/#organization"
-    }
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": "https://taype.ruminantaudioworks.com/#website",
+            "name": "TayPE",
+            "alternateName": ["TayPE DAW", "TayPE by Ruminant Audio Works"],
+            "url": "https://taype.ruminantaudioworks.com/",
+            "inLanguage": "en-GB",
+            "publisher": {
+                "@id": "https://taype.ruminantaudioworks.com/ruminant-audio-works/#organization"
+            }
+        },
+        {
+            "@type": "SoftwareApplication",
+            "@id": "https://taype.ruminantaudioworks.com/#taype",
+            "name": "TayPE",
+            "alternateName": ["TayPE DAW", "Taype"],
+            "description": "TayPE is a multitrack tape DAW for Mac with an analogue-inspired mixer and full non-linear editing.",
+            "disambiguatingDescription": "Tape-style digital audio workstation for musicians, made by Ruminant Audio Works in the UK.",
+            "url": "https://taype.ruminantaudioworks.com/",
+            "applicationCategory": "MultimediaApplication",
+            "applicationSubCategory": "Digital audio workstation",
+            "operatingSystem": "macOS 12 or later",
+            "image": "https://taype.ruminantaudioworks.com/assets/img/campaign/taype-studio-og.jpg",
+            "sameAs": [
+                "https://ruminant-audio-works.gitbook.io/taype/",
+                "https://www.reddit.com/r/taype/",
+                "https://github.com/taylormadeapps/taype-releases"
+            ],
+            "publisher": {
+                "@id": "https://taype.ruminantaudioworks.com/ruminant-audio-works/#organization"
+            }
+        }
+    ]
 }
 </script>
     <link rel="stylesheet" href="/assets/landing.css?v=6c4eda1480">

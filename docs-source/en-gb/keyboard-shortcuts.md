@@ -216,6 +216,7 @@ and **T**, respectively.
 | Toggle Tape Mode | Cmd+M |
 | Toggle LaForgé mastering meter | Option+M |
 | Toggle channel strip | I |
+| Show or hide master strip | Cmd+I |
 | Open virtual keyboard | K |
 | Detach mixer | Cmd+Shift+M |
 | Toggle high contrast | Cmd+K |

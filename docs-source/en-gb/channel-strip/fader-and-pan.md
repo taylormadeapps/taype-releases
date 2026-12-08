@@ -4,8 +4,8 @@ The fader is the final track level control before output routing. Pan and width 
 
 ## Fader
 
-The fader cap takes its track's colour, and the white line across its middle
-marks the fader's level. When Grouped Track Controls are on and the track is
+The fader cap takes its track's colour, except on the master strip, where it
+is red. The white line across its middle marks the fader's level. When Grouped Track Controls are on and the track is
 one of several selected tracks, its cap turns dark grey and the line takes the
 track colour, so you can see which faders move together.
 
