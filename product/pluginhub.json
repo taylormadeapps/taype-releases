@@ -1,0 +1,54 @@
+{
+  "vendor": "Ruminant Audio Works",
+  "plugins": [
+    {
+      "name": "Taype Rooms",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "Ache-Delay",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "T-Clipper",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "Taype Drive",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "Taype EQ",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "Taype Comp",
+      "version": "1.6.1",
+      "platform": "mac",
+      "download_url": "https://taype.ruminantaudioworks.com/product/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.1"
+    },
+    {
+      "name": "Vintage Vocoder FX",
+      "version": "1.6.0",
+      "platform": "all",
+      "download_url": "https://taype.ruminantaudioworks.com/vintage-vocoder/#download",
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/vintage-vocoder-v1.6.0"
+    }
+  ]
+}
