@@ -16,6 +16,13 @@ The website takes its displayed version and the matching **Release notes** link
 from the installer URL in `assets/site.js`. The existing release procedure
 updates that URL and the static installer links together.
 
+`product/pluginhub.json` is the PluginHub manifest for the plug-ins TayPE
+installs. `python3 scripts/render_taype_pluginhub.py` writes it and `--check`
+refuses a stale copy. The six stock plug-ins take TayPE's version from
+`release.toml`. Vintage Vocoder FX ships inside TayPE too, but its entry
+follows the standalone release in `vintage-vocoder/release.json`. Both the
+TayPE and Vintage Vocoder release procedures refresh it.
+
 **Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plugin hosting.
 
 Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
