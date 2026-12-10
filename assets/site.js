@@ -149,7 +149,7 @@ const locales = {
             "tape-sessions-youtube": "Watch on YouTube →",
 
             "download-heading": "Let's Roll",
-            "download-copy": "Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence.",
+            "download-copy": "Try TayPE with every feature from day one. After 30 days, TayPE stays fully functional and regularly reminds you to buy a licence.",
             "download-macos-status": "Available now",
             "download-macos-title": "macOS",
             "download-apply": "Download now",
@@ -373,7 +373,7 @@ const locales = {
             "tape-sessions-youtube": "YouTubeで見る →",
 
             "download-heading": "さあ始めよう",
-            "download-copy": "初日から TayPE のすべての機能を試せます。90 日後もすべての機能を利用でき、ときどきライセンス購入のリマインダーが表示されます。",
+            "download-copy": "初日から TayPE のすべての機能を試せます。30 日後もすべての機能を利用でき、定期的にライセンス購入のリマインダーが表示されます。",
             "download-apply": "今すぐダウンロード",
             "download-release-notes": "リリースノート",
             "community-heading": "コミュニティとサポート",
@@ -580,7 +580,7 @@ const locales = {
             "tape-sessions-youtube": "Regarder sur YouTube →",
 
             "download-heading": "C'est parti",
-            "download-copy": "Essayez toutes les fonctionnalités de TayPE dès le premier jour. Après 90 jours, TayPE reste entièrement fonctionnel et vous rappelle de temps en temps d’acheter une licence.",
+            "download-copy": "Essayez toutes les fonctionnalités de TayPE dès le premier jour. Après 30 jours, TayPE reste entièrement fonctionnel et vous rappelle régulièrement d’acheter une licence.",
             "download-apply": "Télécharger maintenant",
             "download-release-notes": "Notes de version",
             "community-heading": "Communauté et support",
@@ -787,7 +787,7 @@ const locales = {
             "tape-sessions-youtube": "Auf YouTube ansehen →",
 
             "download-heading": "Los geht's",
-            "download-copy": "Teste TayPE vom ersten Tag an mit allen Funktionen. Nach 90 Tagen bleibt TayPE voll funktionsfähig und erinnert dich gelegentlich daran, eine Lizenz zu kaufen.",
+            "download-copy": "Teste TayPE vom ersten Tag an mit allen Funktionen. Nach 30 Tagen bleibt TayPE voll funktionsfähig und erinnert dich regelmäßig daran, eine Lizenz zu kaufen.",
             "download-apply": "Jetzt herunterladen",
             "download-release-notes": "Versionshinweise",
             "community-heading": "Community & Support",
@@ -994,7 +994,7 @@ const locales = {
             "tape-sessions-youtube": "Ver en YouTube →",
 
             "download-heading": "A grabar",
-            "download-copy": "Prueba todas las funciones de TayPE desde el primer día. Pasados 90 días, TayPE sigue funcionando con todas sus funciones y te recuerda de vez en cuando que compres una licencia.",
+            "download-copy": "Prueba todas las funciones de TayPE desde el primer día. Pasados 30 días, TayPE sigue funcionando con todas sus funciones y te recuerda regularmente que compres una licencia.",
             "download-apply": "Descargar ahora",
             "download-release-notes": "Notas de la versión",
             "community-heading": "Comunidad y soporte",
@@ -1201,7 +1201,7 @@ const locales = {
             "tape-sessions-youtube": "Horfa á YouTube →",
 
             "download-heading": "Til verks",
-            "download-copy": "Prófaðu alla eiginleika TayPE frá fyrsta degi. Eftir 90 daga heldur TayPE fullri virkni og minnir þig öðru hverju á að kaupa leyfi.",
+            "download-copy": "Prófaðu alla eiginleika TayPE frá fyrsta degi. Eftir 30 daga heldur TayPE fullri virkni og minnir þig reglulega á að kaupa leyfi.",
             "download-apply": "Sækja núna",
             "download-release-notes": "Útgáfuupplýsingar",
             "community-heading": "Samfélag og stuðningur",
@@ -1408,7 +1408,7 @@ const locales = {
             "tape-sessions-youtube": "Bekijk op YouTube →",
 
             "download-heading": "Laten we beginnen",
-            "download-copy": "Probeer alle functies van TayPE vanaf dag één. Na 90 dagen blijft TayPE volledig functioneel en krijg je af en toe een herinnering om een licentie te kopen.",
+            "download-copy": "Probeer alle functies van TayPE vanaf dag één. Na 30 dagen blijft TayPE volledig functioneel en krijg je regelmatig een herinnering om een licentie te kopen.",
             "download-apply": "Nu downloaden",
             "download-release-notes": "Releaseopmerkingen",
             "community-heading": "Gemeenschap en ondersteuning",
@@ -1615,7 +1615,7 @@ const locales = {
             "tape-sessions-youtube": "Guarda su YouTube →",
 
             "download-heading": "Si parte",
-            "download-copy": "Prova tutte le funzioni di TayPE fin dal primo giorno. Dopo 90 giorni, TayPE rimane completamente funzionale e ogni tanto ti ricorda di acquistare una licenza.",
+            "download-copy": "Prova tutte le funzioni di TayPE fin dal primo giorno. Dopo 30 giorni, TayPE rimane completamente funzionale e regolarmente ti ricorda di acquistare una licenza.",
             "download-apply": "Scarica ora",
             "download-release-notes": "Note di rilascio",
             "community-heading": "Comunità e supporto",
@@ -1822,7 +1822,7 @@ const locales = {
             "tape-sessions-youtube": "Obejrzyj na YouTube →",
 
             "download-heading": "Zaczynamy",
-            "download-copy": "Wypróbuj wszystkie funkcje TayPE od pierwszego dnia. Po 90 dniach TayPE nadal działa w pełni i od czasu do czasu przypomina o zakupie licencji.",
+            "download-copy": "Wypróbuj wszystkie funkcje TayPE od pierwszego dnia. Po 30 dniach TayPE nadal działa w pełni i regularnie przypomina o zakupie licencji.",
             "download-apply": "Pobierz teraz",
             "download-release-notes": "Informacje o wydaniu",
             "community-heading": "Społeczność i wsparcie",
@@ -2029,7 +2029,7 @@ const locales = {
             "tape-sessions-youtube": "Дивитися на YouTube →",
 
             "download-heading": "Поїхали",
-            "download-copy": "Спробуйте всі функції TayPE з першого дня. Через 90 днів TayPE і далі працює з усіма функціями й час від часу нагадує придбати ліцензію.",
+            "download-copy": "Спробуйте всі функції TayPE з першого дня. Через 30 днів TayPE і далі працює з усіма функціями й регулярно нагадує придбати ліцензію.",
             "download-apply": "Завантажити зараз",
             "download-release-notes": "Примітки до випуску",
             "community-heading": "Спільнота та підтримка",
@@ -2236,7 +2236,7 @@ const locales = {
             "tape-sessions-youtube": "Δείτε στο YouTube →",
 
             "download-heading": "Ξεκινάμε",
-            "download-copy": "Δοκίμασε όλες τις λειτουργίες του TayPE από την πρώτη μέρα. Μετά από 90 ημέρες, το TayPE παραμένει πλήρως λειτουργικό και σου υπενθυμίζει πού και πού να αγοράσεις άδεια.",
+            "download-copy": "Δοκίμασε όλες τις λειτουργίες του TayPE από την πρώτη μέρα. Μετά από 30 ημέρες, το TayPE παραμένει πλήρως λειτουργικό και σου υπενθυμίζει τακτικά να αγοράσεις άδεια.",
             "download-apply": "Λήψη τώρα",
             "download-release-notes": "Σημειώσεις έκδοσης",
             "community-heading": "Κοινότητα & Υποστήριξη",
@@ -2457,7 +2457,7 @@ defineSiteLocale("ar", {
         "tape-sessions-notice": "عند تحميل قائمة التشغيل يتصل المتصفح بـ YouTube. قد تستخدم Google ملفات تعريف الارتباط ومساحة تخزين المتصفح عند استخدام المشغّل.",
         "tape-sessions-youtube": "شاهد على YouTube ←",
         "download-heading": "لنبدأ التسجيل",
-        "download-copy": "جرّب كل ميزات TayPE من اليوم الأول. بعد 90 يوماً، يظل TayPE بكامل ميزاته ويذكّرك بين الحين والآخر بشراء ترخيص.",
+        "download-copy": "جرّب كل ميزات TayPE من اليوم الأول. بعد 30 يوماً، يظل TayPE بكامل ميزاته ويذكّرك بانتظام بشراء ترخيص.",
         "download-macos-status": "متاح الآن",
         "download-macos-title": "macOS",
         "download-apply": "حمّل الآن",
@@ -2623,7 +2623,7 @@ defineSiteLocale("zh-cn", {
         "tape-sessions-notice": "加载播放列表会连接到 YouTube。使用播放器时，Google 可能会使用 Cookie 和浏览器存储。",
         "tape-sessions-youtube": "在 YouTube 观看 →",
         "download-heading": "开始录吧",
-        "download-copy": "从第一天起即可试用 TayPE 的所有功能。90 天后，TayPE 仍可使用全部功能，并会偶尔提醒你购买许可证。",
+        "download-copy": "从第一天起即可试用 TayPE 的所有功能。30 天后，TayPE 仍可使用全部功能，并会定期提醒你购买许可证。",
         "download-macos-status": "现已可用",
         "download-macos-title": "macOS",
         "download-apply": "立即下载",
@@ -2789,7 +2789,7 @@ defineSiteLocale("ko-kr", {
         "tape-sessions-notice": "재생목록을 불러오면 YouTube에 연결됩니다. 플레이어를 사용하면 Google이 쿠키와 브라우저 저장소를 사용할 수 있습니다.",
         "tape-sessions-youtube": "YouTube에서 보기 →",
         "download-heading": "녹음 시작",
-        "download-copy": "첫날부터 TayPE의 모든 기능을 사용해 보세요. 90일 후에도 모든 기능을 계속 사용할 수 있으며 가끔 라이선스 구매 알림이 표시됩니다。",
+        "download-copy": "첫날부터 TayPE의 모든 기능을 사용해 보세요. 30일 후에도 모든 기능을 계속 사용할 수 있으며 정기적으로 라이선스 구매 알림이 표시됩니다。",
         "download-macos-status": "지금 이용 가능",
         "download-macos-title": "macOS",
         "download-apply": "지금 다운로드",

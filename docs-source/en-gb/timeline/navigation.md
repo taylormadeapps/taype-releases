@@ -6,7 +6,7 @@ Use the wheel, trackpad, scrollbars, or focused arrow keys to move around the re
 
 ## Zooming
 
-Use `=` and `-` for horizontal zoom, **Option+-** to reset, **Cmd+wheel** for mouse zoom, and **Option+wheel** for vertical zoom. Hold **Cmd+Option** while scrolling to zoom both axes together. Horizontal zoom centres on the tape head by default, while vertical zoom centres on the selected track. Enable **Preferences > General > Zoom at mouse position** to anchor Cmd+wheel, Option+wheel, Cmd+Option+wheel, and pinch zoom beneath the pointer instead; keyboard and right-drag zoom keep their existing anchors.
+Use `=` and `-` for horizontal zoom, **Option+-** to reset, **Cmd+wheel** for mouse zoom, and **Option+wheel** for vertical zoom. Hold **Cmd+Option** while scrolling to zoom both axes together. Horizontal zoom centres on the tape head by default, while vertical zoom centres on the selected track. Enable **Preferences > General > Zoom at mouse position** to anchor Cmd+wheel, Option+wheel, Cmd+Option+wheel, and pinch zoom beneath the pointer instead; keyboard and right-drag zoom keep their existing anchors. While Razor Mode is on, right-drag in the lower half of the ruler to pan and zoom, because right-drag in the arranger splits clips. Automation View is the exception: Razor Mode does nothing there, so right-drag in the arranger pans and zooms as usual.
 
 The MIDI editor honours the same preference for horizontal Cmd+wheel and pinch
 zoom across its piano roll, keyboard rail, timeline header, and control lane.

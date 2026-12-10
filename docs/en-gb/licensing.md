@@ -19,9 +19,9 @@ If you really want to use TayPE but can’t afford our prices, or you’d like t
 
 ## Trustware Demo
 
-TayPE stays fully functional after 90 days. You can still open, edit and save your sessions, and export your mixes. During the 90-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 90 days, the reminder shown when you launch TayPE or open another reel has a ten-second dismissal countdown.
+TayPE stays fully functional after 30 days. You can still open, edit and save your sessions, and export your mixes. During the 30-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 30 days, the reminder shown when you launch TayPE or open another reel has a ten-second dismissal countdown.
 
-Stock plug-ins in other DAWs share TayPE's 90-day evaluation. After it ends, their editors display a dismissible **Buy TayPE** banner when opened. The controls remain usable.
+Stock plug-ins in other DAWs share TayPE's 30-day evaluation. After it ends, their editors display a dismissible **Buy TayPE** banner when opened. The controls remain usable.
 
 ## Agreement
 

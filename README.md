@@ -25,7 +25,7 @@ TayPE and Vintage Vocoder release procedures refresh it.
 
 **Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plugin hosting.
 
-Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
+Try TayPE with every feature from day one. After 30 days, TayPE stays fully functional and regularly reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
 
 Linux and Windows interest lists:
 [taype.ruminantaudioworks.com/other-platforms/](https://taype.ruminantaudioworks.com/other-platforms/).
