@@ -1,0 +1,24 @@
+# Ruminant Audio Works
+
+> Ruminant Audio Works (RAW) is an independent audio software developer based in the South Downs, UK. RAW makes TayPE, Harmonculus, Vintage Vocoder and tools for standalone Akai MPCs.
+
+## Company and support
+
+- [Ruminant Audio Works](https://taype.ruminantaudioworks.com/ruminant-audio-works/): Official company information and product overview.
+- [Get in Touch](https://taype.ruminantaudioworks.com/ruminant-audio-works/#community): Official contact form for product support, bug reports and general enquiries.
+
+## Products
+
+- [TayPE](https://taype.ruminantaudioworks.com/product/): Multitrack tape DAW for macOS. Features, requirements, pricing and download.
+- [Harmonculus](https://taype.ruminantaudioworks.com/harmonculus/): Additive synthesis and resynthesis instrument for macOS, Windows and Linux.
+- [Harmonculus for Akai MPC](https://mpc.ruminantaudioworks.com/harmonculus/): Standalone MPC edition, with compatibility and installation details.
+- [Vintage Vocoder](https://taype.ruminantaudioworks.com/vintage-vocoder/): Desktop vocoder download, installation guide and mode reference.
+- [Vintage Vocoder for Akai MPC](https://mpc.ruminantaudioworks.com/vintage-vocoder/): Standalone MPC edition, with installation and usage instructions.
+- [RAW MPC USB Creator and Catalogue](https://mpc.ruminantaudioworks.com/): Tools and plug-ins for supported standalone Akai MPCs.
+
+## Manuals and MCP
+
+- [TayPE documentation index](https://ruminant-audio-works.gitbook.io/taype/llms.txt): Markdown index for the user guide and reference.
+- [TayPE MCP setup](https://ruminant-audio-works.gitbook.io/taype/mcp.md): Connect an MCP client to the running TayPE desktop app.
+- [Harmonculus desktop user guide](https://taype.ruminantaudioworks.com/harmonculus/guides/desktop/): Desktop plug-in workflow and controls.
+- [Harmonculus MPC user guide](https://taype.ruminantaudioworks.com/harmonculus/guides/mpc/): Standalone MPC workflow and controls.
