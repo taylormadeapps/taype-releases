@@ -25,7 +25,7 @@ TayPE and Vintage Vocoder release procedures refresh it.
 
 **Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plugin hosting.
 
-Try TayPE with every feature from day one. After 90 days, TayPE stays fully functional and occasionally reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
+Try TayPE with every feature for 30 days. After that, you can still open, edit, record and save your sessions. Printing your mixes and Bounce External need a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
 
 Linux and Windows interest lists:
 [taype.ruminantaudioworks.com/other-platforms/](https://taype.ruminantaudioworks.com/other-platforms/).
@@ -83,7 +83,7 @@ MCP Registry and local server setup instructions: [mcp/README.md](mcp/README.md)
 | Personal | £75 | Non-commercial use, including non-monetised publishing |
 | Commercial | £150 | Commercial publishing, monetised releases and client work |
 
-Both tiers have identical functionality. All licenses include 2 major versions (Eras) of included updates.
+Both tiers have identical functionality. Each licence includes 1 major version (Era) of included updates, then a year of maintenance releases once the next Era arrives.
 
 **Concessions:** If you really want to use TayPE but can’t afford our prices, drop me a line at [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com). We may be able to sort something out.
 
