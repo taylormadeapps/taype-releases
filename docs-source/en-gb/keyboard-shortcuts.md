@@ -144,7 +144,7 @@ and Cmd+Shift+Z do.
 |---|---|
 | Split at playhead: the selected clips; with no clip selection, every clip on the selected tracks, or on every track that is not archived when no track is selected, leaving the pieces unselected | `\` |
 | Split selected clips at loop braces | `Cmd+\` |
-| Split selected clips at visible grid | `Shift+\` |
+| Split selected clips at visible grid | `Cmd+Shift+\` |
 | Split all clips at playhead (archived tracks are left alone) | `Option+\` |
 | Split all clips at loop braces (archived tracks are left alone) | `Cmd+Option+\` |
 | Toggle fade | F |
@@ -208,6 +208,7 @@ and **T**, respectively.
 | Toggle contextual E-Zoom | E |
 | Toggle snap | S |
 | Toggle snap mode | Option+S |
+| Toggle Razor Mode: right-click in the arranger cuts clips at the pointer | `Shift+\` |
 | Snap grid finer / coarser | Shift+. / Shift+, |
 | Toggle Auto grid | Shift+R |
 | Toggle ruler time/beats | R |
@@ -241,8 +242,8 @@ local: Reset fits the used note range, and Maximum uses the largest note rows.
 | Mouse wheel | Vertical scroll or focused lane scroll |
 | Cmd+wheel | Horizontal zoom |
 | Option+wheel | Vertical zoom anchored to the selected track, or the pointer when enabled in General preferences |
-| Right-drag horizontally | Timeline pan |
-| Right-drag vertically | Timeline zoom |
+| Right-drag horizontally | Timeline pan (while Razor Mode is on: in the lower half of the ruler, or anywhere in Automation View) |
+| Right-drag vertically | Timeline zoom (while Razor Mode is on: in the lower half of the ruler, or anywhere in Automation View) |
 
 ### Utility Windows and Session Tools
 
@@ -341,7 +342,7 @@ assignments. If the JSON changes outside this window, Apply refuses to overwrite
 it. A failed save keeps the draft open. **Edit JSON** remains available in
 Preferences.
 
-TayPE validates shortcut files. A failed reload keeps the working bindings; a failed startup load uses Default with an explanatory warning. The earlier single-file keybindings.json is imported once into a profile whose resulting assignments are all explicit. Ordinary profile reads do not migrate or rewrite your file.
+TayPE validates shortcut files. A failed reload keeps the working bindings; a failed startup load uses Default with an explanatory warning. The earlier single-file keybindings.json is imported once into a profile whose resulting assignments are all explicit. That imported profile leaves Razor Mode without a shortcut, so `Shift+\` never takes a key your old file used; add one in the editor if you want it. Ordinary profile reads do not migrate or rewrite your file.
 
 ## Play/Stop Mode
 

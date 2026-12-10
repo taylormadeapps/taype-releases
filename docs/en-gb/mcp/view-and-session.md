@@ -4,7 +4,7 @@
 
 ### `get_view_state`
 
-Return current view, selected track, focus, archive view, spill, E-Zoom, ruler mode, mixer width, and related UI state.
+Return current view, selected track, focus, archive view, spill, E-Zoom, ruler mode, Razor Mode, mixer width, and related UI state.
 
 ### `set_view_state`
 
