@@ -46,6 +46,38 @@ rerender it (**H**). The rerender runs every instrument on the track over the
 clip's length, so the generator's pattern fills the clip even with no notes
 in it.
 
+## Out-of-Date MIDI Clips
+
+A MIDI clip's audio is rendered from its MIDI by the track's instrument. When
+either changes afterwards, the musical-note symbol in the clip's name turns
+red. That happens when:
+
+- you change the notes and choose **Keep Unrendered** in the MIDI editor
+- you swap, add, remove, move, enable or disable an instrument, or change its
+  trim or MIDI From
+- you load a preset onto an instrument
+- you change an instrument's settings in its window
+
+Bypassing an instrument does not count, and automation on an instrument does
+not count either.
+
+Click the red symbol to render the clip again. If the clip is part of a
+selection, the click renders every out-of-date clip in the selection and
+leaves the others alone. A double-click does the same, once. While the clip
+renders, it shows a spinner instead.
+
+The note symbol before a track's name turns red too when any MIDI clip it
+plays is out of date. Click it to render all of that track's out-of-date
+clips. **H** and **Cmd+Shift+H** still render the clips or tracks you choose,
+out of date or not.
+
+Undo brings back the mark along with the change it undoes. A change made in a
+plug-in's own window can't be undone, so neither can its mark. When a reel
+made in an earlier version of TayPE is upgraded, its clips are taken as up to
+date, because TayPE can't know what they were rendered from. Any change after
+the upgrade marks them as usual. A clip that was already out of date before
+the upgrade isn't marked until its MIDI or instrument changes again.
+
 ## Splitting
 
 Split selected clips at the playhead with `\`. If no clips are selected, `\` splits every clip on the selected tracks at the playhead; with no track selected either, it splits every track that is not archived. Those pieces stay unselected. Every split command keeps the selection as it was: both sides of a selected clip stay selected, the pieces of a clip that was not selected stay unselected, and selected clips the cut misses stay selected. The split-all commands also leave archived tracks alone. Use `Cmd+Shift+\` to split the selection at every major and minor grid tick shown at the current zoom; that grid density applies across the complete selected clips, including off-screen portions. The split commands also live in the Edit menu, including split-at-loop-braces and split-all variants.
