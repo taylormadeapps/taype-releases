@@ -36,6 +36,11 @@
     color: var(--text-muted);
 }
 
+.raw-community-card p a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
 .raw-community-links {
     display: flex;
     flex-wrap: wrap;

@@ -154,6 +154,42 @@ a {
 }
 a:hover { color: var(--brass-hover); }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+}
+
+/* Skip and section link targets take focus without drawing a ring round a whole section. */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    background: var(--brass);
+    color: var(--bg);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    color: var(--bg);
+    transform: none;
+}
+
+html[dir="rtl"] .skip-link {
+    left: auto;
+    right: 1rem;
+}
+
 section[id],
 .hero-philosophy[id] {
     scroll-margin-top: var(--nav-anchor-offset);
@@ -198,7 +234,7 @@ nav .nav-brand span {
 
 nav .nav-links {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
     align-items: center;
 }
 
@@ -258,7 +294,7 @@ nav .nav-links a:hover { color: var(--brass); }
     padding: 0.4rem 2.1rem 0.4rem 0.8rem;
     font-size: 0.8rem;
     font-weight: 600;
-    min-width: 10rem;
+    min-width: 8.5rem;
     appearance: none;
     -webkit-appearance: none;
     background-image:
@@ -276,6 +312,24 @@ nav .nav-links a:hover { color: var(--brass); }
 .lang-select:focus {
     outline: 2px solid var(--brass);
     outline-offset: 2px;
+}
+
+.lang-switch-go {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.lang-switch-go:hover {
+    border-color: var(--brass);
+    color: var(--brass);
 }
 
 html[dir="rtl"] .nav-brand,
@@ -862,6 +916,12 @@ dialog#screenshot-zoom img {
     border-radius: 8px;
 }
 
+.price-accessibility a {
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
 .price-accessibility h3 {
     color: var(--text);
     font-size: 1rem;
@@ -994,6 +1054,11 @@ dialog#screenshot-zoom img {
     color: var(--text-muted);
     font-size: 0.85rem;
     margin-bottom: 1rem;
+}
+
+.community-card p a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
 
 .community-card .link-arrow {
@@ -1201,7 +1266,9 @@ footer {
 
 /* ---- Responsive ---- */
 
-@media (max-width: 640px) {
+/* The full nav doesn't fit on one line below 1180px (in the longer locales),
+   so the stacked phone layout applies up to there. */
+@media (max-width: 1180px) {
     :root {
         --nav-anchor-offset: 144px;
     }
@@ -1234,9 +1301,17 @@ footer {
         font-size: 0.75rem;
         padding: 0.35rem 1.9rem 0.35rem 0.7rem;
     }
+    .lang-switch-go {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
     html[dir="rtl"] .lang-select {
         padding: 0.35rem 0.7rem 0.35rem 1.9rem;
     }
+    .hero { padding-top: 7.5rem; }
+}
+
+@media (max-width: 640px) {
     section { padding: 3rem 1.25rem; }
     #download { padding-bottom: 2rem; }
     .download-platform-interest { grid-template-columns: 1fr; }
@@ -1247,7 +1322,26 @@ footer {
     .community-grid { grid-template-columns: 1fr; }
 }
 
-/* ---- Gregism (rotating tagline) ---- */
+/* Small phones: the brand name is visually hidden, so the language switcher and
+   its Go button fit beside the logo. The name stays in the link's accessible name. */
+@media (max-width: 480px) {
+    nav .nav-brand span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .lang-select {
+        min-width: 7.5rem;
+    }
+    .lang-switch-go {
+        padding: 0.35rem 0.6rem;
+    }
+}
+
+/* ---- Gregism (one random tagline per page load) ---- */
 
 .gregism {
     font-family: var(--heading-font);
@@ -1257,7 +1351,6 @@ footer {
     letter-spacing: var(--micro-heading-letter-spacing);
     margin-top: 1.5rem;
     min-height: 1.5em;
-    transition: opacity 0.5s;
 }
 
 /* ---- Tone Architecture ---- */
@@ -1291,6 +1384,7 @@ footer {
 </style>
 </head>
 <body>
+<a id="skip-link" class="skip-link" href="#main">Skip to content</a>
 
 <!-- ============================================================ -->
 <!-- Nav                                                          -->
@@ -1305,10 +1399,10 @@ footer {
         <span>TayPE</span>
     </a>
     <div class="nav-right">
-        <label class="lang-switch" for="lang-select">
-            <span id="lang-switch-label" class="lang-switch-label">Language</span>
-            <select id="lang-select" class="lang-select" aria-label="Language">
-                <option value="en-gb">English (UK)</option>
+        <form id="lang-switch" class="lang-switch" action="/product/" method="get">
+            <label id="lang-switch-label" class="lang-switch-label" for="lang-select">Language</label>
+            <select id="lang-select" name="lang" class="lang-select" aria-label="Language">
+                <option value="en-gb" lang="en-GB">English (UK)</option>
                 <option value="ar" lang="ar" dir="rtl">العربية</option>
                 <option value="ja-jp" lang="ja">日本語</option>
                 <option value="ko-kr" lang="ko">한국어</option>
@@ -1323,7 +1417,8 @@ footer {
                 <option value="uk-ua" lang="uk">Українська</option>
                 <option value="el-gr" lang="el">Ελληνικά</option>
             </select>
-        </label>
+            <button id="lang-switch-go" class="lang-switch-go" type="submit">Go</button>
+        </form>
         <div class="nav-links">
             <a id="nav-features" href="#philosophy">Features</a>
             <a id="nav-pricing" href="#pricing">Pricing</a>
@@ -1335,6 +1430,8 @@ footer {
         </div>
     </div>
 </nav>
+
+<main id="main">
 
 <!-- ============================================================ -->
 <!-- Hero                                                         -->
@@ -1769,6 +1866,8 @@ with a different kind of tape DAW</p>
     </div>
 </section>
 
+</main>
+
 <!-- ============================================================ -->
 <!-- Footer                                                       -->
 <!-- ============================================================ -->
@@ -1778,7 +1877,7 @@ with a different kind of tape DAW</p>
         <a href="/ruminant-audio-works/" aria-label="Ruminant Audio Works about page">
             <picture>
                 <source type="image/webp" srcset="/assets/img/raw-logo-160.webp 160w, /assets/img/raw-logo-240.webp 240w, /assets/img/raw-logo-320.webp 320w" sizes="72px">
-                <img id="footer-logo" src="/assets/img/raw-logo-160.png" srcset="/assets/img/raw-logo-160.png 160w, /assets/img/raw-logo-240.png 240w, /assets/img/raw-logo-320.png 320w" sizes="72px" alt="Ruminant Audio Works" width="160" height="196" loading="lazy" decoding="async">
+                <img id="footer-logo" src="/assets/img/raw-logo-160.png" srcset="/assets/img/raw-logo-160.png 160w, /assets/img/raw-logo-240.png 240w, /assets/img/raw-logo-320.png 320w" sizes="72px" alt="" width="160" height="196" loading="lazy" decoding="async">
             </picture>
             <span>Ruminant Audio Works</span>
         </a>
@@ -1794,10 +1893,6 @@ with a different kind of tape DAW</p>
         &copy; 2026 <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a>. TayPE is a product of <a href="/ruminant-audio-works/#company-details">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
     </p>
 </footer>
-
-<!-- ============================================================ -->
-<!-- Gregism rotator                                              -->
-<!-- ============================================================ -->
 
 
 <dialog id="screenshot-zoom" aria-label="Screenshot, full size">

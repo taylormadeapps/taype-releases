@@ -67,6 +67,8 @@ const locales = {
         ogDescription: "Explore TayPE’s tape-style recording, analogue-inspired mixer and non-linear editing. See pricing, licensing and the macOS download.",
         text: {
             "lang-switch-label": "Language",
+            "lang-switch-go": "Go",
+            "skip-link": "Skip to content",
             "nav-features": "Features",
             "nav-pricing": "Pricing",
             "nav-docs": "Docs",
@@ -215,7 +217,6 @@ const locales = {
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
             "safety-reel-image": { alt: "Late Checkout in the TayPE Reel Browser. Three paths lead from Full-band mix to Client playback, Vocal up and Stripped-back mix. The stripped-back version ends at final final final client mix v6 – rev 1." },
-            "footer-logo": { alt: "Ruminant Audio Works" },
             "made-in-taype-cover": { alt: "Cover of INstruMENTALITY Vol. 1 by The Rugged" },
             "saying-photo": { alt: "Charles Goodan" }
         },
@@ -310,6 +311,8 @@ const locales = {
         ogDescription: "制作のフローを取り戻す。ひと味違うDAWとともに",
         text: {
             "lang-switch-label": "言語",
+            "lang-switch-go": "移動",
+            "skip-link": "本文へスキップ",
             "nav-features": "機能",
             "nav-pricing": "価格",
             "nav-docs": "ドキュメント",
@@ -424,7 +427,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "すべてを所有し 幸せになろう",
@@ -517,6 +519,8 @@ const locales = {
         ogDescription: "Retrouve ton élan, avec un DAW d’un autre genre",
         text: {
             "lang-switch-label": "Langue",
+            "lang-switch-go": "Aller",
+            "skip-link": "Aller au contenu",
             "nav-features": "Fonctions",
             "nav-pricing": "Tarifs",
             "nav-docs": "Docs",
@@ -631,7 +635,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Vous posséderez tout et vous serez heureux",
@@ -724,6 +727,8 @@ const locales = {
         ogDescription: "Finde zurück in den Flow, mit einer DAW der anderen Art",
         text: {
             "lang-switch-label": "Sprache",
+            "lang-switch-go": "Los",
+            "skip-link": "Zum Inhalt springen",
             "nav-features": "Funktionen",
             "nav-pricing": "Preise",
             "nav-docs": "Docs",
@@ -838,7 +843,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Du wirst alles besitzen und glücklich sein",
@@ -931,6 +935,8 @@ const locales = {
         ogDescription: "Recupera el ritmo creativo, con un DAW diferente",
         text: {
             "lang-switch-label": "Idioma",
+            "lang-switch-go": "Ir",
+            "skip-link": "Saltar al contenido",
             "nav-features": "Funciones",
             "nav-pricing": "Precios",
             "nav-docs": "Docs",
@@ -1045,7 +1051,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Lo tendrás todo y serás feliz",
@@ -1138,6 +1143,8 @@ const locales = {
         ogDescription: "Finndu flæðið aftur, með annars konar DAW",
         text: {
             "lang-switch-label": "Tungumál",
+            "lang-switch-go": "Áfram",
+            "skip-link": "Fara í efni",
             "nav-features": "Eiginleikar",
             "nav-pricing": "Verð",
             "nav-docs": "Skjöl",
@@ -1252,7 +1259,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Þú munt eiga allt og vera sáttur",
@@ -1345,6 +1351,8 @@ const locales = {
         ogDescription: "Vind je flow terug, met een ander soort DAW",
         text: {
             "lang-switch-label": "Taal",
+            "lang-switch-go": "Ga",
+            "skip-link": "Naar de inhoud",
             "nav-features": "Functies",
             "nav-pricing": "Prijzen",
             "nav-docs": "Docs",
@@ -1459,7 +1467,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Je zult alles bezitten en gelukkig zijn",
@@ -1552,6 +1559,8 @@ const locales = {
         ogDescription: "Ritrova il tuo flusso creativo, con una DAW diversa",
         text: {
             "lang-switch-label": "Lingua",
+            "lang-switch-go": "Vai",
+            "skip-link": "Vai al contenuto",
             "nav-features": "Funzioni",
             "nav-pricing": "Prezzi",
             "nav-docs": "Docs",
@@ -1666,7 +1675,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Possiederai tutto e sarai felice",
@@ -1759,6 +1767,8 @@ const locales = {
         ogDescription: "Wróć do rytmu pracy, z DAW innego rodzaju",
         text: {
             "lang-switch-label": "Język",
+            "lang-switch-go": "Przejdź",
+            "skip-link": "Przejdź do treści",
             "nav-features": "Funkcje",
             "nav-pricing": "Ceny",
             "nav-docs": "Docs",
@@ -1873,7 +1883,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Będziesz posiadać wszystko i być szczęśliwy",
@@ -1966,6 +1975,8 @@ const locales = {
         ogDescription: "Повернися у творчий потік з DAW іншого типу",
         text: {
             "lang-switch-label": "Мова",
+            "lang-switch-go": "Перейти",
+            "skip-link": "Перейти до вмісту",
             "nav-features": "Функції",
             "nav-pricing": "Ціни",
             "nav-docs": "Docs",
@@ -2080,7 +2091,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Ти матимеш все й будеш щасливим",
@@ -2173,6 +2183,8 @@ const locales = {
         ogDescription: "Ξαναβρές τη ροή σου, με ένα διαφορετικό DAW",
         text: {
             "lang-switch-label": "Γλώσσα",
+            "lang-switch-go": "Πάμε",
+            "skip-link": "Μετάβαση στο περιεχόμενο",
             "nav-features": "Χαρακτηριστικά",
             "nav-pricing": "Τιμολόγηση",
             "nav-docs": "Docs",
@@ -2287,7 +2299,6 @@ const locales = {
             "screenshot-1": { alt: "TayPE mixer - multi-track channel strips with modelled preamps, EQ, compressor, inserts, and faders" },
             "screenshot-2": { alt: "TayPE arranger - clips arranged across tracks with track headers and transport controls" },
             "screenshot-laforge": { alt: "TayPE LaForgé mastering view - limiter, loudness statistics, loudness graph, stereo tools, mixer channels, and master bus" },
-            "footer-logo": { alt: "Ruminant Audio Works" }
         },
         gregisms: [
             "Θα κατέχεις τα πάντα και θα είσαι ευτυχής",
@@ -2395,6 +2406,8 @@ defineSiteLocale("ar", {
     ogDescription: "استعد انسيابك الإبداعي، مع DAW من نوع مختلف",
     text: {
         "lang-switch-label": "اللغة",
+        "lang-switch-go": "انتقال",
+        "skip-link": "انتقل إلى المحتوى",
         "nav-features": "الميزات",
         "nav-pricing": "الأسعار",
         "nav-docs": "الدليل",
@@ -2518,7 +2531,6 @@ defineSiteLocale("ar", {
         "screenshot-1": { alt: "ميكسر TayPE - شرائط قنوات متعددة مع preamps مُنمذجة وEQ وضاغط وإدخالات وفيدرات" },
         "screenshot-2": { alt: "موزّع TayPE - مقاطع مرتبة عبر المسارات مع رؤوس مسارات وتحكمات النقل" },
         "screenshot-laforge": { alt: "منظور TayPE LaForgé للماسترنغ - محدد، إحصاءات علو الصوت، رسم العلو، أدوات ستيريو، قنوات ميكسر وناقل رئيسي" },
-        "footer-logo": { alt: "Ruminant Audio Works" }
     },
     gregisms: [
         "امتلك كل شيء وكن سعيدًا",
@@ -2561,6 +2573,8 @@ defineSiteLocale("zh-cn", {
     ogDescription: "找回创作心流，用一款不一样的 DAW",
     text: {
         "lang-switch-label": "语言",
+        "lang-switch-go": "前往",
+        "skip-link": "跳到主要内容",
         "nav-features": "功能",
         "nav-pricing": "价格",
         "nav-docs": "文档",
@@ -2684,7 +2698,6 @@ defineSiteLocale("zh-cn", {
         "screenshot-1": { alt: "TayPE 混音器 - 带建模 preamp、EQ、压缩器、插入和推子的多轨通道条" },
         "screenshot-2": { alt: "TayPE 编排器 - 片段排列在多个轨道上，包含轨道头和走带控制" },
         "screenshot-laforge": { alt: "TayPE LaForgé 母带视图 - 限幅器、响度统计、响度图、立体声工具、混音通道和主总线" },
-        "footer-logo": { alt: "Ruminant Audio Works" }
     },
     gregisms: [
         "你会拥有一切，并且开心",
@@ -2727,6 +2740,8 @@ defineSiteLocale("ko-kr", {
     ogDescription: "다시 창작에 몰입하세요. 다른 방식의 DAW와 함께",
     text: {
         "lang-switch-label": "언어",
+        "lang-switch-go": "이동",
+        "skip-link": "본문으로 건너뛰기",
         "nav-features": "기능",
         "nav-pricing": "가격",
         "nav-docs": "문서",
@@ -2850,7 +2865,6 @@ defineSiteLocale("ko-kr", {
         "screenshot-1": { alt: "TayPE 믹서 - 모델링 preamp, EQ, 컴프레서, 인서트, 페이더가 있는 멀티트랙 채널 스트립" },
         "screenshot-2": { alt: "TayPE 어레인저 - 트랙 헤더와 트랜스포트 컨트롤이 있는 여러 트랙의 클립 배열" },
         "screenshot-laforge": { alt: "TayPE LaForgé 마스터링 뷰 - 리미터, 라우드니스 통계, 라우드니스 그래프, 스테레오 도구, 믹서 채널, 마스터 버스" },
-        "footer-logo": { alt: "Ruminant Audio Works" }
     },
     gregisms: [
         "모든 것을 소유하고 행복해지세요",
@@ -2884,6 +2898,7 @@ defineSiteLocale("ko-kr", {
 
 const gregismEl = document.getElementById("gregism");
 const langSelect = document.getElementById("lang-select");
+const langSwitchForm = document.getElementById("lang-switch");
 const canonicalLink = document.getElementById("canonical-link");
 const metaDescription = document.getElementById("meta-description");
 const metaOgTitle = document.getElementById("meta-og-title");
@@ -3043,9 +3058,17 @@ function handleHashAnchorClick(event) {
     if (!link) return;
 
     const hash = link.getAttribute("href");
-    if (!getHashTarget(hash)) return;
+    const hashTarget = getHashTarget(hash);
+    if (!hashTarget) return;
 
     event.preventDefault();
+
+    // Cancelling the click also cancels the browser moving keyboard focus to the
+    // target, so move it here. The skip link and section links then work by keyboard.
+    if (!hashTarget.matches("a[href], button, input, select, textarea, [tabindex]")) {
+        hashTarget.setAttribute("tabindex", "-1");
+    }
+    hashTarget.focus({ preventScroll: true });
 
     if (window.location.hash !== hash) {
         window.history.pushState({}, "", `${window.location.pathname}${window.location.search}${hash}`);
@@ -3490,24 +3513,16 @@ document.querySelectorAll("img").forEach((img) => {
     img.addEventListener("error", settleActiveHashScroll, { once: true });
 });
 
-if (langSelect) {
-    langSelect.addEventListener("change", (event) => {
-        const selectedLocale = normalizeLocale(event.target.value) || "en-gb";
+// Changing the selection alone never navigates (WCAG 3.2.2): the visitor
+// confirms the choice with the Go button.
+if (langSwitchForm && langSelect) {
+    langSwitchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const selectedLocale = normalizeLocale(langSelect.value) || "en-gb";
         writeLocalePreference(selectedLocale);
         if (selectedLocale === currentLocale) return;
         navigateToLocale(selectedLocale);
     });
-}
-
-if (gregismEl) {
-    window.setInterval(() => {
-        gregismEl.style.opacity = "0";
-        window.setTimeout(() => {
-            gregismIndex = pickRandomGregismIndex(gregismIndex);
-            showGregism();
-            gregismEl.style.opacity = "1";
-        }, 500);
-    }, 6000);
 }
 
 

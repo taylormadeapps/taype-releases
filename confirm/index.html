@@ -137,13 +137,18 @@ a:hover { color: var(--brass-hover); }
 .footer a { color: var(--text-dim); }
 .footer a:hover { color: var(--brass); }
 
+a:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+}
+
 /* Hide content until JS runs */
 #result { display: none; }
 </style>
 </head>
 <body>
 
-<div class="card">
+<main class="card">
     <!-- Loading state -->
     <div id="loading">
         <div class="spinner"></div>
@@ -160,7 +165,7 @@ a:hover { color: var(--brass-hover); }
         &nbsp;|&nbsp;
         <a href="https://taype.ruminantaudioworks.com/site-data/">Cookie Policy</a>
     </div>
-</div>
+</main>
 
 <script>
 (function() {
