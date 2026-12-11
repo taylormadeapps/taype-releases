@@ -50,6 +50,19 @@ a {
 }
 a:hover { color: var(--brass-hover); }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+}
+
+.policy-content a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
 nav {
     position: fixed;
     top: 0;
@@ -471,7 +484,7 @@ footer {
 <footer>
     <div class="footer-brand">
         <a href="/ruminant-audio-works/" aria-label="Ruminant Audio Works about page">
-            <img src="/assets/img/raw-logo.png" alt="Ruminant Audio Works">
+            <img src="/assets/img/raw-logo.png" alt="">
             <span>Ruminant Audio Works</span>
         </a>
     </div>

@@ -251,6 +251,81 @@ h1 span {
     display: block;
 }
 
+/* A tight dark outline round the hero letters keeps them readable over the bright
+   sky (WCAG 1.4.3) without darkening the photo itself. */
+.hero .eyebrow {
+    width: fit-content;
+    padding: 0.45em 0.8em;
+    border-radius: 3px;
+    background: rgba(14, 13, 11, 0.86);
+}
+
+.hero h1 {
+    text-shadow:
+        -3px -1px 0 #0e0d0b,
+        -3px 0px 0 #0e0d0b,
+        -3px 1px 0 #0e0d0b,
+        -2px -2px 0 #0e0d0b,
+        -2px -1px 0 #0e0d0b,
+        -2px 0px 0 #0e0d0b,
+        -2px 1px 0 #0e0d0b,
+        -2px 2px 0 #0e0d0b,
+        -1px -3px 0 #0e0d0b,
+        -1px -2px 0 #0e0d0b,
+        -1px -1px 0 #0e0d0b,
+        -1px 0px 0 #0e0d0b,
+        -1px 1px 0 #0e0d0b,
+        -1px 2px 0 #0e0d0b,
+        -1px 3px 0 #0e0d0b,
+        0px -3px 0 #0e0d0b,
+        0px -2px 0 #0e0d0b,
+        0px -1px 0 #0e0d0b,
+        0px 1px 0 #0e0d0b,
+        0px 2px 0 #0e0d0b,
+        0px 3px 0 #0e0d0b,
+        1px -3px 0 #0e0d0b,
+        1px -2px 0 #0e0d0b,
+        1px -1px 0 #0e0d0b,
+        1px 0px 0 #0e0d0b,
+        1px 1px 0 #0e0d0b,
+        1px 2px 0 #0e0d0b,
+        1px 3px 0 #0e0d0b,
+        2px -2px 0 #0e0d0b,
+        2px -1px 0 #0e0d0b,
+        2px 0px 0 #0e0d0b,
+        2px 1px 0 #0e0d0b,
+        2px 2px 0 #0e0d0b,
+        3px -1px 0 #0e0d0b,
+        3px 0px 0 #0e0d0b,
+        3px 1px 0 #0e0d0b,
+        0 3px 24px rgba(14, 13, 11, 0.55);
+}
+
+.hero .hero-copy {
+    text-shadow:
+        -2px -1px 0 #0e0d0b,
+        -2px 0px 0 #0e0d0b,
+        -2px 1px 0 #0e0d0b,
+        -1px -2px 0 #0e0d0b,
+        -1px -1px 0 #0e0d0b,
+        -1px 0px 0 #0e0d0b,
+        -1px 1px 0 #0e0d0b,
+        -1px 2px 0 #0e0d0b,
+        0px -2px 0 #0e0d0b,
+        0px -1px 0 #0e0d0b,
+        0px 1px 0 #0e0d0b,
+        0px 2px 0 #0e0d0b,
+        1px -2px 0 #0e0d0b,
+        1px -1px 0 #0e0d0b,
+        1px 0px 0 #0e0d0b,
+        1px 1px 0 #0e0d0b,
+        1px 2px 0 #0e0d0b,
+        2px -1px 0 #0e0d0b,
+        2px 0px 0 #0e0d0b,
+        2px 1px 0 #0e0d0b,
+        0 0 8px rgba(14, 13, 11, 0.7);
+}
+
 h1,
 .hero-copy,
 .place-note {
@@ -619,8 +694,14 @@ footer {
         padding: 0.65rem 1rem;
     }
 
+    /* Visually hidden, so the link keeps its name while the logo stays decorative. */
     .brand-link span {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
     .nav-links {
@@ -642,6 +723,7 @@ footer {
     .hero::before {
         background-position: 38% center;
     }
+
 
     .hero-inner,
     .intro-grid,
@@ -771,7 +853,7 @@ footer {
     <a class="brand-link" href="/ruminant-audio-works/" aria-current="page">
         <picture>
             <source type="image/webp" srcset="/assets/img/raw-logo-160.webp 160w, /assets/img/raw-logo-240.webp 240w" sizes="44px">
-            <img src="/assets/img/raw-logo-160.png" srcset="/assets/img/raw-logo-160.png 160w, /assets/img/raw-logo-240.png 240w" sizes="44px" alt="Ruminant Audio Works" width="160" height="196" decoding="async">
+            <img src="/assets/img/raw-logo-160.png" srcset="/assets/img/raw-logo-160.png 160w, /assets/img/raw-logo-240.png 240w" sizes="44px" alt="" width="160" height="196" decoding="async">
         </picture>
         <span>Ruminant Audio Works</span>
     </a>
@@ -803,42 +885,42 @@ footer {
     <section id="products" class="page-section products" aria-labelledby="products-heading">
         <h2 id="products-heading">Our products</h2>
         <div class="product-grid">
-            <a class="product-card product-feature" href="/" aria-labelledby="product-taype">
+            <a class="product-card product-feature" href="/" aria-labelledby="product-taype" aria-describedby="product-taype-tagline product-taype-summary">
                 <div class="product-details">
                     <h3 id="product-taype" class="product-title">TayPE <span class="product-arrow" aria-hidden="true">→</span></h3>
-                    <p class="product-tagline">Old Skool. New Tricks.</p>
-                    <p>A tape-inspired DAW for making records with the immediacy of an analogue studio.</p>
+                    <p id="product-taype-tagline" class="product-tagline">Old Skool. New Tricks.</p>
+                    <p id="product-taype-summary">A tape-inspired DAW for making records with the immediacy of an analogue studio.</p>
                 </div>
                 <div class="product-media">
                     <img src="/assets/img/screenshot-tape-machine-960.webp" width="960" height="591" alt="TayPE’s tape machine with two white reels above a multitrack mixer" loading="lazy" decoding="async">
                 </div>
             </a>
-            <a class="product-card" href="/harmonculus/" aria-labelledby="product-harmonculus">
+            <a class="product-card" href="/harmonculus/" aria-labelledby="product-harmonculus" aria-describedby="product-harmonculus-tagline product-harmonculus-summary">
                 <div class="product-media">
                     <img src="/harmonculus/images/spectral-editor.webp" width="1440" height="1095" alt="Harmonculus showing the Crossing Harmonic Bands preset and its multicoloured 3D partial surface" loading="lazy" decoding="async">
                 </div>
                 <div class="product-details">
                     <h3 id="product-harmonculus" class="product-title">Harmonculus <span class="product-arrow" aria-hidden="true">→</span></h3>
-                    <p class="product-tagline">Sculpt the sound. Play the music.</p>
-                    <p>An additive synthesiser that turns samples into playable instruments. Shape the individual harmonics and how they move over time.</p>
+                    <p id="product-harmonculus-tagline" class="product-tagline">Sculpt the sound. Play the music.</p>
+                    <p id="product-harmonculus-summary">An additive synthesiser that turns samples into playable instruments. Shape the individual harmonics and how they move over time.</p>
                 </div>
             </a>
-            <a class="product-card" href="/vintage-vocoder/" aria-labelledby="product-vocoder">
+            <a class="product-card" href="/vintage-vocoder/" aria-labelledby="product-vocoder" aria-describedby="product-vocoder-summary">
                 <div class="product-media">
                     <img src="/assets/img/about/vintage-vocoder.webp" width="1140" height="762" alt="Vintage Vocoder’s wood-panelled editor with its carrier oscillator, filter and analysis controls" loading="lazy" decoding="async">
                 </div>
                 <div class="product-details">
                     <h3 id="product-vocoder" class="product-title">Vintage Vocoder <span class="product-arrow" aria-hidden="true">→</span></h3>
-                    <p>A stereo vocoder with eight tuned carrier oscillators, a multimode filter and a vintage hardware interface.</p>
+                    <p id="product-vocoder-summary">A stereo vocoder with eight tuned carrier oscillators, a multimode filter and a vintage hardware interface.</p>
                 </div>
             </a>
-            <a class="product-card" href="https://mpc.ruminantaudioworks.com/" aria-labelledby="product-mpc">
+            <a class="product-card" href="https://mpc.ruminantaudioworks.com/" aria-labelledby="product-mpc" aria-describedby="product-mpc-summary">
                 <div class="product-media">
                     <img src="/assets/img/about/mpc-plugin-loader.webp" width="1140" height="544" alt="RAW MPC USB Creator showing the bundled plugins and USB destination steps" loading="lazy" decoding="async">
                 </div>
                 <div class="product-details">
                     <h3 id="product-mpc" class="product-title">MPC Plugin Loader <span class="product-arrow" aria-hidden="true">→</span></h3>
-                    <p>Install and play third-party plugins on a standalone Akai MPC with the RAW Plugin Loader and USB Creator.</p>
+                    <p id="product-mpc-summary">Install and play third-party plugins on a standalone Akai MPC with the RAW Plugin Loader and USB Creator.</p>
                 </div>
             </a>
         </div>
