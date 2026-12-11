@@ -533,6 +533,11 @@ h2 {
 
 .screenshots {
     text-align: center;
+    padding-block-end: 0;
+}
+
+.screenshots + section {
+    padding-block-start: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .screenshot-row {
@@ -1036,6 +1041,60 @@ dialog#screenshot-zoom img {
     margin-bottom: 1rem;
 }
 
+.safety-intro {
+    max-width: 60ch;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    text-align: center;
+    text-wrap: pretty;
+}
+
+.safety-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+.safety-topics h3 {
+    margin-bottom: 0.5rem;
+}
+
+.safety-topics p {
+    color: var(--text-muted);
+}
+
+.safety-topics p + p {
+    margin-top: 0.75rem;
+}
+
+.reel-browser-figure {
+    max-width: 812px;
+    margin: 0 auto;
+}
+
+.reel-browser-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.reel-browser-figure figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.reel-browser-figure a {
+    color: var(--brass);
+    text-underline-offset: 0.18em;
+}
+
+@media (max-width: 720px) {
+    .safety-intro { text-align: start; }
+    .safety-topics { grid-template-columns: minmax(0, 1fr); }
+}
+
 .laforge-glyph {
     display: block;
     width: 72px;
@@ -1323,8 +1382,6 @@ with a different kind of tape DAW</p>
     </div>
 </section>
 
-<hr class="section-divider">
-
 <section class="philosophy-section">
     <div class="hero-manifesto">
         <h2 id="hero-manifesto-heading">Old Skool, New Tricks</h2>
@@ -1354,8 +1411,6 @@ with a different kind of tape DAW</p>
     </div>
 </section>
 
-<hr class="section-divider">
-
 <!-- ============================================================ -->
 <!-- Tone Architecture                                            -->
 <!-- ============================================================ -->
@@ -1370,9 +1425,6 @@ with a different kind of tape DAW</p>
     </p>
     <p id="tone-intro-2" class="tone-intro">
         Console emulation runs directly in TayPE’s audio engine at ultra-low latency. Plug-ins are optional, and your favourites are welcome.
-    </p>
-    <p id="tone-sandbox" class="tone-intro">
-        TayPE runs VST3 inserts in a separate sandbox process. If a plug-in crashes, your session stays open.
     </p>
     <p id="tone-kicker" class="tone-kicker">Craft first. Tone at the core.</p>
 </section>
@@ -1398,8 +1450,6 @@ with a different kind of tape DAW</p>
     </div>
 </section>
 
-<hr class="section-divider">
-
 <section class="screenshot-callout screenshot-callout--long" id="arranger-flow">
     <h2 id="arranger-flow-heading">Built for finishing records, not just sketching ideas</h2>
     <p id="arranger-flow-copy-1">TayPE’s arranger is deliberately lean, but it’s not a toy. Edit audio directly on the timeline with the speed and precision demanded by professional recording workflows, without getting buried under windows, dialogs and endless configuration. The focus is on finishing records, not managing software.</p>
@@ -1422,8 +1472,6 @@ with a different kind of tape DAW</p>
     </div>
 </section>
 
-<hr class="section-divider">
-
 <section class="screenshot-callout">
     <h2 id="finish-heading">Finish Without Leaving the Flow</h2>
     <p id="finish-kicker" class="finish-kicker">Look. Listen. Adjust. Finish.</p>
@@ -1438,6 +1486,33 @@ with a different kind of tape DAW</p>
         really there, stay connected to the music, and make the final decisions that
         turn a mix into a record.
     </p>
+</section>
+
+<hr class="section-divider">
+
+<section class="screenshots">
+    <figure class="reel-browser-figure" aria-labelledby="screenshots-reel-browser-heading" lang="en-GB" dir="auto">
+        <h2 id="screenshots-reel-browser-heading">The Reel Browser</h2>
+        <img id="safety-reel-image" src="/assets/img/session-shots/reel-browser-branches.webp" width="812" height="607" loading="lazy" decoding="async" alt="Late Checkout in the TayPE Reel Browser. Three paths lead from Full-band mix to Client playback, Vocal up and Stripped-back mix. The stripped-back version ends at final final final client mix v6 – rev 1.">
+        <figcaption><a id="safety-reel-image-link" href="/assets/img/session-shots/reel-browser-branches.webp">View the full-size Reel Browser screenshot</a></figcaption>
+    </figure>
+</section>
+
+<section id="safety-and-trust" aria-labelledby="safety-heading">
+    <h2 id="safety-heading" lang="en-GB" dir="auto">A session you can trust</h2>
+    <p id="safety-intro" class="safety-intro" lang="en-GB" dir="auto">Think of a session where you lost track of time. You trusted the room and the gear, and all your attention went into what you were making. Flow comes easier when you feel that safe.</p>
+    <div class="safety-topics">
+        <div>
+            <h3 id="safety-sandbox-heading" lang="en-GB" dir="auto">A day out in Westworld</h3>
+            <p id="safety-sandbox-lead" lang="en-GB" dir="auto">The room’s booked. The players are on the clock. Loading the third-party plug-in that worked fine yesterday can feel like rolling the dice.</p>
+            <p id="safety-sandbox-copy">TayPE runs VST3 plug-ins in a separate sandbox. If one crashes out, your session stays open.</p>
+        </div>
+        <div dir="auto">
+            <h3 id="safety-reel-heading" lang="en-GB">Give ⌘S a better job</h3>
+            <p id="safety-reel-copy" lang="en-GB">TayPE autosaves your reel as you work, so you can give the five-minute ⌘S reflex a rest. Hit ⌘S when you’ve got a mix worth coming back to. That marks a checkpoint in the Reel Browser, where you can take the mix in a new direction and keep both versions in the same reel.</p>
+            <p id="safety-reel-joke" lang="en-GB">And somewhere in there, “final final final client mix v6 – rev 1”.</p>
+        </div>
+    </div>
 </section>
 
 <hr class="section-divider">
