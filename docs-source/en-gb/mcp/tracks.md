@@ -6,6 +6,13 @@ Return track IDs, names, states, routing, and selected/focused information.
 
 Comp takes report `is_comp_take` and `parent_id` for the owning comp bus. Instrument-output destinations report `instrument_owner_track_id`. `fader_owner_track_id` is the strip that owns fader/pan for that row.
 
+`midi_clips_out_of_date` is `true` when the note symbol before the track's name
+sits on a red plate: a MIDI clip this track's instrument plays is out of date.
+A comp bus reads `true` for its takes' clips, and a take reads `false`. Clips on
+archived tracks and archived takes don't count, so an archived track reads
+`false`. Tracks in `get_project` carry it too. Use `get_clips` and its
+`midi_render_out_of_date` field to find the clips.
+
 ### `add_track`
 
 Create a new track.

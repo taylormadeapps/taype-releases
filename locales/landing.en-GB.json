@@ -12,5 +12,10 @@
   "new_tricks.transcript_opening": "Tom asks, “Hey TayPE, are you there?” Codex replies, “Yep, I’m here.”",
   "new_tricks.transcript_request": "Tom says, “Okay, you’re gonna record eight bars of that, please.” Codex replies, “Sure, I’ll set that up.”",
   "new_tricks.transcript_count_in": "Codex says, “Counting in now, then recording eight bars on track one. Here we go.”",
-  "new_tricks.transcript_take": "Tom plays the part and the recorded take appears on track one in TayPE. The closing card reads “DAW AI done right” and describes using AI to support the craft."
+  "new_tricks.transcript_take": "Tom plays the part and the recorded take appears on track one in TayPE. The closing card reads “DAW AI done right” and describes using AI to support the craft.",
+  "safety.heading": "When the room settles",
+  "safety.image_alt": "Two musicians finding their groove, the warm meters of a mixing desk and three marked-up arrangements of the same song.",
+  "safety.copy": "The room settles when everyone can give the take their full attention. You trust the people around you, the gear is doing its job, and you can follow an idea as soon as you hear it. TayPE looks after the session while you make the record.",
+  "safety.taype": "Your reel autosaves in the background. If a VST3 plug-in crashes out, the session stays open. When you take a mix in a new direction, the version you saved is right there in the same reel, ready when you want it.",
+  "safety.link": "See how TayPE keeps the session going"
 }
