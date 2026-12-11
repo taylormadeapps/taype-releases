@@ -96,6 +96,7 @@ const locales = {
             "safety-sandbox-lead": "The room’s booked. The players are on the clock. Loading the third-party plug-in that worked fine yesterday can feel like rolling the dice.",
             // “Crashes out” is deliberately colloquial here and means the plug-in crashes.
             "safety-sandbox-copy": "TayPE runs VST3 plug-ins in a separate sandbox. If one crashes out, your session stays open.",
+            "safety-sandbox-testing": "Our release testing draws on a suite of around 6,000 automated tests. We record into reels, save and reopen sessions, and deliberately crash plug-ins to make sure TayPE stays open. When we fix a reported bug, we add a test to keep it dead.",
             "safety-reel-heading": "Give ⌘S a better job",
             "safety-reel-copy": "TayPE autosaves your reel as you work, so you can give the five-minute ⌘S reflex a rest. Hit ⌘S when you’ve got a mix worth coming back to. That marks a checkpoint in the Reel Browser, where you can take the mix in a new direction and keep both versions in the same reel.",
             // Preserve the escalating “final” and redundant version/revision numbers in translation.
