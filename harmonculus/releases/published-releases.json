@@ -1,6 +1,11 @@
 {
-  "currentVersion": "0.7.0",
+  "currentVersion": "0.8.0",
   "releases": [
+    {
+      "version": "0.8.0",
+      "published": "2026-12-11",
+      "notesHtml": "<p>Harmonculus 0.8.0 adds Vibrato Lag. Rate and depth ease in as the mod wheel and selected expression rise. Reductions are immediate, and older patches open at 0% Lag.</p>"
+    },
     {
       "version": "0.7.0",
       "published": "2026-12-05",
