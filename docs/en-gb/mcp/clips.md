@@ -58,6 +58,9 @@ offline. A MIDI Out owner captures its selected Audio Return in real time; with
 Audio Return set to None, it passes the current clip audio through offline and
 sends no MIDI to hardware.
 
+When the render lands, the clip's `midi_render_out_of_date` clears, unless its
+MIDI or instrument changed while it rendered.
+
 ### `get_midi_draft`
 
 Read the current clip-scoped MIDI draft. If none is active for this clip, initialise it from committed MIDI. Does not open the editor window.
@@ -133,6 +136,16 @@ Required parameters:
 
 List clips and their timing, track, media, and state.
 Clip objects include `clip_start` and `slip_offset`; the audible source start is `clip_start + slip_offset`.
+
+`midi_render_out_of_date` is `true` when a rendered MIDI clip's audio no longer
+matches its MIDI or its instrument: the red plate behind the clip's note symbol
+on the timeline. It is `false` for audio clips, for clips with no recorded
+render, for clips whose track can no longer render MIDI, and while a render is
+pending. A clip on an archived track can read `true`, but `rerender_midi_clip`
+refuses it until you unarchive it. Every tool that returns a clip in this form
+includes the field; the clips in `get_project` don't. To render only the
+out-of-date clips again, pick the clips with this field set and call
+`rerender_midi_clip` for each.
 
 ### `select_clip`
 
