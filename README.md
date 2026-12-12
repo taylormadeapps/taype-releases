@@ -1,6 +1,6 @@
 # TayPE
 
-**Old Skool, New Tricks**
+**Old Skool. New Tricks.**
 
 TayPE is a multitrack digital audio workstation for macOS built for musicians who want to finish records, not fight software. Modelled console tone built into the engine. WCAG 2.2 AA accessible. MCP native.
 
@@ -23,7 +23,7 @@ refuses a stale copy. The six stock plug-ins take TayPE's version from
 follows the standalone release in `vintage-vocoder/release.json`. Both the
 TayPE and Vintage Vocoder release procedures refresh it.
 
-**Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plugin hosting.
+**Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plug-in hosting.
 
 Try TayPE with every feature from day one. After 30 days, TayPE stays fully functional and regularly reminds you to buy a licence. No card or email signup required. Use TayPE alongside your existing DAW, or make the whole record here.
 
