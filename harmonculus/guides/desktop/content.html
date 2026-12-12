@@ -7,6 +7,8 @@
         <li><a href="#app">Standalone app</a></li>
         <li><a href="#first-sound">First sound</a></li>
         <li><a href="#sculpt">Sculpt</a></li>
+        <li><a href="#starter-partials">Starter and user partials</a></li>
+        <li><a href="#partials-csv">Edit partials in a spreadsheet</a></li>
         <li><a href="#play">Play</a></li>
         <li><a href="#effects">Effects</a></li>
         <li><a href="#kit">Kit</a></li>
@@ -95,16 +97,22 @@
     </section>
 
     <section id="sculpt" aria-labelledby="sculpt-heading">
-        <h2 id="sculpt-heading">Sculpt a sample</h2>
-        <p>Harmonculus rebuilds a sample from partials. Each partial in the analysis has a fixed frequency and a level that changes over time. The notes you play transpose that sound.</p>
+        <h2 id="sculpt-heading">Capture and sculpt partials</h2>
+        <p>Harmonculus plays up to <strong>96 partials per voice</strong>. Each partial is a sine wave with its own frequency, starting phase and level over time. The notes you play transpose the whole sound. Partial frequencies can be inharmonic, falling between the whole-number multiples of the root. This helps give many factory percussion presets their metallic, bell-like sound.</p>
+        <h3>Capture a sound from a sample</h3>
         <ol>
-            <li>Choose <strong>Import sample</strong> on <strong>Sculpt</strong> or drop one audio file onto Harmonculus. Try a recording of a sustained note. If analysis fails, the alert gives the reason and the current sound stays loaded.</li>
+            <li>Choose <strong>Import sample</strong> on <strong>Sculpt</strong> or drop one audio file onto Harmonculus. Try a single sustained note or a resonant hit. Harmonculus finds the partial frequencies in the opening of the sound and measures how their levels change through the sample. If analysis fails, the alert gives the reason and the current sound stays loaded.</li>
             <li>Play MIDI notes to hear the analysed sound. Click <strong>Preview</strong> to hear the original. If the analyser guessed the wrong note, set <strong>Root</strong> to the note you recorded.</li>
-            <li>Drag the middle handle on the playback rail to choose a time slice. In the 3D graph, drag along a ridge to draw over time, or hold <kbd>Command</kbd> on macOS or <kbd>Ctrl</kbd> on Windows and Linux to draw across partials in the selected slice. In the 2D graph, draw across the bars to set their levels.</li>
-            <li>At 1%, <strong>Time Brush</strong> reaches one slice and <strong>Freq Brush</strong> one partial. Widen either brush to spread a 3D edit. Nearby points move toward the drawn level as you draw along time or across partials. The change fades to zero at the brush edge.</li>
-            <li>On the 3D graph, hold <kbd>Shift</kbd> and drag along time. The grabbed partial follows the cursor as usual. The other sounding partials follow your vertical movement even after the grabbed partial reaches the floor or ceiling. Their cuts stop just above silence. Only <strong>Time Brush</strong> sets how far the edit fades past the stroke.</li>
         </ol>
-        <p>Right-drag to rotate the 3D graph. Scroll or pinch to zoom.</p>
+        <p>To start from an existing sound, load a <a href="#starter-partials">factory partial template</a>. To choose your own frequencies and starting phases, <a href="#partials-csv">edit the partials in a spreadsheet</a>.</p>
+        <h3 id="edit-partials-in-2d">Select and edit one partial in 2D</h3>
+        <ol>
+            <li>Drag the middle handle on the <strong>Range</strong> rail to choose a time slice. Each bar in the lower 2D graph shows a partial’s level at that moment.</li>
+            <li>Set <strong>Time Brush</strong> and <strong>Freq Brush</strong> to <strong>1%</strong> to isolate one partial at one slice.</li>
+            <li>Click the bar to select the partial. Check its number, frequency, level and starting phase in the readout at the top right of the 2D graph.</li>
+            <li>Drag straight up or down on the bar to change its level. With the graph focused, <kbd>Left</kbd> and <kbd>Right</kbd> select a partial. <kbd>Up</kbd> and <kbd>Down</kbd> adjust its level by 1 dB. Drag across the bars to draw the levels of several partials at the selected time.</li>
+        </ol>
+        <p>The graphs edit the levels of the loaded partials. To add partials or set their individual frequencies or starting phases, edit the <a href="#partials-csv">partials CSV</a> and load it again.</p>
         <figure>
             <a class="screen-link" href="../../images/spectral-editor.webp" data-screenshot aria-label="Enlarge the Sculpt screenshot">
                 <img class="screen" src="../../images/spectral-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
@@ -112,12 +120,73 @@
             </a>
             <figcaption>Crossing Harmonic Bands has 45 partials. The bars below the rails show their levels at the selected slice.</figcaption>
         </figure>
+        <h3 id="edit-partials-over-time">Draw a partial’s level over time</h3>
+        <ul>
+            <li>In the upper 3D graph, drag along a partial’s ridge to draw its level over time. Keep <strong>Freq Brush</strong> at 1% to isolate that partial.</li>
+            <li>Hold <kbd>Command</kbd> on macOS or <kbd>Ctrl</kbd> on Windows and Linux to draw across partials in the selected slice. Widen <strong>Time Brush</strong> or <strong>Freq Brush</strong> to reach nearby slices or partials. The change fades to zero at the brush edge.</li>
+            <li>Hold <kbd>Shift</kbd> and drag along time to move whole slices. The grabbed partial follows the cursor. Other sounding partials keep following your vertical movement even when the grabbed partial reaches the floor or ceiling. Their cuts stop just above silence. Only <strong>Time Brush</strong> sets how far this edit fades past the stroke.</li>
+        </ul>
+        <p>Right-drag to rotate the 3D graph. Scroll or pinch to zoom. Undo with <kbd>Command</kbd>+<kbd>Z</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux. Add <kbd>Shift</kbd> to redo.</p>
         <h3>Set the range, loop and speed</h3>
         <p>Drag the upper grip on the playback rail to set the start and the lower grip to set the end. Turn on <strong>Loop</strong> and set its points on the second rail. The loop repeats while you hold a note. <strong>Ping-Pong</strong> alternates between forward and backward playback. When you release the key, playback continues forward during the VCA release.</p>
         <p>Use <strong>Speed</strong> to change playback time independently of pitch. For a duration tied to the DAW tempo, enable <strong>Tempo Lock</strong> and choose a note length or number of bars. With Loop on, that duration covers one full cycle, including both directions in Ping-Pong. Turning Tempo Lock off restores the manual Speed setting.</p>
-        <h3>Start from an existing partial design</h3>
-        <p>Open <strong>Starter Partials…</strong> to load a factory design or your own partial CSV. Factory designs need the <a href="#factory-partials">factory partials pack</a>. It replaces the partials and starts at full range with Loop off. Your synth and effects settings stay in place.</p>
-        <p><strong>Reset Sample</strong> restores the partials and root note from the original analysis or starter design. Undo with <kbd>Command</kbd>+<kbd>Z</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux. Add <kbd>Shift</kbd> to redo.</p>
+        <p><strong>Reset Sample</strong> restores the partials and root note from the original analysis or starter design.</p>
+    </section>
+
+    <section id="starter-partials" aria-labelledby="starter-partials-heading">
+        <h2 id="starter-partials-heading">Use factory templates and save your own partials</h2>
+        <dl>
+            <dt>Start with a factory template</dt>
+            <dd>Install the <a href="#factory-partials">Factory Partials pack</a>, then choose <strong>Sculpt → Starter Partials… → Factory</strong>. The 730 templates follow the instrument and percussion preset folders. Try a metallic percussion template to see how partials at irregular frequencies decay at different rates.</dd>
+            <dt>Save an edited design</dt>
+            <dd>After editing a template or analysing a sample, choose <strong>Starter Partials… → Save Partials As…</strong>. Give the design a name and reopen it from <strong>User</strong>. Choose <strong>Open User Folder</strong> to find the CSV on disk, organise your library or copy a CSV into it.</dd>
+            <dt>Load a CSV from another folder</dt>
+            <dd>Choose <strong>Starter Partials… → Open Partial CSV…</strong> and select the file. Use <strong>Save Partials As…</strong> to keep a copy in your user library.</dd>
+        </dl>
+        <p>A partials CSV stores the root frequency, slice timing, partial frequencies, starting phases and levels. Loading one replaces the source, opens the full playback range and switches Loop off. Your current synth and effects settings carry on. To keep the complete sound, including the range and loop, use <a href="#presets">Save Preset As…</a>.</p>
+    </section>
+
+    <section id="partials-csv" aria-labelledby="partials-csv-heading">
+        <h2 id="partials-csv-heading">Edit partials in a spreadsheet</h2>
+        <p>Open a Harmonculus partials CSV in Excel, LibreOffice Calc or another spreadsheet app. Each partial has its own column, so you can change frequencies, reshape several envelopes together or fill down a formula to design a decay.</p>
+        <ol>
+            <li>Load a factory template or analyse a sample, then choose <strong>Starter Partials… → Save Partials As…</strong>. Use <strong>Open User Folder</strong> to find the CSV. You can also start with the <a href="inharmonic-hit.csv" download>two-partial example</a>.</li>
+            <li>Open the CSV in your spreadsheet app. If it asks how to split the data, choose comma-separated columns. Keep the first row as data.</li>
+            <li>Edit the cells in the partial columns. In the example, try changing the second partial’s frequency from 613 to 700 Hz on the <code>frequency_hz</code> row. To change how quickly it fades, edit the values further down that column in the numbered slice rows.</li>
+            <li>Save or export a new comma-delimited CSV. Use a decimal point, as in <code>0.02</code>. If you used formulas, keep a spreadsheet copy and export the calculated values.</li>
+            <li>Back in Harmonculus, select <strong>Starter Partials… → Open Partial CSV…</strong> and choose your export. Play A3 to hear the example at its written pitch.</li>
+        </ol>
+        <p><strong>Export check.</strong> Excel and Calc can add empty cells after column B in the first three rows when they save a CSV. If those rows end in extra commas, open the exported copy in a text editor and remove those commas. Keep every partial column from the <code>parameter</code> row onwards. If your spreadsheet drops a trailing blank from a slice, enter the previous slice’s level explicitly.</p>
+        <div id="partials-worksheet" class="guide-table">
+            <table>
+                <caption>Two-partial example as it appears in a worksheet</caption>
+                <thead>
+                    <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><code>harmonculus_<wbr>partials</code></th><td>2</td><td></td></tr>
+                    <tr><th scope="row"><code>root_<wbr>frequency_<wbr>hz</code></th><td>220</td><td></td></tr>
+                    <tr><th scope="row"><code>slice_<wbr>interval_<wbr>seconds</code></th><td>0.02</td><td></td></tr>
+                    <tr><th scope="row"><code>parameter</code></th><td><code>partial_1</code></td><td><code>partial_2</code></td></tr>
+                    <tr><th scope="row"><code>frequency_<wbr>hz</code></th><td>220</td><td>613</td></tr>
+                    <tr><th scope="row"><code>initial_<wbr>phase_<wbr>radians</code></th><td>0</td><td>0</td></tr>
+                    <tr><th scope="row"><code>slice</code></th><td><code>partial_1</code></td><td><code>partial_2</code></td></tr>
+                    <tr><th scope="row">0</th><td>0.4</td><td>0.25</td></tr>
+                    <tr><th scope="row">1</th><td></td><td>0.1</td></tr>
+                    <tr><th scope="row">2</th><td>0.18</td><td>0.02</td></tr>
+                    <tr><th scope="row">3</th><td>0.06</td><td>0</td></tr>
+                    <tr><th scope="row">4</th><td>0</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The example combines a 220 Hz partial with an inharmonic 613 Hz partial that decays faster. The slices are 20 ms apart, so both are silent by slice 4 at 80 ms.</p>
+        <ul>
+            <li>Keep the row names and order shown. To add a partial, add a column to the right and give it the next number in both the <code>parameter</code> and <code>slice</code> rows. Fill in its frequency, phase and slice levels. You can have up to 96 partials in a file up to 4 MiB.</li>
+            <li><code>root_frequency_hz</code> sets the pitch reference. It must be above 0 Hz and at most 20,000 Hz. The partial frequencies on the <code>frequency_hz</code> row can range from 0 to 20,000 Hz and can use any ratio to the root. Set <code>initial_phase_radians</code> to zero for each partial unless you want a particular starting phase.</li>
+            <li>Include 2 to 1,024 slice rows, numbered consecutively from 0. A slice’s time is its number multiplied by <code>slice_interval_seconds</code>. The interval must be at least one microsecond and the final slice must fall within 300 seconds. Harmonculus interpolates levels between slices.</li>
+            <li>Use <code>0</code> for silence and <code>1</code> for unity. The file accepts linear amplitudes from 0 to 16. Fill every level in slice 0. In later slices an empty cell repeats the level from the row above. In the example, the first partial stays at 0.4 in slice 1 and the second stays silent in slice 4.</li>
+        </ul>
+        <p>For an older version 1 design, open and save it in Harmonculus to get the version 2 worksheet layout shown here.</p>
     </section>
 
     <section id="play" aria-labelledby="play-heading">

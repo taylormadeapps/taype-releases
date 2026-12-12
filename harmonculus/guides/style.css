@@ -146,6 +146,9 @@
 
 .guide-table thead { background: var(--surface); }
 
+#partials-worksheet :is(th, td) { padding-inline: 0.4rem; }
+#partials-worksheet :is(th, td):not(:first-child) { white-space: nowrap; }
+
 @media (24rem <= width < 54rem) {
     .guide-toc ul {
         grid-template-columns: repeat(2, minmax(0, 1fr));
