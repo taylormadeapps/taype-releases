@@ -101,6 +101,9 @@ plug-in locations are unchanged.
 In Taype Rooms, the Previous and Next controls step through IRs in natural
 filename order within the current browser folder, wrapping at either end. Use
 the IR selector when you want to move to a different folder or library.
+The **SEND** key beside Mix plays only the reverb, for an effects return; while
+it is lit, Mix has no effect. With it off, Rooms works as an insert and Mix
+blends the reverb with the dry signal.
 **NOT SUBTLE** raises only the reverb's wet output by 18 dB after IR
 normalisation. It is off by default, including when older reels and presets are
 loaded, so existing sessions keep their previous balance until you enable it.
@@ -110,10 +113,55 @@ range and engages the same pinned Dubly contour as Taype Drive and the
 channel-strip ToTaype preamp. It is off by default, including when older reels
 and presets are loaded, so existing sessions keep the original, subtler Drive
 response until you enable it. Tape Drive's displayed range and existing
-automation remain unchanged. The Tape Mode selector also includes **OFF**,
-which bypasses only the ToTape input stage while leaving the delay and its
-feedback path active. Existing sessions keep ToTape enabled at their saved
-speed.
+automation remain unchanged. The **ON** key in the **TAPE** section turns the
+ToTape input stage on and off; off bypasses only that stage and leaves the
+delay and its feedback path playing. The speed key next to it steps through
+7.5, 15 and 30 ips. Existing sessions keep ToTape on at their saved speed.
+
+Ache-Delay, Taype Rooms and T-Clipper have a brushed faceplate in nine
+colours. Ache-Delay starts yellow, Taype Rooms green and T-Clipper red. To
+change it, click the RAW badge at the bottom right of the plug-in window, or
+the RAW stamp beside the plug-in's name at the top, and pick a colour under
+**Faceplate**. The colour belongs to that copy of the
+plug-in and is saved with your reel or project. **Make default** makes the
+shown colour the starting colour for every copy of that plug-in that has no
+colour of its own, including copies you add later. With **High Contrast** on
+in TayPE, the faceplate is drawn flat.
+
+TayPE's presets never change the colour. Plug-in, channel-strip and section
+presets leave it out. When a channel-strip or section preset puts the same
+plug-in back in the same slot, it keeps the colour it had; a plug-in the preset
+adds to an empty or different slot shows its default colour. A preset saved
+with another DAW's own preset menu keeps the colour. If TayPE cannot preserve
+an existing faceplate colour on recall, it keeps the current inserts and
+shows a warning.
+
+Each dial in these three plug-ins shows its value below it. Click the value to
+type a new one, with or without its unit, and double-click a dial to reset it.
+In Ache-Delay, **AUTO-GAIN** turns Tape Trim down as Tape Drive goes up, so
+the level stays the same; while it is on, Tape Trim shows the trim in use.
+
+In Ache-Delay, light **SYNC** beside Time to follow the tempo. The Time dial
+then picks the note division, and the Division box shows the same one. Turn
+SYNC off and Time is in milliseconds again. Light **SEND** beside Mix to play
+only the repeats, for an effects return; while it is lit, Mix has no effect.
+
+The bar along the bottom of these three plug-ins has **A** and **B** to switch
+between two settings. The copy button shows **A→B** when A is selected and
+**B→A** when B is selected. It overwrites the other slot and keeps the
+source selected. Switching and copying preserve the faceplate colour. Reopening the reel or project starts again from A. In TayPE, loading a
+preset from TayPE's own preset bar also starts again from A, so use A and B to
+compare your own changes. In another DAW the bar also has the preset field,
+and a preset loaded there goes into the slot you have selected.
+
+T-Clipper's waveform shows what goes into the clipper in grey, what comes out
+over it, and the part the clipper shaves off in red, with the threshold as red
+lines. **METERS**, at the right, shows the level coming in before Drive (IN)
+and the level going out (OUT), each with its average and peak, in dBFS like
+Threshold, whatever scale TayPE's own meters use. The scale runs evenly from 0
+to -60 dBFS, with a mark every 6 dB. The light at the top of a
+meter comes on when that level reaches 0 dBFS and stays on until you close the
+plug-in window.
 
 Taype Drive accepts mono and stereo insert buses. Its channel selector offers
 **Mono**, **Stereo**, and **T-bone**. T-bone uses separate Drive settings for
