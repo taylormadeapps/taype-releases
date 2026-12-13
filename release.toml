@@ -3,42 +3,27 @@
 # Consumed by LLMs, CI systems, and tooling.
 
 [release]
-version = "1.6.1"
-date = "2026-11-28"
-commit = "22db0216"
+version = "1.6.2"
+date = "2026-12-10"
+commit = "2df4e905"
 
 summary = """\
-**Default shortcuts changed. `⌘⌫` now deletes selected tracks.** `⌫` deletes selected clips, MIDI notes or automation points. Forward Delete (`Fn+⌫` on compact Mac keyboards) toggles clip disable or note mute. `⌘`+Forward Delete archives tracks.
-**Clearer MIDI editing controls.** Piano-roll help shows your Delete, Mute and Split shortcuts, plus `L` for Legato. Piano keys light up while held. The arranger-grid link lights up when linked, and a kick drum marks grid-length note entry.
-**More reliable audio recovery after sleep.** TayPE gives slow-reconnecting interfaces up to ten seconds to reappear and keeps existing audio interruption warnings visible until the interface returns.
-**Better plug-in recall.** Reopening reels restores larger saved plug-in states, including full drum kits. Invalid states appear in Restore Issues. VST3 presets keep their saved status when the plug-in state matches.
-**Clearer startup folder messages.** TayPE tells you which folder it falls back to when your chosen user folder is unavailable, and warns you if neither folder can be used.
+**The free evaluation is now 30 days.** If you first launched TayPE before 13 December 2026, you keep your 90 days, and the licensing window shows how long your own evaluation runs.
+**LaForgé's High Quality mode now holds the true peak at the Safe or Hot ceiling,** so the transients that oversampling rebuilds no longer go over. Delay compensation includes its short lookahead, so prints and stems stay sample-aligned.
+**Max True Peak now reads to the ITU-R BS.1770 true-peak standard.**
+**Updated licence terms (revision 2026-12-10):** a 30-day evaluation, and a note that your statutory rights as a consumer still apply.
 """
 
-# Verbatim git log since v1.6.0.
+# Verbatim git log since v1.6.1.
 git_log = """\
-52ea2bf6 Update Default delete bindings and clarify MIDI editor help
-6a00426e Clarify MIDI editor grid and note-length controls
-8111bd6a Beta checkpoint v1.6.1b3
-f3eaf846 Use pinned Harmonculus VST3 fixtures for TayPE tests
-2f3c3e66 Track Moonbase metrics skills and IDE VCS mappings
-df3bb46e Publish TayPE no-signup trial reassurance
-cb9b5674 Add the download email Worker and product-aware quotas
-8d1cba5c Remediate the 1.6.1b2 test cycle failures and two audio device defects
-c5e45aaf Add Harmonculus Sonic Landscape Instagram artwork
-f9d7226a Beta checkpoint v1.6.1b2
-e4348d50 Add the spectral editor logo asset
-36c3ea3e Unbundle Harmonculus and update standalone plug-in references
-ef58111a Ignore local Harmonculus renders and review outputs
-657a6234 Read every saved plug-in state back in full
-27fcdf0a Beta checkpoint v1.6.1b1
-0b2ea9ef Ignore local Enjoy build logs
-5c810e27 Give a device that is not back at the wake up to 10 s
-eb9807e5 Add Harmonculus, keep audio outages through sleep, record the deepthroat audit
-69c22779 Record the fresh gaslight canary of audit_nov26: green for governance
-a4bccdc9 Count signed builds before publication, and point releases at the product page
-c0be7806 Close the 2026-11-18 gaslight canary findings
-9b6ec2db Show higher builds first in the update report
-d3bf5a90 Sort update report by build and licence tier
-717c14ad Track taype-releases v1.6.0
+797ca98f Shorten the evaluation to 30 days and hold LaForgé's true peak in Quality
+f8b5ddf4 Track taype-releases ops updates from render_redux
+5c18f7f4 Track the published Harmonculus website update
+3f02eaa5 Track the published Harmonculus website update
+3f6ed4cd Track the published Harmonculus website update
+2fd742ee Record the published New Tricks website revision
+5d8a180a Record the current TayPE website revision
+f592cfea Record the published TayPE website update
+f7ed215e Record RAW audit remediation and prepare next build terms
+2bc453ee Track taype-releases v1.6.1
 """

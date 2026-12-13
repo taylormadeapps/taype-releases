@@ -131,8 +131,11 @@
     <li>Use <strong>Root Note</strong> to correct the estimated note if the sound plays out of tune. C4 is MIDI note 60 on Source.</li>
   </ol>
   <h3 id="starter-partials">Start from a partial design</h3>
-  <p>Tap <strong>Starter Partials</strong> to load a factory design or a partials CSV. Factory designs need the <a href="#factory-partials">factory partials pack</a>. Loading a WAV or design opens the full playback range and switches Loop off. The synth and effect settings carry over.</p>
-  <p>To save only the partials, open <strong>Starter Partials</strong>, tap <strong>Save Partials</strong>, enter a unique name and tap <strong>Save Partials</strong> again. The CSV appears under <strong>User</strong> and opens in the desktop edition. Use <strong>Save Preset</strong> for the whole sound.</p>
+  <p>Harmonculus supports up to 96 partials per voice. To capture the partials of a sound, <a href="#import-wav">import a WAV</a>. To build from an existing design, open <strong>Starter Partials</strong> and choose <strong>Factory</strong> for templates from the <a href="#factory-partials">factory partials pack</a> or <strong>User</strong> for your saved designs. Loading a WAV or design opens the full playback range and switches Loop off. The synth and effect settings carry over.</p>
+  <p>To reuse the partials in another sound, open <strong>Starter Partials</strong>, tap <strong>Save Partials</strong>, enter a unique name and tap <strong>Save Partials</strong> again. The saved CSV appears under <strong>User</strong>. Use <strong>Save Preset</strong> to keep the whole sound, including its synth, effects, playback range and loop settings. <a href="../desktop/#starter-partials">Desktop guide to factory and user partials</a>.</p>
+  <h3 id="edit-partials-on-desktop">Edit individual partials on desktop</h3>
+  <p>Use desktop Harmonculus to draw changes in each partial’s level over time. You can also open a partials CSV in a spreadsheet and edit its frequencies and levels. <a href="../desktop/#sculpt">Edit in Sculpt</a> · <a href="../desktop/#partials-csv">Edit partials in a spreadsheet</a>.</p>
+  <p>To bring the design to the MPC, save it as a partials CSV on your computer. Copy it to the <code>Content/Partials</code> folder on the plug-in’s installation drive, the same folder used for <a href="#factory-partials">installing the factory templates</a>. On the MPC, open <strong>Starter Partials → Factory</strong> and select the file.</p>
 </section>
 
 <section id="playback">
@@ -149,7 +152,7 @@
     <li>Turn <strong>Loop</strong> on and set <strong>Loop Start</strong> and <strong>Loop End</strong>. Held notes start at Start and repeat between the loop points.</li>
     <li>Turn <strong>Ping-Pong</strong> on to alternate directions. When a note enters release, playback continues forwards towards End.</li>
   </ol>
-  <p>The loop stays inside the playback range. If its points meet, Loop switches off. The arrows below the graph rotate it in 22.5° steps.</p>
+  <p>The loop stays inside the playback range. If its points meet, Loop switches off. The graph shows the partials over the playback range and the arrows below it rotate the view in 22.5° steps. Use <a href="#edit-partials-on-desktop">desktop Harmonculus</a> to edit the partials themselves.</p>
 </section>
 
 <section id="sound-design">
