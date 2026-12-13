@@ -380,7 +380,7 @@ h1,
 
 .product-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--product-gap);
 }
 
@@ -419,7 +419,7 @@ h1,
 }
 
 .product-details {
-    padding: clamp(1rem, 2vw, 1.6rem);
+    padding: clamp(1rem, 1.65vw, 1.25rem);
 }
 
 .product-title {
@@ -428,7 +428,7 @@ h1,
     justify-content: space-between;
     gap: 0.8rem;
     margin-bottom: 0.45rem;
-    font-size: clamp(1.18rem, 2vw, 1.48rem);
+    font-size: clamp(1.18rem, 1.75vw, 1.3125rem);
     line-height: 1.3;
 }
 
@@ -438,6 +438,17 @@ h1,
     font-family: system-ui, sans-serif;
     font-size: 1.45rem;
     line-height: 1;
+}
+
+#product-laforge {
+    gap: 0.35rem;
+    letter-spacing: -0.025em;
+}
+
+@media (min-width: 1141px) {
+    #product-laforge {
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+    }
 }
 
 .product-details p {
@@ -750,6 +761,12 @@ footer {
     }
 }
 
+@media (max-width: 1140px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 700px) {
     .product-grid {
         grid-template-columns: 1fr;
@@ -912,6 +929,15 @@ footer {
                 <div class="product-details">
                     <h3 id="product-vocoder" class="product-title">Vintage Vocoder <span class="product-arrow" aria-hidden="true">→</span></h3>
                     <p id="product-vocoder-summary">A stereo vocoder with eight tuned carrier oscillators, a multimode filter and a vintage hardware interface.</p>
+                </div>
+            </a>
+            <a class="product-card" href="https://mpc.ruminantaudioworks.com/laforge/" aria-labelledby="product-laforge" aria-describedby="product-laforge-summary">
+                <div class="product-media">
+                    <img src="/assets/img/about/laforge-desktop.webp" srcset="/assets/img/about/laforge-desktop-440.webp 440w, /assets/img/about/laforge-desktop.webp 1760w" sizes="auto, (max-width: 700px) 100vw, (max-width: 1140px) 50vw, 280px" width="1760" height="1020" alt="LAFORGÉ’s blue desktop interface with Drive, Lift, Release and Output Trim controls beside the loudness meters" loading="lazy" decoding="async">
+                </div>
+                <div class="product-details">
+                    <h3 id="product-laforge" class="product-title">LAFORGÉ Master Limiter <span class="product-arrow" aria-hidden="true">→</span></h3>
+                    <p id="product-laforge-summary">TayPE’s master limiter for standalone MPC and MPC Desktop. Includes VST2 and VST3 for Mac and Windows.</p>
                 </div>
             </a>
             <a class="product-card" href="https://mpc.ruminantaudioworks.com/" aria-labelledby="product-mpc" aria-describedby="product-mpc-summary">

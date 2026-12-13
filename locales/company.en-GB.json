@@ -12,6 +12,9 @@
   "products.vocoder.title": "Vintage Vocoder",
   "products.vocoder.summary": "A stereo vocoder with eight tuned carrier oscillators, a multimode filter and a vintage hardware interface.",
   "products.vocoder.image_alt": "Vintage Vocoder’s wood-panelled editor with its carrier oscillator, filter and analysis controls",
+  "products.laforge.title": "LAFORGÉ Master Limiter",
+  "products.laforge.summary": "TayPE’s master limiter for standalone MPC and MPC Desktop. Includes VST2 and VST3 for Mac and Windows.",
+  "products.laforge.image_alt": "LAFORGÉ’s blue desktop interface with Drive, Lift, Release and Output Trim controls beside the loudness meters",
   "products.mpc.title": "MPC Plugin Loader",
   "products.mpc.summary": "Install and play third-party plugins on a standalone Akai MPC with the RAW Plugin Loader and USB Creator.",
   "products.mpc.image_alt": "RAW MPC USB Creator showing the bundled plugins and USB destination steps"

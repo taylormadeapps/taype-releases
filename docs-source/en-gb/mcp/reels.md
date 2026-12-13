@@ -9,6 +9,10 @@ active, while recording is stopping or finalising, and while a failed
 finalisation remains retained for recovery or discard. Stop or resolve the take
 first. Ordinary playback alone does not block an explicit save.
 
+`save_reel` is also refused, with nothing written, while TayPE is bouncing or
+flattening a comp, and the error says which. Inside an MCP transaction it
+replies "Cannot persist while an MCP transaction is active".
+
 ### `open_reel`
 
 Open a reel from the reel browser or a known reel reference.

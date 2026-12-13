@@ -16,12 +16,17 @@ The website takes its displayed version and the matching **Release notes** link
 from the installer URL in `assets/site.js`. The existing release procedure
 updates that URL and the static installer links together.
 
-`product/pluginhub.json` is the PluginHub manifest for the plug-ins TayPE
-installs. `python3 scripts/render_taype_pluginhub.py` writes it and `--check`
-refuses a stale copy. The six stock plug-ins take TayPE's version from
-`release.toml`. Vintage Vocoder FX ships inside TayPE too, but its entry
-follows the standalone release in `vintage-vocoder/release.json`. Both the
-TayPE and Vintage Vocoder release procedures refresh it.
+`product/pluginhub.json` is the shared PluginHub feed. The six stock plug-ins
+take TayPE's version from `release.toml`. Vintage Vocoder FX follows its
+standalone release in `vintage-vocoder/release.json`. LaForge uses its own
+desktop version and links to downloads and release notes on the MPC catalogue.
+
+For each LaForge release, copy the verified `laforge/pluginhub.json` from
+`raw-mpc-catalogue` to `scripts/laforge-pluginhub.json`. This local copy keeps
+TayPE and Vintage Vocoder releases independent of network access. Regenerate
+the feed with `python3 scripts/render_taype_pluginhub.py` and run the same
+command with `--check` to catch stale output. Publish the copy and generated
+feed together. PluginHub only needs the shared feed for LaForge.
 
 **Requirements:** macOS 12+ (Monterey or later). Apple Silicon native with Intel support. VST3 plug-in hosting.
 

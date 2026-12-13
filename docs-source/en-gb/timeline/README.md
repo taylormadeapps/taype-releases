@@ -322,6 +322,10 @@ writes the file with the stopped effect's input in its place, then shows one
 warning naming the plug-in, or how many there were, and **Tools → Session Log**
 names each one.
 
+TayPE won't quit while **Bounce External** is recording: it says a bounce is
+still running, and the bounce carries on. Let it finish or cancel it, then
+quit.
+
 ## Bouncing tracks that aren't heard
 
 A track isn't heard when its output is **Off**, or it goes into an archived bus
