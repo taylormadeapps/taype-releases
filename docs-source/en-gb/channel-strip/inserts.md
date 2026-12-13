@@ -351,6 +351,19 @@ When Audio Return is None, a new import starts with silent clip audio;
 later re-renders, including **Render Now** and **Restore OG MIDI**, copy the
 clip's existing audio offline and do not send MIDI to hardware.
 
+A MIDI file you import onto a track with an Audio Return shows out of date
+until your synth is recorded into it. If recording it fails, one message names
+the clip and the reason, and the clip stays out of date.
+
+If the audio engine cannot take the file at all, TayPE keeps the clip with
+silent audio and records your synth by itself after your next edit, or when
+loading finishes. If you dropped several files at once, one message counts
+them. A clip on an archived track waits until you unarchive it. If you split
+the clip first, TayPE records each part; a copy or a join of it waits for you.
+If you reopen the reel or restore a checkpoint first, TayPE does not record it
+by itself. Either way, the clip's note symbol sits on a red plate: click it to
+record the synth.
+
 Opening an existing reel keeps its saved track input selection. An older reel
 has Audio Return set to None until you choose one; its old audio input is not
 silently reused as the return.

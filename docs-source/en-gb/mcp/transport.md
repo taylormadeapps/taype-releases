@@ -4,7 +4,7 @@ Transport tools control playback, printing, seeking, tempo, metronome, and cut z
 
 ### `play`
 
-Start playback.
+Start playback. If playback cannot start, the error says why, for example a take that is still being saved or a MIDI clip render that is still running.
 
 ### `stop`
 

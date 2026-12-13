@@ -12,7 +12,7 @@ List cuts in the current reel.
 
 ### `select_cut`
 
-Select a cut by ID.
+Select a Cut by name. If the Cut's plug-ins still have to load, the reply waits until they have, and TayPE shows the MCP lock meanwhile. If the audio engine cannot take it, the Cut selected before stays selected and the error says why.
 
 ### `add_cut`
 

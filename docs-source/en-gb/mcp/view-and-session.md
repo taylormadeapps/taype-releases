@@ -125,7 +125,13 @@ host-normalised 0..1 domain. In particular, `send.level` accepts and returns
 
 ### `undo` / `redo` / `get_undo_state`
 
-Move through undo history and inspect whether undo/redo is available. Like other edits, `undo` and `redo` are refused while `get_reel_info` reports `graph_busy: true`, for example while an unarchived track's plug-ins load.
+Move through undo history and inspect whether undo/redo is available. Like other edits, `undo` and `redo` are refused while `get_reel_info` reports `graph_busy: true`, for example while an unarchived track's plug-ins load, and the error says so: "Another plug-in or reel load is still in progress. Wait for it to finish or cancel it before trying again."
+
+If the audio engine cannot take an `undo` or `redo`, it is not applied: the error starts "The edit was not applied." and says why, and the reel, `canUndo` and `canRedo` stay as they were. Try again once the cause has cleared.
+
+While any `tx_begin` batch is open, yours or another client's, `undo` and `redo` are refused and change nothing: "Undo and redo are not available while an MCP batch is open. Commit or abort the batch first." The batch stays open. `get_undo_state` reports `canUndo` and `canRedo` as `false` while a batch is open, while an edit waits for its plug-ins to load (another client's, or one of yours that has not replied yet), and while TayPE is flattening a comp or bouncing. They can still be refused when it reports `true`: while the transport plays or prints, or while plug-ins load, and the error then says why.
+
+With no batch open, if TayPE is flattening a comp or bouncing, `undo` and `redo` say so: "Flatten Comp Bus is still running. Wait for it to finish, then try again." or "A bounce is still running. Wait for it to finish or cancel it, then try again." A refused `undo` or `redo` is reported in its reply only: TayPE shows no message of its own.
 
 ## Theme
 

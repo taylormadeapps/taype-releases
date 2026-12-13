@@ -4,7 +4,9 @@
 
 Place an audio file on a track. For MIDI, use `create_midi_clip` or `import_midi_file`.
 
-For all three tools: if the engine refuses the new clip, it is not added and the error says why. Inside a `tx_begin` batch, the batch keeps whatever the failed call left, so call `tx_abort` to roll the batch back.
+For all three tools: if the engine refuses the new clip, it is not added and the error says why. Inside a `tx_begin` batch the whole batch is rolled back and closed, so there is nothing left to `tx_abort`.
+
+If the reel holds plug-ins that have not loaded yet, for example after an unarchive in TayPE that the audio engine could not take, `add_clip` loads them and replies only once they have loaded, with the MCP lock shown meanwhile.
 
 ### `create_midi_clip`
 
@@ -138,6 +140,16 @@ refuses it until you unarchive it. Every tool that returns a clip in this form
 includes the field; the clips in `get_project` don't. To render only the
 out-of-date clips again, pick the clips with this field set and call
 `rerender_midi_clip` for each.
+
+It is also `true` for a MIDI file you imported in TayPE onto an External MIDI
+Out track with an Audio Return that the audio engine could not take yet: TayPE
+keeps the clip and records your synth by itself after your next edit, while
+the reel stays open and no checkpoint or history entry is restored. After you
+reopen the reel or restore one, or if TayPE could not record it, the clip
+stays out of date until you call `rerender_midi_clip`. `import_midi_file`
+over MCP is still undone in that case. An import onto such a track whose synth
+recording fails, from TayPE or over MCP, also stays out of date until you call
+`rerender_midi_clip`.
 
 ### `select_clip`
 
