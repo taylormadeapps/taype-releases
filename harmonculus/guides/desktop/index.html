@@ -97,13 +97,23 @@
 
     <section id="activation" aria-labelledby="activation-heading">
         <h2 id="activation-heading">Activate the trial or your licence</h2>
+        <h3 id="trial-to-paid">Bought Harmonculus during your trial?</h3>
+        <p>Harmonculus hides the activation screen while your trial is active. To activate your paid licence online or offline, first deactivate the trial on this computer. Playback stops until you activate your licence.</p>
+        <ol>
+            <li>Click the <strong>RAW badge</strong> in the footer to open <strong>About Harmonculus</strong>.</li>
+            <li>Check <strong>Status</strong>. If it says <strong>Trial active</strong>, choose <strong>Deactivate…</strong> and confirm with <strong>Deactivate</strong>. If it says <strong>Active</strong>, your paid licence is already in use.</li>
+            <li>When the status changes to <strong>Deactivated</strong>, click <strong>Close</strong> to reveal the activation screen.</li>
+        </ol>
+        <p>Continue with <a href="#activate-online">online activation</a> or <a href="#activate-offline">offline activation</a>.</p>
+        <h3 id="activate-online">Activate online</h3>
         <p>Choose <strong>Activate online</strong>. In your browser, start a free 14-day trial without an account or card, buy a licence or sign in to activate a licence you own. Return to your DAW once activation completes. Online activation works offline for up to seven days after the last successful check, then requires a connection.</p>
-        <h3>Activate offline with a paid licence</h3>
+        <h3 id="activate-offline">Activate offline with a paid licence</h3>
         <ol>
             <li>Choose <strong>No internet? Activate offline</strong> and use <strong>Save machine file…</strong> to export the request.</li>
             <li>On a connected device, exchange the machine file for a licence file through the <a href="https://ruminantaudioworks.moonbase.sh/activate">activation page</a>.</li>
             <li>On the offline computer, select or drop the returned <code>.mb</code> file into Harmonculus and click <strong>Activate offline</strong>.</li>
         </ol>
+        <h3>Check your licence</h3>
         <p>Open <strong>About Harmonculus</strong> from the RAW badge in the footer or from the activation screen to check your version, licence status or trial days remaining. Use <strong>Deactivate…</strong> to remove activation from this computer.</p>
     </section>
 
@@ -323,6 +333,8 @@
         <dl>
             <dt>Harmonculus is missing from my DAW</dt>
             <dd>Look under instruments. If Harmonculus is missing there, rescan plug-ins and check the DAW’s VST scan paths. To open an existing project, use the format it was saved with.</dd>
+            <dt>I can’t find Save machine file…</dt>
+            <dd>If you’ve bought a licence and your trial is still running, <a href="#trial-to-paid">deactivate the trial first</a>. On the activation screen, choose <strong>No internet? Activate offline</strong> to see <strong>Save machine file…</strong>.</dd>
             <dt>I can see the plug-in but hear nothing</dt>
             <dd>Check activation. Load a factory sound and check that the track receives MIDI. In Kit Mode, play notes 36–51 on pads with sounds assigned. Check Trim, track mute, monitoring and output routing.</dd>
             <dt>My sample will not import</dt>
