@@ -214,6 +214,7 @@ and **T**, respectively.
 | Toggle snap | S |
 | Toggle snap mode | Option+S |
 | Toggle Razor Mode: right-click in the arranger cuts clips at the pointer | `Shift+\` |
+| Toggle Grid Through Clips: show the beats grid across your clips | Shift+G |
 | Snap grid finer / coarser | Shift+. / Shift+, |
 | Toggle Auto grid | Shift+R |
 | Toggle ruler time/beats | R |
@@ -347,7 +348,7 @@ assignments. If the JSON changes outside this window, Apply refuses to overwrite
 it. A failed save keeps the draft open. **Edit JSON** remains available in
 Preferences.
 
-TayPE validates shortcut files. A failed reload keeps the working bindings; a failed startup load uses Default with an explanatory warning. The earlier single-file keybindings.json is imported once into a profile whose resulting assignments are all explicit. That imported profile leaves Razor Mode without a shortcut, so `Shift+\` never takes a key your old file used; add one in the editor if you want it. Ordinary profile reads do not migrate or rewrite your file.
+TayPE validates shortcut files. A failed reload keeps the working bindings; a failed startup load uses Default with an explanatory warning. The earlier single-file keybindings.json is imported once into a profile whose resulting assignments are all explicit. That imported profile leaves Razor Mode and Grid Through Clips without a shortcut, so neither takes `Shift+\` or `Shift+G` away from an action your old file put there; add them in the editor if you want them. Ordinary profile reads do not migrate or rewrite your file.
 
 ## Play/Stop Mode
 
