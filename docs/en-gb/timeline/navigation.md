@@ -73,4 +73,6 @@ Realtime prints never pause the audio engine for disk access. If storage cannot 
 
 Use `S` to toggle timeline snap. Use **Option+S** to switch between absolute and relative snap. **Shift+.** makes the fixed grid finer, **Shift+,** makes it coarser, and **Shift+R** toggles Auto grid.
 
+The grid lines show between your clips while the ruler shows bars and beats; press `R` to switch the ruler. Choose **View > Grid Through Clips**, or press **Shift+G**, to see the grid across your clips too: the lines run through each clip at half strength, beneath its waveform. Disabled clips, and clips in Automation View, are left as they are, because the grid already shows through them. Grid Through Clips is off by default, and TayPE remembers your choice.
+
 Use **Tab** to move to the next transient in the selected clips. With no clip selected, Tab searches the selected tracks, and with no track selected it searches every track that is not archived. As in Pro Tools, clip starts and ends are stops too, so Tab after a clip's last transient goes to the clip end. Use **Option+Tab** to move to the previous transient or clip edge. Held notes such as pads, organs and sustained synths do not count as transients while they sound; a new hit or note start does.

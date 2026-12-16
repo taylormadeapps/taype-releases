@@ -55,8 +55,11 @@ One Harmonculus licence covers all supported platforms.
 The Harmonculus product page links to English desktop and MPC user guides.
 Edit the templates, source locale and guide content under `harmonculus/`, then run
 `python3 scripts/render_harmonculus.py`. Run it with `--check` to verify the
-published HTML matches. The matching company showcase is generated with
-`python3 scripts/render_company_products.py`.
+published HTML matches. The company showcase is maintained in the
+[RAW website repository](https://github.com/taylormadeapps/raw-www).
+The former TayPE company URL serves a compatibility copy with a canonical link
+to the RAW homepage. Preserve the HTTP 200 response for browsers that cached
+the old permanent redirect from the RAW homepage.
 
 The desktop release history uses the published Moonbase notes. The desktop
 release workflow refreshes its data, HTML and `harmonculus/pluginhub.json` with
