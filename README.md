@@ -57,9 +57,13 @@ Edit the templates, source locale and guide content under `harmonculus/`, then r
 `python3 scripts/render_harmonculus.py`. Run it with `--check` to verify the
 published HTML matches. The company showcase is maintained in the
 [RAW website repository](https://github.com/taylormadeapps/raw-www).
-The former TayPE company URL serves a compatibility copy with a canonical link
-to the RAW homepage. Preserve the HTTP 200 response for browsers that cached
-the old permanent redirect from the RAW homepage.
+Keep the company, Harmonculus and Vintage Vocoder pages on TayPE as complete
+HTTP 200 pages. The company page keeps its canonical link to the RAW homepage.
+Each page tries to open its counterpart on `www` once per tab.
+If the browser sends the visitor back, the TayPE copy stays usable even when
+the old redirect drops the query string. Run
+`node --test scripts/test_raw_redirect.mjs` after editing the redirect or
+regenerating these pages.
 
 The desktop release history uses the published Moonbase notes. The desktop
 release workflow refreshes its data, HTML and `harmonculus/pluginhub.json` with

@@ -10,8 +10,12 @@ The Windows x86-64 installer provides AAX Native, VST2 and VST3 for compatible
 Vintage Vocoder is free for personal and commercial use. It does not require a
 TayPE purchase or licence and has no trial expiry.
 
-Visit the [Vintage Vocoder product page](https://taype.ruminantaudioworks.com/vintage-vocoder/)
+Visit the [Vintage Vocoder product page](https://www.ruminantaudioworks.com/vintage-vocoder/)
 for the download, compatibility details and installation guide.
+
+Older links to Vintage Vocoder, Harmonculus and the company homepage may
+take you from TayPE to Ruminant Audio Works. If your browser brings you
+back to TayPE, you can still use the product links and downloads there.
 
 On a phone, choose **On your phone? Email yourself the download links.** on
 either the desktop or MPC product page, then enter your address and choose
