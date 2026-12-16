@@ -3,7 +3,7 @@
   "new_tricks.heading": "New Tricks",
   "new_tricks.voice": "Ready for another take? Ask a connected AI voice assistant to roll while you keep your hands on your instrument.",
   "new_tricks.accessibility": "You can also ask what’s in the session, hear the answer and make changes by voice. That can help if you’re visually impaired, have limited mobility or find physical controls difficult or tiring to use.",
-  "new_tricks.optional": "TayPE has no built-in AI. However, you can connect Claude, Codex or any other MCP-compatible software. The connection is entirely optional and off by default.",
+  "new_tricks.optional": "TayPE has no built-in AI. However, you can connect Claude, Codex or any other MCP-compatible software straight out of the box. The connection is entirely optional and off by default.",
   "new_tricks.workflows": "More complex workflows can run through assistant skills or even just old-school scripting via MCP. That keeps TayPE’s human surface lean so you can stay in the flow.",
   "new_tricks.video_play": "Play the TayPE voice-control demo",
   "new_tricks.video_label": "Tom records eight bars in TayPE using voice commands with Codex",
@@ -13,9 +13,9 @@
   "new_tricks.transcript_request": "Tom says, “Okay, you’re gonna record eight bars of that, please.” Codex replies, “Sure, I’ll set that up.”",
   "new_tricks.transcript_count_in": "Codex says, “Counting in now, then recording eight bars on track one. Here we go.”",
   "new_tricks.transcript_take": "Tom plays the part and the recorded take appears on track one in TayPE. The closing card reads “DAW AI done right” and describes using AI to support the craft.",
-  "safety.heading": "When the room settles",
+  "safety.heading": "Flow happens when the tools get out the way",
   "safety.image_alt": "A singer at the microphone, illuminated VU meters and a guitarist writing music by hand.",
-  "safety.copy": "The room settles when everyone can give the take their full attention. You trust the people around you, the gear is doing its job, and you can follow an idea as soon as you hear it. TayPE looks after the session while you make the record.",
-  "safety.taype": "Your reel autosaves in the background. If a VST3 plug-in crashes out, the session stays open. When you take a mix in a new direction, the version you saved is right there in the same reel, ready when you want it.",
+  "safety.copy": "The room settles, the gear fades into the background, you lock in with your people and follow the ideas as they well up. TayPE holds the session, safe, while you make the record.",
+  "safety.taype": "Changes to your session are automatically kept safe with full version history. When you take a mix in a new direction, the version you saved is right there, right there at your fingertips. If a plug-in crashes out, the session stays open.",
   "safety.link": "See how TayPE keeps the session going"
 }

@@ -108,7 +108,7 @@ TayPE is made by [Ruminant Audio Works](https://ruminantaudioworks.com).
 ## Homepage photography
 
 The homepage and its social preview use [cottonbro studio’s rehearsal photograph](https://www.pexels.com/photo/a-band-rehearsing-inside-the-studio-7088378/).
-The three panels in “When the room settles” use cottonbro studio’s
+The three panels in “Flow happens when the tools get out the way” use cottonbro studio’s
 [vocalist](https://www.pexels.com/photo/a-woman-singing-with-her-eyes-closed-7088374/)
 and [VU meters](https://www.pexels.com/photo/backlit-analog-meters-7087611/),
 and Tima Miroshnichenko’s [handwritten score](https://www.pexels.com/photo/man-person-woman-hand-6670757/).
