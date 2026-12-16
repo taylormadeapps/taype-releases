@@ -58,7 +58,7 @@ const docsLocales = new Set([
 const locales = {
     "en-gb": {
         lang: "en-GB",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u201c",
         quoteClose: "\u201d",
         title: "TayPE – Features, Pricing and Download for Mac",
@@ -1336,7 +1336,7 @@ const locales = {
     },
     "nl-nl": {
         lang: "nl-NL",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u201c",
         quoteClose: "\u201d",
         title: "TayPE - Oude school, nieuwe trucs",
@@ -1543,7 +1543,7 @@ const locales = {
     },
     "it-it": {
         lang: "it-IT",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u00ab",
         quoteClose: "\u00bb",
         title: "TayPE - Vecchia scuola, nuovi trucchi",
@@ -1750,7 +1750,7 @@ const locales = {
     },
     "pl-pl": {
         lang: "pl-PL",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u201e",
         quoteClose: "\u201d",
         title: "TayPE - Stara szkoła, nowe sztuczki",
@@ -1957,7 +1957,7 @@ const locales = {
     },
     "uk-ua": {
         lang: "uk-UA",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u00ab",
         quoteClose: "\u00bb",
         title: "TayPE - Стара школа, нові прийоми",
@@ -2164,7 +2164,7 @@ const locales = {
     },
     "el-gr": {
         lang: "el-GR",
-        fontMode: "pixel",
+        fontMode: "sans",
         quoteOpen: "\u00ab",
         quoteClose: "\u00bb",
         title: "TayPE - Παλιά σχολή, νέα κόλπα",
