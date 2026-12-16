@@ -73,23 +73,33 @@ body > footer a {
 }
 #taype-landing .session-hero {
   --hero-shadow: #1e130d;
-  --hero-copy-size: 100vw;
-  background: var(--hero-shadow);
+  /* The singer's hair starts at 20% of the hero width in this crop.
+     Anchor the subtitle above it even when larger text adds lines. */
+  --studio-wall: 18.5cqw;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "headline" "studio" "prompt";
+  background: linear-gradient(var(--hero-shadow), var(--room) 50%);
+  container-type: inline-size;
 }
-#taype-landing .session-email-prompt { padding: 0 var(--gutter) 1.25rem; }
+#taype-landing .session-email-prompt {
+  grid-area: prompt;
+  padding: 0 var(--gutter) 1.25rem;
+}
 #taype-landing .session-closing .raw-email-details { margin-top: 0; }
 #taype-landing .session-tagline {
-  position: relative;
+  grid-area: headline;
   z-index: 1;
-  padding: clamp(1.1rem, calc(var(--hero-copy-size) * .034), 2.5rem) var(--gutter) .5rem;
+  align-content: end;
+  min-block-size: var(--studio-wall);
+  padding: 3cqw var(--gutter) 0;
   text-align: center;
+  text-shadow: 0 .04em .18em #130e0b;
 }
 #taype-landing .session-photo {
+  grid-area: studio;
   position: relative;
-  overflow: hidden;
-  /* Crop the baked headline above row 226 and keep the artwork down to its bottom edge. */
-  aspect-ratio: 1254 / 1028;
-  margin-top: -.875rem;
+  margin-top: calc(-1 * var(--studio-wall));
 }
 #taype-landing img {
   display: block;
@@ -97,14 +107,64 @@ body > footer a {
   height: auto;
 }
 #taype-landing .session-photo img {
-  transform: translateY(-18%);
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 50% 23%;
+  filter: saturate(.72) url("#studio-warmth");
 }
 #taype-landing .session-photo::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, var(--hero-shadow), transparent 10%, transparent 94%, var(--room));
+  background:
+    linear-gradient(180deg, rgb(21 11 4 / 84%), rgb(23 12 6 / 59%) 12%,
+      transparent 28%, transparent 58%, rgb(19 12 7 / 78%) 84%, var(--room)),
+    radial-gradient(ellipse at 82% 40%, rgb(241 103 14 / 15%), transparent 53%);
   content: "";
   pointer-events: none;
+}
+/* Keep the two marks either side of the wordmark as the hero scales. */
+#taype-landing .session-brand {
+  grid-area: studio;
+  align-self: end;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  justify-items: center;
+  margin: 0 4% 1%;
+  color: var(--cream);
+  text-align: center;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 3.7cqw;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+#taype-landing .session-brand img:first-child {
+  width: 84%;
+}
+#taype-landing .session-brand img:last-child {
+  /* Centre the badge within the asymmetric transparent padding of raw-logo. */
+  width: 68%;
+  transform: translate(-8%, -6%);
+}
+#taype-landing .session-wordmark {
+  width: 100%;
+  border-inline: 1px solid var(--copy);
+}
+#taype-landing .session-wordmark strong {
+  display: block;
+  font-size: 2.6em;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+#taype-landing .session-wordmark sup {
+  margin-inline-start: .12em;
+  font-size: .38em;
+  letter-spacing: normal;
+  vertical-align: top;
+  line-height: 1.8;
 }
 /* The page reads down one column. Only the product figures share rows. */
 #taype-landing .session-content,
@@ -132,7 +192,7 @@ body > footer a {
   text-wrap: balance;
 }
 #taype-landing h1 {
-  font-size: clamp(1.8rem, calc(var(--hero-copy-size) * .086), 5.25rem);
+  font-size: clamp(1.8rem, 8.6cqw, 5.25rem);
   font-weight: 800;
 }
 #taype-landing h2,
@@ -145,9 +205,12 @@ body > footer a {
   text-wrap: pretty;
 }
 #taype-landing .session-tagline p {
-  margin-top: clamp(.3rem, calc(var(--hero-copy-size) * .01), .6rem);
+  /* Keep the subtitle between the two players at the edges of the shot. */
+  max-width: 65cqw;
+  margin-inline: auto;
+  margin-top: max(.3rem, 1.7cqw);
   color: var(--cream);
-  font-size: clamp(1rem, calc(var(--hero-copy-size) * .032), 2rem);
+  font-size: clamp(.875rem, 4cqw, 2rem);
   font-weight: 650;
   line-height: 1.2;
   text-wrap: balance;
@@ -262,6 +325,7 @@ body > footer a {
 #taype-landing .session-safety-art {
   margin-block-end: clamp(1.05rem, 3vw, 1.65rem);
   border-radius: .4rem;
+  filter: saturate(.31) url("#studio-warmth") brightness(.83);
 }
 #taype-landing .session-safety p {
   margin-block-start: clamp(.85rem, 1.45vw, 1.15rem);
@@ -334,11 +398,9 @@ body > footer a {
 }
 @media (min-width: 581px) and (any-hover: hover) {
   #taype-landing .session-hero {
-    /* The cropped artwork and proportional headline fit within a square. */
+    /* Keep the headline, rehearsal and brand together in the first viewport. */
     --hero-available-height: 100vh;
-    --hero-fit-size: max(20rem, var(--hero-available-height));
-    --hero-copy-size: min(100vw, var(--hero-fit-size));
-    max-inline-size: var(--hero-fit-size);
+    max-inline-size: max(20rem, var(--hero-available-height) * 5 / 4);
     margin-inline: auto;
   }
   body > .analytics-consent + #taype-landing .session-hero {
