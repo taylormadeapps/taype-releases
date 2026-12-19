@@ -2,6 +2,11 @@
 
 TayPE's channel EQ is a three-band musical EQ with high-pass and low-pass filtering in the same visualiser workflow.
 
+On a mono strip, a +6 dB mid boost gives +6 dB at the centre frequency,
+just as it does on each side of a stereo strip. The [filters](filters.md)
+each have their own 24 dB switch. If you recorded a mix in an older version,
+see [Reel Upgrades](../reels/reel-upgrades.md) before adjusting the EQ.
+
 ## Bands
 
 - **LOW** controls the low band and can switch shelf/bell shape.

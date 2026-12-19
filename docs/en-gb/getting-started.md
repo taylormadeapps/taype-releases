@@ -62,7 +62,9 @@ Use the View controls or shortcuts to move between them. The transport and focus
 
 ## Reels
 
-A reel is TayPE's session format. Use **File > New Reel**, **Open Reel**, or the reel browser to start work. TayPE autosaves; **Save** creates an intentional checkpoint rather than being the only thing standing between you and disaster.
+A reel is TayPE's session format. Use **File > New Reel**, **Open Reel**, or the reel browser to start work.
+
+TayPE autosaves when the transport is stopped. The [autosave timer](reels/README.md#autosave) starts with the first unsaved edit and keeps running during playback. **Save** creates an intentional checkpoint you can return to later.
 
 Use **File > Manage Reel** to rename or duplicate the current reel, save it as a template, reveal it in Finder, or pack it. **Save Checkpoint** is directly in the **File** menu.
 
