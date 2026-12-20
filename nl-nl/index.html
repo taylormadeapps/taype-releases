@@ -1027,6 +1027,11 @@ dialog#screenshot-zoom img {
     font-weight: 600;
 }
 
+/* Keep each social link and its arrow together in right-to-left layouts. */
+#community-card-4-body ~ .link-arrow {
+    unicode-bidi: isolate;
+}
+
 .screenshot-callout {
     max-width: 700px;
     margin: 0 auto;
