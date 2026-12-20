@@ -31,6 +31,18 @@ gains beyond ±9 dB hit the limit. The session log lists the affected tracks
 and which settings reached the limit. Your pre-upgrade checkpoint keeps
 the original settings.
 
+## MIDI renders in reel format 2.0
+
+When you upgrade a reel from format 1.18, TayPE keeps your EQ settings
+and automation unchanged. For each MIDI clip with a render track, TayPE
+treats the existing audio as up to date. The upgrade leaves the audio
+itself alone.
+
+If you later change the MIDI or the instrument, an indicator on the clip
+shows that the audio is out of date. Use it to render the clip again.
+If you had already changed the instrument before upgrading, listen back
+and re-render any clip that needs it.
+
 ## After Upgrade
 
 Once a reel has been upgraded, keep using a TayPE version that understands that reel. If you need to share with someone on an older version, pack a copy before upgrading.

@@ -30,6 +30,8 @@ If TayPE reports that a reel save needs attention, it remains open with the curr
 
 Create checkpoints before risky edits, big sound-design moves, or cleanup passes. Use the history view to inspect and restore a checkpoint.
 
+Restoring a checkpoint brings back the plug-in settings you saved with it. TayPE keeps your later checkpoints available, so you can return to them even after closing and reopening the reel.
+
 Some older checkpoints refer to audio they did not save. If switching would remove a file that the checkpoint still needs, TayPE names the file and stops. Your working copy stays in place. Save a new checkpoint to keep the recovered audio in history.
 
 ## Pack and Unpack
