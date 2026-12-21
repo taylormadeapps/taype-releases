@@ -75,3 +75,19 @@ test("if the tab cannot remember the attempt, keep the working page", () => {
         assert.equal(result.warnings.length, 1);
     }
 });
+
+test("the six RAW pages use www canonicals and stay out of the TayPE sitemap", async () => {
+    const sitemap = await readFile(new URL("../sitemap.xml", import.meta.url), "utf8");
+    const locations = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), match => match[1]);
+    assert.ok(locations.includes(taype + "/") && locations.includes(taype + "/product/"));
+    for (const path of [
+        "/ruminant-audio-works/", "/harmonculus/", "/vintage-vocoder/",
+        "/harmonculus/releases/", "/harmonculus/guides/desktop/", "/harmonculus/guides/mpc/",
+    ]) {
+        const canonical = www + (path === "/ruminant-audio-works/" ? "/" : path);
+        const html = await readFile(new URL(`..${path}index.html`, import.meta.url), "utf8");
+        const links = Array.from(html.matchAll(/<link rel="canonical" href="([^"]+)"/g), match => match[1]);
+        assert.deepEqual(links, [canonical], path);
+        assert.ok(!locations.includes(taype + path) && !locations.includes(canonical), path);
+    }
+});

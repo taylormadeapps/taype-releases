@@ -58,7 +58,9 @@ Edit the templates, source locale and guide content under `harmonculus/`, then r
 published HTML matches. The company showcase is maintained in the
 [RAW website repository](https://github.com/taylormadeapps/raw-www).
 Keep the company, Harmonculus and Vintage Vocoder pages on TayPE as complete
-HTTP 200 pages. The company page keeps its canonical link to the RAW homepage.
+HTTP 200 pages. Their canonical links point to the matching pages on
+`www.ruminantaudioworks.com`, as do the Harmonculus release history and both
+guides. Keep all six out of the TayPE sitemap.
 Each page tries to open its counterpart on `www` once per tab.
 If the browser sends the visitor back, the TayPE copy stays usable even when
 the old redirect drops the query string. Run
