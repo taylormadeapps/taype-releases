@@ -16,6 +16,9 @@ for the download, compatibility details and installation guide.
 Older links to Vintage Vocoder, Harmonculus and the company homepage may
 take you from TayPE to Ruminant Audio Works. If your browser brings you
 back to TayPE, you can still use the product links and downloads there.
+On the Harmonculus page, choose **EUR** or **USD** beside **Buy** to see
+prices in that currency. If the price cannot load, follow the link for your
+currency to check the amount on Moonbase before you pay.
 
 On a phone, choose **On your phone? Email yourself the download links.** on
 either the desktop or MPC product page, then enter your address and choose
