@@ -94,8 +94,8 @@ MCP Registry and local server setup instructions: [mcp/README.md](mcp/README.md)
 
 | License | Price | Who |
 |---------|-------|-----|
-| Personal | £75 | Non-commercial use, including non-monetised publishing |
-| Commercial | £150 | Commercial publishing, monetised releases and client work |
+| Personal | €75 | Non-commercial use, including non-monetised publishing |
+| Commercial | €150 | Commercial publishing, monetised releases and client work |
 
 Both tiers have identical functionality. All licenses include 2 major versions (Eras) of included updates.
 
