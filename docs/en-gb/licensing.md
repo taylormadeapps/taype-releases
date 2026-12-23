@@ -4,8 +4,9 @@ TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of 
 
 ## Licence tiers
 
-These are the standard prices. [Check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
-in EUR or USD. Prices include tax. Your billing country determines the
+Choose **Buy Now** on the homepage or **Buy** in the product menu to
+[check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
+in EUR or USD. The standard prices below include tax. Your billing country determines the
 final price at checkout. If you see a banner above the currency selector,
 the prices already include the saving. You can close the banner without
 changing the price.

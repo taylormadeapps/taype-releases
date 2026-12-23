@@ -362,46 +362,45 @@ body > footer a {
   color: var(--brass);
 }
 #taype-landing .session-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-inline-size: 39rem;
   gap: .75rem;
 }
 #taype-landing .session-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: 3.5rem;
   padding: .6rem 1.2rem;
   border: 1px solid var(--brass);
   border-radius: .35rem;
   color: var(--brass);
   font-weight: 650;
+  text-align: center;
   text-decoration: none;
 }
 #taype-landing .session-action:hover {
   color: var(--room);
   background: var(--brass);
 }
-#taype-landing .session-action-primary {
-  min-height: 3.5rem;
-  padding-inline: 1.7rem;
-  color: var(--room);
-  background: var(--brass);
+#taype-landing .session-action-primary,
+#taype-landing .session-action-buy {
   font-size: 1.125rem;
   font-weight: 750;
+}
+#taype-landing .session-action-primary {
+  color: var(--room);
+  background: var(--brass);
 }
 #taype-landing .session-action-primary:hover {
   background: var(--brass-hover);
   border-color: var(--brass-hover);
 }
-@container (max-width: 430px) {
+/* Stack all three together before the trial label wraps. */
+@container (max-width: 34rem) {
   #taype-landing .session-actions {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  #taype-landing .session-action-primary {
-    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (min-width: 581px) and (any-hover: hover) {
