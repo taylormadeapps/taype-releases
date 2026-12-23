@@ -851,6 +851,45 @@ dialog#screenshot-zoom img {
     margin-bottom: 1rem;
 }
 
+.price-card [data-commercial-upgrade] {
+    margin: 1.25rem auto 0;
+    max-width: 24rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+.price-card [data-commercial-upgrade] p,
+.price-card [data-commercial-upgrade] a {
+    text-wrap: balance;
+}
+
+.price-card [data-commercial-upgrade] a {
+    display: inline-block;
+    max-width: 100%;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+#commercial-upgrade {
+    padding-block: 0.2rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#commercial-upgrade-note {
+    margin-top: 0.35rem;
+}
+
+.commercial-upgrade-legacy {
+    margin-top: 0.55rem;
+}
+
+#commercial-upgrade-legacy {
+    display: block;
+}
+
 .price-card .try-first-note {
     color: var(--text-dim);
     font-size: 0.78rem;
@@ -1750,6 +1789,15 @@ with a different kind of DAW</p>
                 <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-commercial?currency=EUR" aria-describedby="price-commercial-title">View EUR price</a>
                 <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-commercial?currency=USD" aria-describedby="price-commercial-title">View USD price</a>
             </div>
+            <div data-commercial-upgrade hidden>
+                <p id="commercial-upgrade-owner">Already own Personal?</p>
+                <a id="commercial-upgrade" aria-describedby="commercial-upgrade-note">Upgrade to Commercial — 50% off</a>
+                <p id="commercial-upgrade-note">Sign in at checkout with your Moonbase account and check the discount before paying.</p>
+                <p class="commercial-upgrade-legacy">
+                    <span id="commercial-upgrade-legacy">Purchased through Lemon Squeezy?</span>
+                    <a id="commercial-upgrade-contact" href="mailto:concessions@ruminantaudioworks.com" aria-describedby="commercial-upgrade-legacy">Contact me to upgrade</a>
+                </p>
+            </div>
             <p class="try-first-note"><a id="price-commercial-try-first" href="#download">Be sure to download and try before you buy.</a></p>
         </div>
     </div>
@@ -1757,6 +1805,7 @@ with a different kind of DAW</p>
     <div class="price-accessibility">
         <p>
             <span id="accessibility-note">Drop me a line if our prices are out of reach, you’d like to discuss another way to pay, or you want to upgrade from Personal to Commercial.</span>
+            <span id="moonbase-accessibility-note" hidden>If the price is out of reach or you’d like to pay another way, drop me a line.</span>
             <br><a id="accessibility-mailto" href="mailto:concessions@ruminantaudioworks.com">concessions@ruminantaudioworks.com</a>
         </p>
     </div>
@@ -1925,7 +1974,7 @@ with a different kind of DAW</p>
     </picture>
 </dialog>
 
-<script src="/assets/site.js?v=587ea6bf"></script>
+<script src="/assets/site.js?v=41f3e89c"></script>
 <script src="/assets/session-screenshots.js" defer></script>
 
 </body>

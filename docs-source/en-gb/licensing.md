@@ -9,9 +9,24 @@ TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of 
 
 Both tiers include the full application with identical functionality and updates for the current major version (Era) and the next. The difference is the permitted use. If your use becomes commercial, obtain a Commercial licence before continuing that use. Both tiers also include unrestricted use of TayPE's stock plug-ins in other DAWs.
 
-To upgrade from Personal to Commercial, email [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com).
-
 Use TayPE alongside your existing DAW, or make the whole record here. See the [licence agreement](https://taype.ruminantaudioworks.com/terms/) for the full terms.
+
+## Upgrading from Personal to Commercial
+
+**Bought Personal through Moonbase?** Choose **Upgrade to Commercial** on the
+[TayPE pricing page](https://taype.ruminantaudioworks.com/product/#pricing).
+Sign in at checkout with the account you used to buy Personal. If you own
+Personal and don’t already own Commercial, check that the 50% discount
+appears before paying. If it’s missing, [contact me](mailto:concessions@ruminantaudioworks.com)
+before you pay.
+
+**Bought Personal through Lemon Squeezy?** [Email me to upgrade](mailto:concessions@ruminantaudioworks.com).
+I’ll arrange it for you.
+
+If TayPE 1.x already shows **Personal** under **TayPE > License**, quit TayPE
+and follow the steps in your Commercial licence file email. Back up your
+Personal file before replacing it. Reopen TayPE and check that
+**TayPE > License** shows **Commercial**.
 
 ## Concessions
 
