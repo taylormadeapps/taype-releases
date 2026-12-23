@@ -94,14 +94,41 @@ html:is([data-font-mode="arabic"], [data-font-mode="cjk"]) #they-say {
     text-wrap: pretty;
 }
 
-#saying-trustpilot {
-    display: inline-block;
+#they-say .review-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: clamp(1.5rem, 3vw, 2rem) auto 0;
+    padding: .85rem 1.25rem;
+    border-radius: .5rem;
+    background: #171612;
+    color: #fffaf0;
+    font: 650 1rem / 1.35 "Avenir Next", system-ui, sans-serif;
+    text-align: center;
     text-wrap: balance;
-    margin-block-start: 1.4rem;
-    padding-block: .5rem;
+    text-decoration: none;
 }
 
-#they-say #saying-trustpilot,
+#they-say .review-profile svg {
+    flex: none;
+    color: #f2ce76;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#they-say .review-profile:hover {
+    background: #302f29;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
 #they-say figcaption a {
     color: var(--testimonial-link);
     font-weight: 650;
@@ -109,7 +136,6 @@ html:is([data-font-mode="arabic"], [data-font-mode="cjk"]) #they-say {
     text-underline-offset: .16em;
 }
 
-#they-say #saying-trustpilot:hover,
 #they-say figcaption a:hover {
     color: #4b2f15;
 }
