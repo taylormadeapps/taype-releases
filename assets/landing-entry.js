@@ -4,7 +4,8 @@ function followProductLink() {
         "#philosophy", "#tone", "#arranger-flow", "#features", "#download",
         "#pricing", "#pricing-cadence-note", "#tape-sessions", "#community",
     ]);
-    if (!url.searchParams.has("aff") && !url.searchParams.has("lang") && !productAnchors.has(url.hash)) {
+    if (!url.searchParams.has("aff") && !url.searchParams.has("ref") &&
+        !url.searchParams.has("lang") && !productAnchors.has(url.hash)) {
         return false;
     }
 

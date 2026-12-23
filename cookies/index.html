@@ -29,6 +29,8 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
+    --policy-nav-height: 56px;
+    scroll-padding-top: calc(var(--policy-nav-height) + 1rem);
     scroll-behavior: smooth;
     background: var(--bg);
     color: var(--text);
@@ -64,7 +66,7 @@ nav {
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 2rem;
-    height: 56px;
+    height: var(--policy-nav-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -243,38 +245,23 @@ footer {
 <main class="policy-content">
 
 <h1>Cookie Policy</h1>
-<p class="last-updated">Last updated: 23 July 2026</p>
+<p class="last-updated">Last updated: 23 December 2026</p>
 
 <p>
     Google Analytics cookies are optional. See the current
     <a href="/site-data/#analytics">Cookie Policy and analytics settings</a>
     for details and to change your choice.
 </p>
-<p>
-    If you arrive through an affiliate link,
-    we offer you a choice about referral tracking. Lemon Squeezy's affiliate
-    script is not loaded unless you choose <strong>Allow referral tracking</strong>
-    or this browser already has the affiliate cookie from an earlier choice.
-</p>
-
 <h2 id="affiliate-tracking">Affiliate tracking</h2>
 <p>
-    Affiliate links contain a short referral code. If you allow tracking,
-    the page loads Lemon Squeezy's affiliate script. The script sends Lemon
-    Squeezy the referral code, the page URL, the referring page, and a
-    device-derived browser identifier. Lemon Squeezy returns a click
-    identifier and stores it in a cookie named <strong>ls_aff_ref</strong>.
+    For TayPE purchases through Moonbase, see
+    <a href="/site-data/#taype-moonbase-referrals">how we use the referral code</a>.
+    You can clear the 90-day TayPE referral cookie below.
 </p>
+
 <p>
-    The cookie connects a later TayPE purchase with the person who referred
-    you. That person receives 20% commission at the same price to you. The
-    <a href="/site-data/#affiliate-tracking">current cookie policy</a> gives
-    the duration.
-</p>
-<p>
-    If you choose <strong>Continue without tracking</strong>, the referral
-    code is removed from the address, the Lemon Squeezy script is not loaded,
-    and no affiliate cookie is created.
+    Old Lemon Squeezy referral links no longer earn commission. The button
+    below also clears the old <code>ls_aff_ref</code> cookie.
 </p>
 
 <h2>Local browser storage</h2>
@@ -290,12 +277,11 @@ footer {
 <h2>Change your affiliate choice</h2>
 <div class="cookie-control">
     <p>
-        You can remove the affiliate cookie from this browser here. This
-        prevents this site from using the existing click identifier on future
-        visits. To request erasure of a referral record already held by Lemon
-        Squeezy on our behalf, email us at the address below.
+        You can clear TayPE referral cookies from this browser here. To request
+        erasure of a referral record held by Lemon Squeezy or Moonbase on our
+        behalf, email us at the address below.
     </p>
-    <button id="remove-affiliate-cookie" type="button">Remove affiliate tracking cookie</button>
+    <button id="remove-affiliate-cookie" type="button">Remove TayPE referral cookies</button>
     <p id="remove-affiliate-cookie-status" class="cookie-control-status" role="status" aria-live="polite"></p>
 </div>
 
@@ -325,7 +311,7 @@ footer {
         <a href="/product/">Home</a>
         <a href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
         <a href="https://www.reddit.com/r/taype/" target="_blank">Community</a>
-        <a href="https://ruminantaudioworks.lemonsqueezy.com/affiliates" target="_blank" rel="noopener noreferrer">Affiliates</a>
+        <a href="/site-data/#affiliate-tracking" target="_blank" rel="noopener noreferrer">Affiliates</a>
         <a href="/terms/">T&amp;Cs</a>
         <a href="/privacy/">Privacy</a>
         <a href="/site-data/">Cookie Policy</a>
@@ -335,30 +321,7 @@ footer {
     </p>
 </footer>
 
-<script>
-const removeAffiliateCookie = document.getElementById("remove-affiliate-cookie");
-const removeAffiliateCookieStatus = document.getElementById("remove-affiliate-cookie-status");
-
-removeAffiliateCookie.addEventListener("click", () => {
-    const cookieName = "ls_aff_ref";
-    const hostname = window.location.hostname;
-    const registrableDomain = hostname.split(".").slice(-2).join(".");
-    const domains = new Set([
-        hostname,
-        `.${hostname}`,
-        registrableDomain,
-        `.${registrableDomain}`,
-    ]);
-
-    document.cookie = `${cookieName}=; Max-Age=0; path=/`;
-    domains.forEach((domain) => {
-        document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
-    });
-
-    removeAffiliateCookieStatus.textContent =
-        "The affiliate tracking cookie has been removed from this browser.";
-});
-</script>
+<script src="/assets/remove-referrals.js"></script>
 
 </body>
 </html>
