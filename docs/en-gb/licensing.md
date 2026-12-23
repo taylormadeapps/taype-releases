@@ -4,6 +4,10 @@ TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of 
 
 ## Licence tiers
 
+These are the standard prices. [Check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
+in EUR or USD. Prices include tax. Your billing country determines the
+final price at checkout.
+
 - **Personal — €75:** non-commercial use, including non-monetised publishing.
 - **Commercial — €150:** commercial publishing, monetised releases (including your own music), paid client work, work-for-hire, paid production services, and use on behalf of studios, businesses, labels and organisations.
 
@@ -16,8 +20,8 @@ Use TayPE alongside your existing DAW, or make the whole record here. See the [l
 **Bought Personal through Moonbase?** Choose **Upgrade to Commercial** on the
 [TayPE pricing page](https://taype.ruminantaudioworks.com/product/#pricing).
 Sign in at checkout with the account you used to buy Personal. If you own
-Personal and don’t already own Commercial, check that the 50% discount
-appears before paying. If it’s missing, [contact me](mailto:concessions@ruminantaudioworks.com)
+Personal and don’t already own Commercial, your upgrade costs half the
+Commercial price for your country. If the total looks wrong, [contact me](mailto:concessions@ruminantaudioworks.com)
 before you pay.
 
 **Bought Personal through Lemon Squeezy?** [Email me to upgrade](mailto:concessions@ruminantaudioworks.com).
