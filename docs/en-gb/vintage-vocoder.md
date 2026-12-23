@@ -38,7 +38,9 @@ then press Play. **Watch on YouTube** opens the video directly.
 
 The Vintage Vocoder, Harmonculus and Ruminant Audio Works pages share a
 **Community & Support** section with links to the newsletter, Instagram,
-YouTube, Reddit and Discord. Use **Get in Touch** for bugs, questions or
+YouTube, Reddit and Discord. Choose **Newsletter** to open the Ruminant Audio
+Works signup form on the same page. Close it to return to the links.
+Use **Get in Touch** for bugs, questions or
 suggestions. For Vintage Vocoder queries, choose **Vintage Vocoder** in the
 required **Product** dropdown. Website links start at **N/A**. Email is
 optional. Leave it if you would like a reply.
