@@ -19,7 +19,9 @@ Track headers hold the controls you need before reaching for the mixer.
   with MON off, clip audio keeps playing. On a bus, MON off drops what
   other tracks route or send into it and silences their sends, while the
   bus's own clips keep playing. A comping bus passes its takes whatever
-  its MON.
+  its MON. In Automation View a track shorter than 56 px hides MON, because
+  the compact automation row takes that corner; MON on the mixer and the
+  docked strip stays.
 * **Record**: arm the track for audio recording. Hidden in Automation View,
   because automation capture does not use record-arm. Mixer Record stays.
 * **Input / Output**: choose routing. **Off** is the last output choice: the

@@ -4,9 +4,6 @@ const DOWNLOAD_URL = "https://github.com/taylormadeapps/taype-releases/releases/
 const BETA_PROGRAMME_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdcIUQBf7p4VecwyEkBmjmVXXXwR09o0xaJLR3r03aqI7KZVg/viewform";
 const PLATFORM_INTEREST_URL = "/other-platforms/";
 const RAW_ABOUT_URL = "https://www.ruminantaudioworks.com/";
-const AFFILIATE_STORE = "ruminantaudioworks";
-const AFFILIATE_SCRIPT_URL = "https://lmsqueezy.com/affiliate.js";
-const AFFILIATE_COOKIE_NAME = "ls_aff_ref";
 const AFFILIATE_REF_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
 
 const localeAliasMap = {
@@ -76,6 +73,7 @@ const locales = {
             "nav-saying": "Testimonials",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Get TayPE",
+            "nav-account-label": "My account",
             "hero-descriptor": "Multitrack tape DAW for macOS",
             "hero-tagline-text": "Get back to the flow,\nwith a different kind of DAW",
             "hero-manifesto-heading": "Old Skool, New Tricks",
@@ -122,11 +120,10 @@ const locales = {
             "a11y-heading": "Craft First, Accessible by Design",
             "pricing-heading": "Pricing",
             "affiliate-consent-title": "Support the person who sent you",
-            "affiliate-consent-copy": "This is an affiliate link. With your permission, Lemon Squeezy will use a cookie and a device-derived identifier for 90 days so the person who referred you can receive 20% commission if you buy TayPE. It costs you nothing.",
+            "affiliate-consent-copy": "May we save this referral code in a cookie for 90 days? If you buy TayPE, we’ll send the code to Moonbase so the person who sent you here can earn a commission. Your price stays the same.",
             "affiliate-consent-details": "How affiliate tracking works",
             "affiliate-consent-allow": "Allow referral tracking",
             "affiliate-consent-decline": "Continue without tracking",
-            "affiliate-consent-loading": "Enabling referral tracking…",
             "affiliate-consent-error": "Referral tracking could not be enabled. You can continue without it.",
             "price-personal-try-first": "Be sure to download and try before you buy.",
             "price-commercial-try-first": "Be sure to download and try before you buy.",
@@ -137,19 +134,24 @@ const locales = {
             "demo-trust-4": "Nothing locks your sessions",
             "demo-connector": "Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.",
             "price-personal-title": "Personal",
+            "moonbase-currency": "Payment currency",
+            "moonbase-buy": "Buy for {price}",
+            "moonbase-view": "View {currency} price",
+            "moonbase-unavailable": "See checkout",
+            "commercial-upgrade": "Upgrade to Commercial",
+            "commercial-upgrade-note": "Bought Personal through Moonbase? Sign in at checkout with the same account. Check that 50% has been taken off before paying.",
+            "moonbase-accessibility-note": "If the price is out of reach or you’d like to pay another way, drop me a line.",
             "price-personal-note": "one-time purchase",
             "price-personal-feature-1": "Full application, all features",
             "price-personal-feature-2": "2 major versions (Eras) of included updates",
             "price-personal-feature-3": "Non-commercial use, including non-monetised publishing",
             "price-personal-feature-4": "Unrestricted use of TayPE's stock plug-ins in other DAWs",
-            "price-personal-cta": "Buy Now",
             "price-commercial-title": "Commercial",
             "price-commercial-note": "one-time purchase",
             "price-commercial-feature-1": "Full application, all features",
             "price-commercial-feature-2": "2 major versions (Eras) of included updates",
             "price-commercial-feature-3": "Commercial publishing, monetised releases, client work",
             "price-commercial-feature-4": "Unrestricted use of TayPE's stock plug-ins in other DAWs",
-            "price-commercial-cta": "Buy Now",
             "education-heading": "Education",
             "education-copy": "Free for students. DM us for a discount code.",
             "education-instagram": "Instagram \u2192",
@@ -210,6 +212,7 @@ const locales = {
             "a11y-copy": "<strong>Craft requires access.</strong> <strong>Accessibility is not a feature. It's a foundation.</strong> Because the interface must meet musicians where they are. TayPE targets WCAG 2.2 AA throughout. High-contrast mode with 15:1+ text ratios. Every state is conveyed with shape and icon, never colour alone. Keyboard shortcuts for every action. For non-visual workflows, MCP through Claude or Codex is the primary interface - voice control included. Native screen reader support planned for version 2.",
         },
         attrs: {
+            "nav-account": { title: "Opens in a new tab" },
             "nav-logo": { alt: "TayPE logo" },
             "hero-logo": { alt: "TayPE tape-reel logo" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -319,6 +322,7 @@ const locales = {
             "nav-saying": "ユーザーの声",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "TayPEを入手",
+            "nav-account-label": "マイアカウント",
             "hero-descriptor": "macOS 向けマルチトラック DAW",
             "hero-tagline-text": "制作のフローを取り戻す。\nひと味違うDAWとともに",
             "hero-manifesto-heading": "昔ながらの流儀、新しいワザ",
@@ -347,11 +351,10 @@ const locales = {
             "a11y-heading": "クラフト優先。設計段階からアクセシブル。",
             "pricing-heading": "価格",
             "affiliate-consent-title": "紹介してくれた人を応援する",
-            "affiliate-consent-copy": "これはアフィリエイトリンクです。許可すると、Lemon Squeezy が Cookie と端末から生成した識別子を90日間使用し、TayPE を購入した場合に紹介者が20%のコミッションを受け取れるようにします。あなたの支払額は変わりません。",
+            "affiliate-consent-copy": "紹介コードを Cookie に90日間保存してもよろしいですか？ TayPE を購入すると、紹介者が報酬を受け取れるようにコードを Moonbase に送信します。購入価格は変わりません。",
             "affiliate-consent-details": "アフィリエイト追跡の仕組み",
             "affiliate-consent-allow": "紹介の追跡を許可",
             "affiliate-consent-decline": "追跡せずに続ける",
-            "affiliate-consent-loading": "紹介の追跡を有効にしています…",
             "affiliate-consent-error": "紹介の追跡を有効にできませんでした。追跡なしでそのまま続けられます。",
             "price-personal-try-first": "購入前にTayPEをダウンロードして試す。",
             "price-commercial-try-first": "購入前にTayPEをダウンロードして試す。",
@@ -362,19 +365,24 @@ const locales = {
             "demo-trust-4": "セッションはロックされない",
             "demo-connector": "TayPE をしっかり試してほしい。音楽づくりの一部になったら、永続ライセンスを購入してほしい。それで TayPE は新しい道を切り開き、バグも潰せる。",
             "price-personal-title": "個人",
+            "moonbase-currency": "支払い通貨",
+            "moonbase-buy": "{price} で購入",
+            "moonbase-view": "{currency} の価格を見る",
+            "moonbase-unavailable": "決済画面で確認",
+            "commercial-upgrade": "商用ライセンスにアップグレード",
+            "commercial-upgrade-note": "Moonbase で個人ライセンスを購入した方は、購入時と同じアカウントでログインし、お支払い前に50%割引が適用されていることをご確認ください。",
+            "moonbase-accessibility-note": "価格やお支払い方法についてのご相談は、メールでご連絡ください。",
             "price-personal-note": "買い切り",
             "price-personal-feature-1": "フルアプリケーション、全機能込み",
             "price-personal-feature-2": "2 つのメジャーバージョン（Eras）のアップデート込み",
             "price-personal-feature-3": "非商用利用（収益化しない公開を含む）",
             "price-personal-feature-4": "他の DAW で TayPE の Stock プラグインを無制限に使用",
-            "price-personal-cta": "今すぐ購入",
             "price-commercial-title": "商用",
             "price-commercial-note": "買い切り",
             "price-commercial-feature-1": "フルアプリケーション、全機能込み",
             "price-commercial-feature-2": "2 つのメジャーバージョン（Eras）のアップデート込み",
             "price-commercial-feature-3": "商用公開、収益化したリリース、クライアントワーク",
             "price-commercial-feature-4": "他の DAW で TayPE の Stock プラグインを無制限に使用",
-            "price-commercial-cta": "今すぐ購入",
             "education-heading": "教育",
             "education-copy": "学生と教育機関は無償です。割引コードが必要なら DM をください。",
             "education-instagram": "Instagram \u2192",
@@ -420,6 +428,7 @@ const locales = {
             "a11y-copy": "<strong>クラフトにはアクセスが要る。</strong> <strong>アクセシビリティは機能ではない。土台だ。</strong>インターフェースはミュージシャンの居場所まで届かなければならないから。TayPEは全体でWCAG 2.2 AAを目指す。コントラスト比15:1+のハイコントラストモード。すべての状態は形とアイコンで伝え、色だけに頼らない。すべての操作にキーボードショートカット。視覚に頼らないワークフローでは、ClaudeまたはCodex経由のMCPが主要インターフェース - 音声コントロール対応。ネイティブのスクリーンリーダー対応はバージョン2で追加予定です。",
         },
         attrs: {
+            "nav-account": { title: "新しいタブで開きます" },
             "nav-logo": { alt: "TayPE ロゴ" },
             "hero-logo": { alt: "TayPE テープリールロゴ" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -526,6 +535,7 @@ const locales = {
             "nav-saying": "Témoignages",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Obtenir TayPE",
+            "nav-account-label": "Mon compte",
             "hero-descriptor": "DAW multipiste pour macOS",
             "hero-tagline-text": "Retrouve ton élan,\navec un DAW d’un autre genre",
             "hero-manifesto-heading": "Vieille école, nouvelles astuces",
@@ -554,11 +564,10 @@ const locales = {
             "a11y-heading": "Le geste d'abord. Accessible dès la conception.",
             "pricing-heading": "Tarifs",
             "affiliate-consent-title": "Soutenir la personne qui vous a envoyé ici",
-            "affiliate-consent-copy": "Ceci est un lien d’affiliation. Avec votre accord, Lemon Squeezy utilisera un cookie et un identifiant dérivé de votre appareil pendant 90 jours afin que la personne qui vous a recommandé TayPE puisse recevoir une commission de 20 % si vous l’achetez. Cela ne vous coûte rien.",
+            "affiliate-consent-copy": "Pouvons-nous conserver ce code de parrainage dans un cookie pendant 90 jours ? Si vous achetez TayPE, nous transmettrons le code à Moonbase pour que la personne qui vous a recommandé TayPE puisse toucher une commission. Le prix reste le même.",
             "affiliate-consent-details": "Fonctionnement du suivi d’affiliation",
             "affiliate-consent-allow": "Autoriser le suivi d’affiliation",
             "affiliate-consent-decline": "Continuer sans suivi",
-            "affiliate-consent-loading": "Activation du suivi d’affiliation…",
             "affiliate-consent-error": "Le suivi d’affiliation n’a pas pu être activé. Vous pouvez continuer sans suivi.",
             "price-personal-try-first": "Téléchargez TayPE et essayez-le avant d’acheter.",
             "price-commercial-try-first": "Téléchargez TayPE et essayez-le avant d’acheter.",
@@ -569,19 +578,24 @@ const locales = {
             "demo-trust-4": "Rien ne verrouille vos sessions",
             "demo-connector": "Essayez TayPE pour de vrai. S'il devient votre façon de faire de la musique, achetez une licence perpétuelle. C'est ce qui permet à TayPE d'avancer et aux bugs de tomber.",
             "price-personal-title": "Personnel",
+            "moonbase-currency": "Devise de paiement",
+            "moonbase-buy": "Acheter à {price}",
+            "moonbase-view": "Voir le prix en {currency}",
+            "moonbase-unavailable": "Voir le prix à la caisse",
+            "commercial-upgrade": "Passer à la licence commerciale",
+            "commercial-upgrade-note": "Vous avez acheté la licence personnelle sur Moonbase ? Connectez-vous avec le même compte et vérifiez que la réduction de 50 % est appliquée avant de payer.",
+            "moonbase-accessibility-note": "Si le prix dépasse votre budget ou si vous souhaitez payer autrement, écrivez-moi.",
             "price-personal-note": "achat unique",
             "price-personal-feature-1": "Application complète, toutes les fonctions",
             "price-personal-feature-2": "2 versions majeures (Eras) de mises à jour incluses",
             "price-personal-feature-3": "Usage non commercial, publication sans monétisation comprise",
             "price-personal-feature-4": "Utilisation sans restriction des plugins stock de TayPE dans d’autres DAW",
-            "price-personal-cta": "Acheter maintenant",
             "price-commercial-title": "Commercial",
             "price-commercial-note": "achat unique",
             "price-commercial-feature-1": "Application complète, toutes les fonctions",
             "price-commercial-feature-2": "2 versions majeures (Eras) de mises à jour incluses",
             "price-commercial-feature-3": "Publication commerciale, sorties monétisées et travaux clients",
             "price-commercial-feature-4": "Utilisation sans restriction des plugins stock de TayPE dans d’autres DAW",
-            "price-commercial-cta": "Acheter maintenant",
             "education-heading": "\u00c9ducation",
             "education-copy": "Gratuit pour les étudiant·es et les enseignant·es. Envoyez-nous un message pour un code de réduction.",
             "education-instagram": "Instagram \u2192",
@@ -627,6 +641,7 @@ const locales = {
             "a11y-copy": "<strong>L’artisanat demande l’accès.</strong> <strong>L’accessibilité n’est pas une fonctionnalité. C’est une fondation.</strong> Parce que l’interface doit rejoindre les musiciens là où ils sont. TayPE vise WCAG 2.2 AA partout. Mode haut contraste avec ratios texte 15:1+. Chaque état est transmis par forme et icône, jamais par la couleur seule. Raccourcis clavier pour chaque action. Pour les flux non visuels, MCP via Claude ou Codex est l’interface principale - contrôle vocal inclus. La prise en charge native des lecteurs d’écran est prévue pour la version 2.",
         },
         attrs: {
+            "nav-account": { title: "S’ouvre dans un nouvel onglet" },
             "nav-logo": { alt: "Logo TayPE" },
             "hero-logo": { alt: "Logo bobine TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -733,6 +748,7 @@ const locales = {
             "nav-saying": "Stimmen zu TayPE",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "TayPE holen",
+            "nav-account-label": "Mein Konto",
             "hero-descriptor": "Multitrack-DAW für macOS",
             "hero-tagline-text": "Finde zurück in den Flow,\nmit einer DAW der anderen Art",
             "hero-manifesto-heading": "Alte Schule, neue Tricks",
@@ -761,11 +777,10 @@ const locales = {
             "a11y-heading": "Handwerk zuerst. Barrierefrei von Anfang an.",
             "pricing-heading": "Preise",
             "affiliate-consent-title": "Unterstütze die Person, die dich hierher geschickt hat",
-            "affiliate-consent-copy": "Dies ist ein Affiliate-Link. Mit deiner Zustimmung verwendet Lemon Squeezy 90 Tage lang ein Cookie und eine aus deinem Gerät abgeleitete Kennung, damit die Person, die dich auf TayPE aufmerksam gemacht hat, beim Kauf 20 % Provision erhält. Für dich entstehen keine zusätzlichen Kosten.",
+            "affiliate-consent-copy": "Dürfen wir diesen Empfehlungscode 90 Tage lang in einem Cookie speichern? Beim Kauf von TayPE senden wir den Code an Moonbase, damit die Person, die dir TayPE empfohlen hat, eine Provision erhalten kann. Dein Preis bleibt gleich.",
             "affiliate-consent-details": "So funktioniert Affiliate-Tracking",
             "affiliate-consent-allow": "Empfehlungs-Tracking erlauben",
             "affiliate-consent-decline": "Ohne Tracking fortfahren",
-            "affiliate-consent-loading": "Empfehlungs-Tracking wird aktiviert…",
             "affiliate-consent-error": "Das Empfehlungs-Tracking konnte nicht aktiviert werden. Du kannst ohne Tracking fortfahren.",
             "price-personal-try-first": "TayPE herunterladen und vor dem Kauf testen.",
             "price-commercial-try-first": "TayPE herunterladen und vor dem Kauf testen.",
@@ -776,19 +791,24 @@ const locales = {
             "demo-trust-4": "Nichts sperrt deine Sessions",
             "demo-connector": "Teste TayPE richtig. Wenn es Teil deiner Art wird, Musik zu machen, kauf eine unbefristete Lizenz. Damit bricht TayPE neue Bahnen, und Bugs werden erschlagen.",
             "price-personal-title": "Privat",
+            "moonbase-currency": "Zahlungswährung",
+            "moonbase-buy": "Für {price} kaufen",
+            "moonbase-view": "Preis in {currency} ansehen",
+            "moonbase-unavailable": "Preis an der Kasse",
+            "commercial-upgrade": "Auf die gewerbliche Lizenz wechseln",
+            "commercial-upgrade-note": "Privatlizenz über Moonbase gekauft? Melde dich an der Kasse mit demselben Konto an. Prüfe vor dem Bezahlen, ob die 50 % Rabatt abgezogen wurden.",
+            "moonbase-accessibility-note": "Wenn der Preis zu hoch ist oder du anders bezahlen möchtest, schreib mir.",
             "price-personal-note": "Einmalkauf",
             "price-personal-feature-1": "Vollständige Anwendung, alle Funktionen",
             "price-personal-feature-2": "2 Hauptversionen (Eras) mit enthaltenen Updates",
             "price-personal-feature-3": "Nichtkommerzielle Nutzung, auch nicht monetarisierte Veröffentlichungen",
             "price-personal-feature-4": "Uneingeschränkte Nutzung der Stock-Plugins von TayPE in anderen DAWs",
-            "price-personal-cta": "Jetzt kaufen",
             "price-commercial-title": "Gewerblich",
             "price-commercial-note": "Einmalkauf",
             "price-commercial-feature-1": "Vollständige Anwendung, alle Funktionen",
             "price-commercial-feature-2": "2 Hauptversionen (Eras) mit enthaltenen Updates",
             "price-commercial-feature-3": "Kommerzielle Veröffentlichungen, monetarisierte Releases und Kundenarbeit",
             "price-commercial-feature-4": "Uneingeschränkte Nutzung der Stock-Plugins von TayPE in anderen DAWs",
-            "price-commercial-cta": "Jetzt kaufen",
             "education-heading": "Bildung",
             "education-copy": "Kostenlos für Studierende und Lehrende. Schreib uns für einen Rabattcode.",
             "education-instagram": "Instagram \u2192",
@@ -834,6 +854,7 @@ const locales = {
             "a11y-copy": "<strong>Handwerk braucht Zugang.</strong> <strong>Barrierefreiheit ist kein Feature. Sie ist ein Fundament.</strong> Denn die Oberfläche muss Musikerinnen und Musiker dort abholen, wo sie sind. TayPE strebt durchgängig WCAG 2.2 AA an. Hochkontrast-Modus mit 15:1+ Textverhältnis. Jeder Zustand wird über Form und Icon vermittelt, nie nur über Farbe. Tastenkürzel für jede Aktion. Für nicht-visuelle Workflows ist MCP über Claude oder Codex das primäre Interface - Sprachsteuerung inklusive. Native Screenreader-Unterstützung ist für Version 2 geplant.",
         },
         attrs: {
+            "nav-account": { title: "Öffnet sich in einem neuen Tab" },
             "nav-logo": { alt: "TayPE-Logo" },
             "hero-logo": { alt: "TayPE-Spulenlogo" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -940,6 +961,7 @@ const locales = {
             "nav-saying": "Testimonios",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Obtener TayPE",
+            "nav-account-label": "Mi cuenta",
             "hero-descriptor": "DAW multipista para macOS",
             "hero-tagline-text": "Recupera el ritmo creativo,\ncon un DAW diferente",
             "hero-manifesto-heading": "Vieja escuela, nuevos trucos",
@@ -968,11 +990,10 @@ const locales = {
             "a11y-heading": "Primero el oficio. Accesible desde el diseño.",
             "pricing-heading": "Precios",
             "affiliate-consent-title": "Apoya a quien te envió aquí",
-            "affiliate-consent-copy": "Este es un enlace de afiliado. Con tu permiso, Lemon Squeezy utilizará una cookie y un identificador derivado de tu dispositivo durante 90 días para que la persona que te recomendó TayPE pueda recibir una comisión del 20 % si lo compras. No te cuesta nada.",
+            "affiliate-consent-copy": "¿Podemos guardar este código de recomendación en una cookie durante 90 días? Si compras TayPE, enviaremos el código a Moonbase para que la persona que te lo recomendó pueda recibir una comisión. El precio no cambia.",
             "affiliate-consent-details": "Cómo funciona el seguimiento de afiliados",
             "affiliate-consent-allow": "Permitir seguimiento de afiliado",
             "affiliate-consent-decline": "Continuar sin seguimiento",
-            "affiliate-consent-loading": "Activando el seguimiento de afiliado…",
             "affiliate-consent-error": "No se pudo activar el seguimiento de afiliado. Puedes continuar sin él.",
             "price-personal-try-first": "Descarga TayPE y pruébalo antes de comprar.",
             "price-commercial-try-first": "Descarga TayPE y pruébalo antes de comprar.",
@@ -983,19 +1004,24 @@ const locales = {
             "demo-trust-4": "Nada bloquea tus sesiones",
             "demo-connector": "Prueba TayPE a fondo. Si se convierte en parte de tu forma de hacer música, compra una licencia perpetua. Así TayPE sigue abriendo camino y aplastando bugs.",
             "price-personal-title": "Personal",
+            "moonbase-currency": "Moneda de pago",
+            "moonbase-buy": "Comprar por {price}",
+            "moonbase-view": "Ver precio en {currency}",
+            "moonbase-unavailable": "Ver al pagar",
+            "commercial-upgrade": "Pasar a la licencia comercial",
+            "commercial-upgrade-note": "¿Compraste la licencia personal en Moonbase? Inicia sesión con la misma cuenta y comprueba que se aplica el 50 % de descuento antes de pagar.",
+            "moonbase-accessibility-note": "Si el precio se sale de tu presupuesto o prefieres pagar de otra forma, escríbeme.",
             "price-personal-note": "pago único",
             "price-personal-feature-1": "Aplicación completa, todas las funciones",
             "price-personal-feature-2": "2 versiones mayores (Eras) de actualizaciones incluidas",
             "price-personal-feature-3": "Uso no comercial, incluida la publicación sin monetización",
             "price-personal-feature-4": "Uso sin restricciones de los plugins stock de TayPE en otros DAW",
-            "price-personal-cta": "Comprar ahora",
             "price-commercial-title": "Comercial",
             "price-commercial-note": "pago único",
             "price-commercial-feature-1": "Aplicación completa, todas las funciones",
             "price-commercial-feature-2": "2 versiones mayores (Eras) de actualizaciones incluidas",
             "price-commercial-feature-3": "Publicación comercial, lanzamientos monetizados y trabajo para clientes",
             "price-commercial-feature-4": "Uso sin restricciones de los plugins stock de TayPE en otros DAW",
-            "price-commercial-cta": "Comprar ahora",
             "education-heading": "Educación",
             "education-copy": "Gratis para estudiantes y docentes. Escríbenos para conseguir un código de descuento.",
             "education-instagram": "Instagram \u2192",
@@ -1041,6 +1067,7 @@ const locales = {
             "a11y-copy": "<strong>El oficio requiere acceso.</strong> <strong>La accesibilidad no es una función. Es un cimiento.</strong> Porque la interfaz debe encontrarse con los músicos donde están. TayPE apunta a WCAG 2.2 AA en todo. Modo de alto contraste con ratios de texto 15:1+. Cada estado se transmite con forma e icono, nunca solo con color. Atajos de teclado para cada acción. Para flujos no visuales, MCP a través de Claude o Codex es la interfaz principal - control por voz incluido. La compatibilidad nativa con lectores de pantalla está prevista para la versión 2.",
         },
         attrs: {
+            "nav-account": { title: "Se abre en una pestaña nueva" },
             "nav-logo": { alt: "Logo de TayPE" },
             "hero-logo": { alt: "Logo de carrete de TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -1147,6 +1174,7 @@ const locales = {
             "nav-saying": "Umsagnir",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Sækja TayPE",
+            "nav-account-label": "Minn aðgangur",
             "hero-descriptor": "Fjölrása DAW fyrir macOS",
             "hero-tagline-text": "Finndu flæðið aftur,\nmeð annars konar DAW",
             "hero-manifesto-heading": "Gamli skólinn, ný brögð",
@@ -1175,11 +1203,10 @@ const locales = {
             "a11y-heading": "Handverkið fyrst. Aðgengilegt frá upphafi.",
             "pricing-heading": "Verð",
             "affiliate-consent-title": "Styðja þann sem vísaði þér hingað",
-            "affiliate-consent-copy": "Þetta er samstarfshlekkur. Með leyfi þínu notar Lemon Squeezy vefköku og auðkenni sem dregið er af tækinu þínu í 90 daga svo sá sem vísaði þér á TayPE geti fengið 20% þóknun ef þú kaupir. Þetta kostar þig ekkert.",
+            "affiliate-consent-copy": "Megum við vista þennan tilvísunarkóða í vafraköku í 90 daga? Ef þú kaupir TayPE sendum við kóðann til Moonbase svo sá sem vísaði þér hingað geti fengið þóknun. Verðið helst óbreytt.",
             "affiliate-consent-details": "Hvernig tilvísunarrakning virkar",
             "affiliate-consent-allow": "Leyfa tilvísunarrakningu",
             "affiliate-consent-decline": "Halda áfram án rakningar",
-            "affiliate-consent-loading": "Kveiki á tilvísunarrakningu…",
             "affiliate-consent-error": "Ekki tókst að kveikja á tilvísunarrakningu. Þú getur haldið áfram án hennar.",
             "price-personal-try-first": "Sæktu TayPE og prófaðu áður en þú kaupir.",
             "price-commercial-try-first": "Sæktu TayPE og prófaðu áður en þú kaupir.",
@@ -1190,19 +1217,24 @@ const locales = {
             "demo-trust-4": "Ekkert læsir setunum þínum",
             "demo-connector": "Prófaðu TayPE almennilega. Ef það verður hluti af því hvernig þú gerir tónlist, keyptu varanlegt leyfi. Það heldur TayPE að ryðja brautir og kremja villur.",
             "price-personal-title": "Einstaklingar",
+            "moonbase-currency": "Gjaldmiðill",
+            "moonbase-buy": "Kaupa á {price}",
+            "moonbase-view": "Sjá verð í {currency}",
+            "moonbase-unavailable": "Sjá verð við greiðslu",
+            "commercial-upgrade": "Uppfæra í atvinnuleyfi",
+            "commercial-upgrade-note": "Keyptirðu einstaklingsleyfi hjá Moonbase? Skráðu þig inn á sama reikning við greiðslu. Athugaðu hvort 50% afslátturinn sé kominn inn áður en þú greiðir.",
+            "moonbase-accessibility-note": "Ef verðið er of hátt eða þú vilt greiða með öðrum hætti skaltu hafa samband.",
             "price-personal-note": "eitt skipti",
             "price-personal-feature-1": "Fullt forrit, allir eiginleikar",
             "price-personal-feature-2": "2 aðalútgáfur (Eras) með inniföldum uppfærslum",
             "price-personal-feature-3": "Notkun í óviðskiptalegum tilgangi, þar á meðal útgáfa án tekjuöflunar",
             "price-personal-feature-4": "Ótakmörkuð notkun staðlaðra tengiforrita TayPE í öðrum DAW-forritum",
-            "price-personal-cta": "Kaupa núna",
             "price-commercial-title": "Atvinnuleyfi",
             "price-commercial-note": "eitt skipti",
             "price-commercial-feature-1": "Fullt forrit, allir eiginleikar",
             "price-commercial-feature-2": "2 aðalútgáfur (Eras) með inniföldum uppfærslum",
             "price-commercial-feature-3": "Útgáfa í viðskiptalegum tilgangi, tekjuöflun og vinna fyrir viðskiptavini",
             "price-commercial-feature-4": "Ótakmörkuð notkun staðlaðra tengiforrita TayPE í öðrum DAW-forritum",
-            "price-commercial-cta": "Kaupa núna",
             "education-heading": "Menntun",
             "education-copy": "Ókeypis fyrir nemendur og kennara. Sendu okkur skilaboð fyrir afsláttarkóða.",
             "education-instagram": "Instagram \u2192",
@@ -1248,6 +1280,7 @@ const locales = {
             "a11y-copy": "<strong>Iðn krefst aðgengis.</strong> <strong>Aðgengi er ekki eiginleiki. Það er grunnur.</strong>Því viðmótið verður að mæta tónlistarmönnum þar sem þeir eru. TayPE stefnir á WCAG 2.2 AA út um allt. Háskerpustilling með textahlutföll 15:1+. Hvert ástand er flutt með lögun og táknum, aldrei aðeins með lit. Lyklaborðstýra fyrir hverja aðgerð. Fyrir vinnuflæði án sjónar er MCP í gegnum Claude eða Codex aðalviðmótið - raddstýring innifalin. Innbyggður stuðningur við skjálesara er áætlaður í útgáfu 2.",
         },
         attrs: {
+            "nav-account": { title: "Opnast í nýjum flipa" },
             "nav-logo": { alt: "TayPE merki" },
             "hero-logo": { alt: "TayPE spólu-merki" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -1354,6 +1387,7 @@ const locales = {
             "nav-saying": "Ervaringen",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Download TayPE",
+            "nav-account-label": "Mijn account",
             "hero-descriptor": "Multitrack DAW voor macOS",
             "hero-tagline-text": "Vind je flow terug,\nmet een ander soort DAW",
             "hero-manifesto-heading": "Oude school, nieuwe trucs",
@@ -1382,11 +1416,10 @@ const locales = {
             "a11y-heading": "Ambacht eerst. Toegankelijk door ontwerp.",
             "pricing-heading": "Prijzen",
             "affiliate-consent-title": "Steun degene die je hierheen stuurde",
-            "affiliate-consent-copy": "Dit is een affiliatelink. Met jouw toestemming gebruikt Lemon Squeezy 90 dagen lang een cookie en een van je apparaat afgeleide identificatiecode, zodat degene die je naar TayPE verwees 20% commissie kan ontvangen als je TayPE koopt. Het kost jou niets.",
+            "affiliate-consent-copy": "Mogen we deze verwijzingscode 90 dagen in een cookie bewaren? Als je TayPE koopt, sturen we de code naar Moonbase zodat degene die je hierheen verwees een commissie kan krijgen. De prijs blijft gelijk.",
             "affiliate-consent-details": "Hoe affiliatetracking werkt",
             "affiliate-consent-allow": "Affiliatetracking toestaan",
             "affiliate-consent-decline": "Doorgaan zonder tracking",
-            "affiliate-consent-loading": "Affiliatetracking wordt ingeschakeld…",
             "affiliate-consent-error": "Affiliatetracking kon niet worden ingeschakeld. Je kunt zonder tracking doorgaan.",
             "price-personal-try-first": "Download TayPE en probeer het voordat je koopt.",
             "price-commercial-try-first": "Download TayPE en probeer het voordat je koopt.",
@@ -1397,19 +1430,24 @@ const locales = {
             "demo-trust-4": "Niets vergrendelt je sessies",
             "demo-connector": "Probeer TayPE goed. Als het onderdeel wordt van hoe je muziek maakt, koop dan een eeuwigdurende licentie. Dat houdt TayPE vernieuwend en bugs platgelegd.",
             "price-personal-title": "Persoonlijk",
+            "moonbase-currency": "Betaalvaluta",
+            "moonbase-buy": "Koop voor {price}",
+            "moonbase-view": "Prijs in {currency} bekijken",
+            "moonbase-unavailable": "Zie afrekenen",
+            "commercial-upgrade": "Overstappen op een commerciële licentie",
+            "commercial-upgrade-note": "Heb je je persoonlijke licentie via Moonbase gekocht? Log bij het afrekenen in met hetzelfde account. Controleer voor je betaalt of de korting van 50% is toegepast.",
+            "moonbase-accessibility-note": "Stuur me een bericht als de prijs te hoog is of je op een andere manier wilt betalen.",
             "price-personal-note": "eenmalige aankoop",
             "price-personal-feature-1": "Volledige toepassing, alle functies",
             "price-personal-feature-2": "2 grote versies (Era's) met inbegrepen updates",
             "price-personal-feature-3": "Niet-commercieel gebruik, inclusief publicatie zonder inkomsten",
             "price-personal-feature-4": "Onbeperkt gebruik van de stock-plugins van TayPE in andere DAW's",
-            "price-personal-cta": "Nu kopen",
             "price-commercial-title": "Commercieel",
             "price-commercial-note": "eenmalige aankoop",
             "price-commercial-feature-1": "Volledige toepassing, alle functies",
             "price-commercial-feature-2": "2 grote versies (Era's) met inbegrepen updates",
             "price-commercial-feature-3": "Commerciële publicatie, releases met inkomsten en klantwerk",
             "price-commercial-feature-4": "Onbeperkt gebruik van de stock-plugins van TayPE in andere DAW's",
-            "price-commercial-cta": "Nu kopen",
             "education-heading": "Onderwijs",
             "education-copy": "Gratis voor studenten. Stuur ons een DM voor een kortingscode.",
             "education-instagram": "Instagram \u2192",
@@ -1455,6 +1493,7 @@ const locales = {
             "a11y-copy": "<strong>Vakmanschap vraagt toegang.</strong> <strong>Toegankelijkheid is geen feature. Het is een fundament.</strong> Want de interface moet muzikanten ontmoeten waar ze zijn. TayPE mikt overal op WCAG 2.2 AA. Hoogcontrastmodus met tekstratio’s van 15:1+. Elke status wordt overgebracht met vorm en icoon, nooit alleen met kleur. Toetsenbordkortere voor elke handeling. Voor niet-visuele workflows is MCP via Claude of Codex de primaire interface - spraakbediening inbegrepen. Ingebouwde ondersteuning voor schermlezers staat gepland voor versie 2.",
         },
         attrs: {
+            "nav-account": { title: "Opent in een nieuw tabblad" },
             "nav-logo": { alt: "TayPE-logo" },
             "hero-logo": { alt: "TayPE spoelenlogo" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -1561,6 +1600,7 @@ const locales = {
             "nav-saying": "Testimonianze",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Ottieni TayPE",
+            "nav-account-label": "Il mio account",
             "hero-descriptor": "DAW multitraccia per macOS",
             "hero-tagline-text": "Ritrova il tuo flusso creativo,\ncon una DAW diversa",
             "hero-manifesto-heading": "Vecchia scuola, nuovi trucchi",
@@ -1589,11 +1629,10 @@ const locales = {
             "a11y-heading": "Mestiere prima. Accessibile fin dalla progettazione.",
             "pricing-heading": "Prezzi",
             "affiliate-consent-title": "Sostieni chi ti ha inviato qui",
-            "affiliate-consent-copy": "Questo è un link di affiliazione. Con il tuo permesso, Lemon Squeezy utilizzerà un cookie e un identificatore derivato dal dispositivo per 90 giorni, così chi ti ha consigliato TayPE potrà ricevere una commissione del 20% se lo acquisti. Per te non cambia il prezzo.",
+            "affiliate-consent-copy": "Possiamo salvare questo codice di affiliazione in un cookie per 90 giorni? Se acquisti TayPE, invieremo il codice a Moonbase perché chi ti ha consigliato TayPE possa ricevere una commissione. Il prezzo non cambia.",
             "affiliate-consent-details": "Come funziona il tracciamento affiliati",
             "affiliate-consent-allow": "Consenti il tracciamento affiliati",
             "affiliate-consent-decline": "Continua senza tracciamento",
-            "affiliate-consent-loading": "Attivazione del tracciamento affiliati…",
             "affiliate-consent-error": "Impossibile attivare il tracciamento affiliati. Puoi continuare senza.",
             "price-personal-try-first": "Scarica TayPE e provalo prima di acquistare.",
             "price-commercial-try-first": "Scarica TayPE e provalo prima di acquistare.",
@@ -1604,19 +1643,24 @@ const locales = {
             "demo-trust-4": "Niente blocca le tue sessioni",
             "demo-connector": "Prova TayPE sul serio. Se diventa parte del tuo modo di fare musica, acquista una licenza perpetua. È questo che fa avanzare TayPE e schiaccia i bug.",
             "price-personal-title": "Personale",
+            "moonbase-currency": "Valuta di pagamento",
+            "moonbase-buy": "Acquista per {price}",
+            "moonbase-view": "Vedi prezzo in {currency}",
+            "moonbase-unavailable": "Vedi alla cassa",
+            "commercial-upgrade": "Passa alla licenza commerciale",
+            "commercial-upgrade-note": "Hai acquistato la licenza personale su Moonbase? Accedi con lo stesso account al momento dell’acquisto. Prima di pagare verifica che sia applicato lo sconto del 50%.",
+            "moonbase-accessibility-note": "Se il prezzo supera il tuo budget o preferisci un altro metodo di pagamento, scrivimi.",
             "price-personal-note": "acquisto una tantum",
             "price-personal-feature-1": "Applicazione completa, tutte le funzioni",
             "price-personal-feature-2": "2 versioni principali (Eras) di aggiornamenti inclusi",
             "price-personal-feature-3": "Uso non commerciale, inclusa la pubblicazione senza monetizzazione",
             "price-personal-feature-4": "Uso senza restrizioni dei plugin stock di TayPE in altre DAW",
-            "price-personal-cta": "Acquista ora",
             "price-commercial-title": "Commerciale",
             "price-commercial-note": "acquisto una tantum",
             "price-commercial-feature-1": "Applicazione completa, tutte le funzioni",
             "price-commercial-feature-2": "2 versioni principali (Eras) di aggiornamenti inclusi",
             "price-commercial-feature-3": "Pubblicazione commerciale, uscite monetizzate e lavori per clienti",
             "price-commercial-feature-4": "Uso senza restrizioni dei plugin stock di TayPE in altre DAW",
-            "price-commercial-cta": "Acquista ora",
             "education-heading": "Istruzione",
             "education-copy": "Gratuito per studenti. Inviaci un DM per un codice sconto.",
             "education-instagram": "Instagram \u2192",
@@ -1662,6 +1706,7 @@ const locales = {
             "a11y-copy": "<strong>L’artigianato richiede accesso.</strong> <strong>L’accessibilità non è una funzionalità. È una fondazione.</strong> Perché l’interfaccia deve andare incontro ai musicisti dove sono. TayPE punta a WCAG 2.2 AA ovunque. Modalità alto contrasto con rapporti testo 15:1+. Ogni stato è espresso con forma e icona, mai solo con il colore. Scorciatoie da tastiera per ogni azione. Per i flussi non visivi, MCP tramite Claude o Codex è l’interfaccia principale - controllo vocale incluso. Il supporto nativo per gli screen reader è previsto per la versione 2.",
         },
         attrs: {
+            "nav-account": { title: "Si apre in una nuova scheda" },
             "nav-logo": { alt: "Logo TayPE" },
             "hero-logo": { alt: "Logo bobina TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -1768,6 +1813,7 @@ const locales = {
             "nav-saying": "Opinie",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Pobierz TayPE",
+            "nav-account-label": "Moje konto",
             "hero-descriptor": "Wielościeżkowy DAW dla macOS",
             "hero-tagline-text": "Wróć do rytmu pracy,\nz DAW innego rodzaju",
             "hero-manifesto-heading": "Stara szkoła, nowe sztuczki",
@@ -1796,11 +1842,10 @@ const locales = {
             "a11y-heading": "Rzemiosło przed wszystkim. Dostępne od projektowania.",
             "pricing-heading": "Ceny",
             "affiliate-consent-title": "Wesprzyj osobę, która Cię tu skierowała",
-            "affiliate-consent-copy": "To jest link partnerski. Za Twoją zgodą Lemon Squeezy będzie przez 90 dni używać pliku cookie i identyfikatora utworzonego na podstawie urządzenia, aby osoba polecająca TayPE mogła otrzymać 20% prowizji, jeśli kupisz program. Nie ponosisz żadnych dodatkowych kosztów.",
+            "affiliate-consent-copy": "Czy możemy zapisać ten kod polecający w pliku cookie na 90 dni? Jeśli kupisz TayPE, wyślemy kod do Moonbase, aby osoba, która poleciła Ci TayPE, mogła otrzymać prowizję. Cena się nie zmieni.",
             "affiliate-consent-details": "Jak działa śledzenie partnerskie",
             "affiliate-consent-allow": "Zezwól na śledzenie polecenia",
             "affiliate-consent-decline": "Kontynuuj bez śledzenia",
-            "affiliate-consent-loading": "Włączanie śledzenia polecenia…",
             "affiliate-consent-error": "Nie udało się włączyć śledzenia polecenia. Możesz kontynuować bez niego.",
             "price-personal-try-first": "Pobierz TayPE i wypróbuj go przed zakupem.",
             "price-commercial-try-first": "Pobierz TayPE i wypróbuj go przed zakupem.",
@@ -1811,19 +1856,24 @@ const locales = {
             "demo-trust-4": "Nic nie blokuje twoich sesji",
             "demo-connector": "Wypróbuj TayPE porządnie. Jeśli stanie się częścią tego, jak robisz muzykę, kup licencję wieczystą. To pozwala TayPE przecierać nowe szlaki i gnieść bugi.",
             "price-personal-title": "Osobisty",
+            "moonbase-currency": "Waluta płatności",
+            "moonbase-buy": "Kup za {price}",
+            "moonbase-view": "Zobacz cenę w {currency}",
+            "moonbase-unavailable": "Cena w kasie",
+            "commercial-upgrade": "Przejdź na licencję komercyjną",
+            "commercial-upgrade-note": "Masz licencję osobistą kupioną przez Moonbase? Zaloguj się na to samo konto przy kasie. Przed zapłatą sprawdź, czy naliczono 50% zniżki.",
+            "moonbase-accessibility-note": "Jeśli cena jest za wysoka lub chcesz zapłacić w inny sposób, napisz do mnie.",
             "price-personal-note": "jednorazowy zakup",
             "price-personal-feature-1": "Pełna aplikacja, wszystkie funkcje",
             "price-personal-feature-2": "2 główne wersje (Eras) z aktualizacjami w cenie",
             "price-personal-feature-3": "Użytek niekomercyjny, w tym publikowanie bez monetyzacji",
             "price-personal-feature-4": "Nieograniczone użycie wtyczek stock TayPE w innych DAW",
-            "price-personal-cta": "Kup teraz",
             "price-commercial-title": "Komercyjny",
             "price-commercial-note": "jednorazowy zakup",
             "price-commercial-feature-1": "Pełna aplikacja, wszystkie funkcje",
             "price-commercial-feature-2": "2 główne wersje (Eras) z aktualizacjami w cenie",
             "price-commercial-feature-3": "Publikacje komercyjne, wydania z monetyzacją i praca dla klientów",
             "price-commercial-feature-4": "Nieograniczone użycie wtyczek stock TayPE w innych DAW",
-            "price-commercial-cta": "Kup teraz",
             "education-heading": "Edukacja",
             "education-copy": "Bezpłatnie dla studentów. Wyślij nam DM, aby uzyskać kod rabatowy.",
             "education-instagram": "Instagram \u2192",
@@ -1869,6 +1919,7 @@ const locales = {
             "a11y-copy": "<strong>Rzemiosło wymaga dostępu.</strong> <strong>Dostępność nie jest funkcją. Jest fundamentem.</strong>Bo interfejs musi spotkać muzyków tam, gdzie są. TayPE celuje w WCAG 2.2 AA wszędzie. Tryb wysokiego kontrastu z proporcjami tekstu 15:1+. Każdy stan jest przekazywany kształtem i ikoną, nigdy samym kolorem. Skróty klawiszowe dla każdej akcji. Dla przepływów niewizualnych, MCP przez Claude lub Codex jest głównym interfejsem - sterowanie głosem włącznie. Natywna obsługa czytników ekranu jest planowana w wersji 2.",
         },
         attrs: {
+            "nav-account": { title: "Otwiera się w nowej karcie" },
             "nav-logo": { alt: "Logo TayPE" },
             "hero-logo": { alt: "Logo szpuli TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -1975,6 +2026,7 @@ const locales = {
             "nav-saying": "Відгуки",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Отримати TayPE",
+            "nav-account-label": "Мій обліковий запис",
             "hero-descriptor": "Багатодоріжковий DAW для macOS",
             "hero-tagline-text": "Повернися у творчий потік\nз DAW іншого типу",
             "hero-manifesto-heading": "Стара школа, нові прийоми",
@@ -2003,11 +2055,10 @@ const locales = {
             "a11y-heading": "Ремесло спочатку. Доступний за дизайном.",
             "pricing-heading": "Ціни",
             "affiliate-consent-title": "Підтримайте того, хто привів вас сюди",
-            "affiliate-consent-copy": "Це партнерське посилання. З вашого дозволу Lemon Squeezy протягом 90 днів використовуватиме файл cookie та ідентифікатор, створений на основі даних пристрою, щоб людина, яка порадила вам TayPE, могла отримати 20% комісії, якщо ви придбаєте програму. Для вас це нічого не коштує.",
+            "affiliate-consent-copy": "Можна зберегти цей реферальний код у файлі cookie на 90 днів? Якщо ви придбаєте TayPE, ми надішлемо код до Moonbase, щоб людина, яка порадила вам TayPE, могла отримати комісію. Ціна не зміниться.",
             "affiliate-consent-details": "Як працює партнерське відстеження",
             "affiliate-consent-allow": "Дозволити відстеження рекомендації",
             "affiliate-consent-decline": "Продовжити без відстеження",
-            "affiliate-consent-loading": "Увімкнення партнерського відстеження…",
             "affiliate-consent-error": "Не вдалося увімкнути партнерське відстеження. Ви можете продовжити без нього.",
             "price-personal-try-first": "Завантажте TayPE і спробуйте перед купівлею.",
             "price-commercial-try-first": "Завантажте TayPE і спробуйте перед купівлею.",
@@ -2018,19 +2069,24 @@ const locales = {
             "demo-trust-4": "Ніщо не блокує ваші сеанси",
             "demo-connector": "Спробуйте TayPE як слід. Якщо він стане частиною того, як ви робите музику, купіть безстрокову ліцензію. Саме це тримає TayPE у русі вперед і чавить баги.",
             "price-personal-title": "Особистий",
+            "moonbase-currency": "Валюта оплати",
+            "moonbase-buy": "Купити за {price}",
+            "moonbase-view": "Ціна в {currency}",
+            "moonbase-unavailable": "Ціна при оплаті",
+            "commercial-upgrade": "Перейти на комерційну ліцензію",
+            "commercial-upgrade-note": "Купили особисту ліцензію через Moonbase? Під час оформлення замовлення увійдіть у той самий обліковий запис. Перед оплатою перевірте, чи застосовано знижку 50%.",
+            "moonbase-accessibility-note": "Якщо ціна зависока або ви хочете сплатити іншим способом, напишіть мені.",
             "price-personal-note": "одноразова покупка",
             "price-personal-feature-1": "Повна програма, всі функції",
             "price-personal-feature-2": "2 основні версії (Eras) з включеними оновленнями",
             "price-personal-feature-3": "Некомерційне використання, зокрема публікації без монетизації",
             "price-personal-feature-4": "Необмежене використання стокових плагінів TayPE в інших DAW",
-            "price-personal-cta": "Купити зараз",
             "price-commercial-title": "Комерційний",
             "price-commercial-note": "одноразова покупка",
             "price-commercial-feature-1": "Повна програма, всі функції",
             "price-commercial-feature-2": "2 основні версії (Eras) з включеними оновленнями",
             "price-commercial-feature-3": "Комерційні публікації, монетизовані релізи та робота для клієнтів",
             "price-commercial-feature-4": "Необмежене використання стокових плагінів TayPE в інших DAW",
-            "price-commercial-cta": "Купити зараз",
             "education-heading": "Освіта",
             "education-copy": "Безпечно для студентів. Надішліть нам DM для кодексу дисконту.",
             "education-instagram": "Instagram \u2192",
@@ -2076,6 +2132,7 @@ const locales = {
             "a11y-copy": "<strong>Ремесло потребує доступу.</strong> <strong>Доступність - не функція. Це фундамент.</strong>Бо інтерфейс має зустрічати музикантів там, де вони є. TayPE цілиться в WCAG 2.2 AA усюди. Режим високого контрасту з співвідношенням тексту 15:1+. Кожен стан передається формою та іконкою, ніколи лише кольором. Гарячі клавіші для кожної дії. Для невізуальних робочих процесів MCP через Claude чи Codex є основним інтерфейсом - голосове керування включено. Вбудовану підтримку програм зчитування з екрана заплановано для версії 2.",
         },
         attrs: {
+            "nav-account": { title: "Відкривається в новій вкладці" },
             "nav-logo": { alt: "Логотип TayPE" },
             "hero-logo": { alt: "Логотип котушки TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -2182,6 +2239,7 @@ const locales = {
             "nav-saying": "Μαρτυρίες",
             "nav-made-in-taype": "Made in Taype",
             "nav-download-link": "Απόκτησε το TayPE",
+            "nav-account-label": "Ο λογαριασμός μου",
             "hero-descriptor": "Πολυτροχικό DAW για macOS",
             "hero-tagline-text": "Ξαναβρές τη ροή σου,\nμε ένα διαφορετικό DAW",
             "hero-manifesto-heading": "Παλιά σχολή, νέα κόλπα",
@@ -2210,11 +2268,10 @@ const locales = {
             "a11y-heading": "Τέχνη πρώτα. Προσβάσιμο από το σχεδιασμό.",
             "pricing-heading": "Τιμολόγηση",
             "affiliate-consent-title": "Υποστηρίξτε το άτομο που σας έστειλε εδώ",
-            "affiliate-consent-copy": "Αυτός είναι σύνδεσμος συνεργάτη. Με την άδειά σας, η Lemon Squeezy θα χρησιμοποιήσει ένα cookie και ένα αναγνωριστικό που προκύπτει από τη συσκευή σας για 90 ημέρες, ώστε το άτομο που σας πρότεινε το TayPE να λάβει προμήθεια 20% αν το αγοράσετε. Δεν σας κοστίζει τίποτα.",
+            "affiliate-consent-copy": "Μπορούμε να αποθηκεύσουμε αυτόν τον κωδικό παραπομπής σε cookie για 90 ημέρες; Αν αγοράσετε το TayPE, θα στείλουμε τον κωδικό στη Moonbase ώστε το άτομο που σας το πρότεινε να μπορεί να λάβει προμήθεια. Η τιμή παραμένει ίδια.",
             "affiliate-consent-details": "Πώς λειτουργεί η παρακολούθηση συνεργατών",
             "affiliate-consent-allow": "Να επιτρέπεται η παρακολούθηση",
             "affiliate-consent-decline": "Συνέχεια χωρίς παρακολούθηση",
-            "affiliate-consent-loading": "Ενεργοποίηση παρακολούθησης συνεργάτη…",
             "affiliate-consent-error": "Δεν ήταν δυνατή η ενεργοποίηση της παρακολούθησης συνεργάτη. Μπορείτε να συνεχίσετε χωρίς αυτήν.",
             "price-personal-try-first": "Κατέβασε το TayPE και δοκίμασέ το πριν αγοράσεις.",
             "price-commercial-try-first": "Κατέβασε το TayPE και δοκίμασέ το πριν αγοράσεις.",
@@ -2225,19 +2282,24 @@ const locales = {
             "demo-trust-4": "Τίποτα δεν κλειδώνει τις συνεδρίες σου",
             "demo-connector": "Δοκίμασε σωστά το TayPE. Αν γίνει κομμάτι του τρόπου που φτιάχνεις μουσική, αγόρασε μια διηνεκή άδεια. Αυτό κρατάει το TayPE να ανοίγει νέους δρόμους και τα bugs να σπάνε.",
             "price-personal-title": "Προσωπικό",
+            "moonbase-currency": "Νόμισμα πληρωμής",
+            "moonbase-buy": "Αγορά με {price}",
+            "moonbase-view": "Τιμή σε {currency}",
+            "moonbase-unavailable": "Τιμή στο ταμείο",
+            "commercial-upgrade": "Αναβάθμιση σε εμπορική άδεια",
+            "commercial-upgrade-note": "Αγοράσατε προσωπική άδεια μέσω Moonbase; Συνδεθείτε με τον ίδιο λογαριασμό στο ταμείο. Πριν πληρώσετε, ελέγξτε ότι έχει εφαρμοστεί η έκπτωση 50%.",
+            "moonbase-accessibility-note": "Αν η τιμή ξεπερνά τον προϋπολογισμό σας ή θέλετε να πληρώσετε με άλλο τρόπο, γράψτε μου.",
             "price-personal-note": "αγορά μιας φοράς",
             "price-personal-feature-1": "Πλήρη εφαρμογή, όλα τα χαρακτηριστικά",
             "price-personal-feature-2": "2 κύριες εκδόσεις (Eras) με συμπεριλαμβανόμενες ενημερώσεις",
             "price-personal-feature-3": "Μη εμπορική χρήση, με δημοσίευση χωρίς έσοδα",
             "price-personal-feature-4": "Απεριόριστη χρήση των stock plugin του TayPE σε άλλα DAW",
-            "price-personal-cta": "Αγορά τώρα",
             "price-commercial-title": "Εμπορική",
             "price-commercial-note": "αγορά μιας φοράς",
             "price-commercial-feature-1": "Πλήρη εφαρμογή, όλα τα χαρακτηριστικά",
             "price-commercial-feature-2": "2 κύριες εκδόσεις (Eras) με συμπεριλαμβανόμενες ενημερώσεις",
             "price-commercial-feature-3": "Εμπορικές δημοσιεύσεις, κυκλοφορίες με έσοδα και εργασία για πελάτες",
             "price-commercial-feature-4": "Απεριόριστη χρήση των stock plugin του TayPE σε άλλα DAW",
-            "price-commercial-cta": "Αγορά τώρα",
             "education-heading": "Εκπαίδευση",
             "education-copy": "Δωρεάν για φοιτητές. Στείλτε μας ένα DM για κωδικό έκπτωσης.",
             "education-instagram": "Instagram \u2192",
@@ -2283,6 +2345,7 @@ const locales = {
         "a11y-copy": "<strong>Η τέχνη απαιτεί πρόσβαση.</strong> <strong>Η προσβασιμότητα δεν είναι λειτουργία. Είναι θεμέλιο.</strong>Γιατί το περιβάλλον πρέπει να συναντά τους μουσικούς εκεί που είναι. Το TayPE στοχεύει WCAG 2.2 AA σε όλα. Λειτουργία υψηλής αντίθεσης με αναλογίες κειμένου 15:1+. Κάθε κατάσταση μεταδίδεται με σχήμα και εικονίδιο, ποτέ μόνο με χρώμα. Συντομεύσεις πληκτρολογίου για κάθε ενέργεια. Για μη-οπτικές ροές εργασίας, το MCP μέσω Claude ή Codex είναι το κύριο περιβάλλον - με έλεγχο φωνής. Η εγγενής υποστήριξη αναγνωστών οθόνης έχει προγραμματιστεί για την έκδοση 2.",
         },
         attrs: {
+            "nav-account": { title: "Ανοίγει σε νέα καρτέλα" },
             "nav-logo": { alt: "Λογότυπο TayPE" },
             "hero-logo": { alt: "Λογότυπο κηنούλα TayPE" },
             "screenshot-tape": { alt: "TayPE tape machine - reel-to-reel tape transport above multitrack mixer channels" },
@@ -2404,6 +2467,7 @@ defineSiteLocale("ar", {
         "nav-saying": "آراء المستخدمين",
         "nav-made-in-taype": "Made in Taype",
         "nav-download-link": "احصل على TayPE",
+        "nav-account-label": "حسابي",
         "hero-descriptor": "DAW متعدد المسارات لنظام macOS",
         "hero-tagline-text": "استعد انسيابك الإبداعي،\nمع DAW من نوع مختلف",
         "hero-manifesto-heading": "روح المدرسة القديمة، حيل جديدة",
@@ -2432,11 +2496,10 @@ defineSiteLocale("ar", {
         "a11y-heading": "الحرفة أولاً. إتاحة مدمجة في التصميم.",
         "pricing-heading": "الأسعار",
         "affiliate-consent-title": "ادعم الشخص الذي أرسلك إلينا",
-        "affiliate-consent-copy": "هذا رابط تابع. بإذنك، ستستخدم Lemon Squeezy ملف تعريف ارتباط ومعرّفًا مشتقًا من جهازك لمدة 90 يومًا، حتى يحصل الشخص الذي عرّفك على TayPE على عمولة قدرها 20% إذا اشتريته. لن يكلفك ذلك شيئًا.",
+        "affiliate-consent-copy": "هل تسمح لنا بحفظ رمز الإحالة هذا في ملف تعريف ارتباط لمدة 90 يومًا؟ إذا اشتريت TayPE، فسنرسل الرمز إلى Moonbase حتى يتمكن من أحالك إلينا من الحصول على عمولة. لن يتغير السعر.",
         "affiliate-consent-details": "كيف يعمل تتبع الإحالات",
         "affiliate-consent-allow": "السماح بتتبع الإحالة",
         "affiliate-consent-decline": "المتابعة من دون تتبع",
-        "affiliate-consent-loading": "جارٍ تفعيل تتبع الإحالة…",
         "affiliate-consent-error": "تعذّر تفعيل تتبع الإحالة. يمكنك المتابعة من دونه.",
         "price-personal-try-first": "حمّل وجرّب قبل أن تشتري.",
         "price-commercial-try-first": "حمّل وجرّب قبل أن تشتري.",
@@ -2447,19 +2510,24 @@ defineSiteLocale("ar", {
         "demo-trust-4": "لا شيء يقفل جلساتك",
         "demo-connector": "جرّب TayPE كما يجب. إذا أصبح جزءاً من طريقتك في صنع الموسيقى، فاشترِ رخصة دائمة. هذا ما يبقي TayPE يفتح أرضاً جديدة، ويسحق العلل.",
         "price-personal-title": "شخصية",
+        "moonbase-currency": "عملة الدفع",
+        "moonbase-buy": "شراء مقابل ⁦{price}⁩",
+        "moonbase-view": "عرض السعر بعملة ⁦{currency}⁩",
+        "moonbase-unavailable": "السعر عند الدفع",
+        "commercial-upgrade": "الترقية إلى رخصة تجارية",
+        "commercial-upgrade-note": "اشتريت رخصة شخصية عبر Moonbase؟ سجّل الدخول بالحساب نفسه عند إتمام الشراء. تأكّد من تطبيق خصم 50% قبل الدفع.",
+        "moonbase-accessibility-note": "إذا كان السعر مرتفعًا عليك أو رغبت في الدفع بطريقة أخرى، فراسلني.",
         "price-personal-note": "شراء لمرة واحدة",
         "price-personal-feature-1": "التطبيق الكامل، كل الميزات",
         "price-personal-feature-2": "تحديثات مضمّنة لنسختين رئيسيتين (Eras)",
         "price-personal-feature-3": "استخدام غير تجاري، بما في ذلك النشر دون تحقيق دخل",
         "price-personal-feature-4": "استخدام غير مقيد لإضافات TayPE الأساسية في برامج DAW الأخرى",
-        "price-personal-cta": "اشترِ الآن",
         "price-commercial-title": "تجارية",
         "price-commercial-note": "شراء لمرة واحدة",
         "price-commercial-feature-1": "التطبيق الكامل، كل الميزات",
         "price-commercial-feature-2": "تحديثات مضمّنة لنسختين رئيسيتين (Eras)",
         "price-commercial-feature-3": "النشر التجاري والإصدارات التي تحقق دخلاً وأعمال العملاء",
         "price-commercial-feature-4": "استخدام غير مقيد لإضافات TayPE الأساسية في برامج DAW الأخرى",
-        "price-commercial-cta": "اشترِ الآن",
         "education-heading": "التعليم",
         "education-copy": "مجاني للطلاب. راسلنا للحصول على رمز خصم.",
         "education-instagram": "Instagram ←",
@@ -2514,6 +2582,7 @@ defineSiteLocale("ar", {
         "a11y-copy": "<strong>الحرفة تحتاج إلى وصول.</strong> <strong>الإتاحة ليست ميزة. إنها أساس.</strong> لأن الواجهة يجب أن تلتقي بالموسيقيين حيث هم. يستهدف TayPE معيار WCAG 2.2 AA في كل مكان. وضع تباين عالٍ بنِسَب نص 15:1 أو أعلى. كل حالة تُعرض بالشكل والأيقونة، لا باللون وحده. اختصارات لوحة مفاتيح لكل إجراء. وللسير غير المرئي، MCP عبر Claude أو Codex هو الواجهة الأساسية - والتحكم الصوتي مشمول. من المخطط إضافة الدعم المدمج لقارئات الشاشة في الإصدار 2.",
     },
     attrs: {
+        "nav-account": { title: "يفتح في علامة تبويب جديدة" },
         "nav-logo": { alt: "شعار TayPE" },
         "hero-logo": { alt: "شعار TayPE على شكل بكرة شريط" },
         "screenshot-tape": { alt: "آلة شريط TayPE - نقل شريط بكرة إلى بكرة فوق قنوات ميكسر متعددة المسارات" },
@@ -2571,6 +2640,7 @@ defineSiteLocale("zh-cn", {
         "nav-saying": "用户评价",
         "nav-made-in-taype": "Made in Taype",
         "nav-download-link": "获取 TayPE",
+        "nav-account-label": "我的账户",
         "hero-descriptor": "适用于 macOS 的多轨 DAW",
         "hero-tagline-text": "找回创作心流，\n用一款不一样的 DAW",
         "hero-manifesto-heading": "老派风范，新鲜招数",
@@ -2599,11 +2669,10 @@ defineSiteLocale("zh-cn", {
         "a11y-heading": "先做作品。生来可访问。",
         "pricing-heading": "价格",
         "affiliate-consent-title": "支持推荐你来的人",
-        "affiliate-consent-copy": "这是一个联盟推广链接。经你同意，Lemon Squeezy 将使用 Cookie 和由设备信息生成的标识符保存 90 天；如果你购买 TayPE，推荐人可获得 20% 的佣金。你无需支付任何额外费用。",
+        "affiliate-consent-copy": "可以将此推荐码保存在 Cookie 中 90 天吗？如果你购买 TayPE，我们会将推荐码发送给 Moonbase，让推荐人有机会获得佣金。你支付的价格不会改变。",
         "affiliate-consent-details": "联盟推广跟踪如何运作",
         "affiliate-consent-allow": "允许推荐跟踪",
         "affiliate-consent-decline": "不跟踪并继续",
-        "affiliate-consent-loading": "正在启用推荐跟踪…",
         "affiliate-consent-error": "无法启用推荐跟踪。你仍可在不跟踪的情况下继续。",
         "price-personal-try-first": "购买前请先下载试用。",
         "price-commercial-try-first": "购买前请先下载试用。",
@@ -2614,19 +2683,24 @@ defineSiteLocale("zh-cn", {
         "demo-trust-4": "会话永不锁定",
         "demo-connector": "认真试用 TayPE。如果它成为你做音乐的一部分，请购买永久许可证。这让 TayPE 不断开拓新路，也让 bug 被消灭。",
         "price-personal-title": "个人",
+        "moonbase-currency": "支付货币",
+        "moonbase-buy": "以 {price} 购买",
+        "moonbase-view": "查看 {currency} 价格",
+        "moonbase-unavailable": "结账时查看",
+        "commercial-upgrade": "升级到商业许可证",
+        "commercial-upgrade-note": "如果你通过 Moonbase 购买了个人许可证，请在结账时登录同一账号。付款前请确认已享受 50% 的折扣。",
+        "moonbase-accessibility-note": "如果价格超出预算，或者你想用其他方式付款，请给我发邮件。",
         "price-personal-note": "一次性购买",
         "price-personal-feature-1": "完整应用，全部功能",
         "price-personal-feature-2": "包含 2 个大版本（Eras）的更新",
         "price-personal-feature-3": "非商业用途，包括不进行变现的公开发布",
         "price-personal-feature-4": "在其他 DAW 中不受限制地使用 TayPE 原厂插件",
-        "price-personal-cta": "立即购买",
         "price-commercial-title": "商业",
         "price-commercial-note": "一次性购买",
         "price-commercial-feature-1": "完整应用，全部功能",
         "price-commercial-feature-2": "包含 2 个大版本（Eras）的更新",
         "price-commercial-feature-3": "商业发布、变现发行和客户工作",
         "price-commercial-feature-4": "在其他 DAW 中不受限制地使用 TayPE 原厂插件",
-        "price-commercial-cta": "立即购买",
         "education-heading": "教育",
         "education-copy": "学生免费。私信我们获取折扣码。",
         "education-instagram": "Instagram →",
@@ -2681,6 +2755,7 @@ defineSiteLocale("zh-cn", {
         "a11y-copy": "<strong>创作需要可访问。</strong> <strong>可访问性不是一个功能，而是基础。</strong> 因为界面必须在音乐人所在的地方与他们相遇。TayPE 全面以 WCAG 2.2 AA 为目标。高对比模式提供 15:1+ 文本比例。每一种状态都用形状和图标表达，从不只靠颜色。每个操作都有键盘快捷键。对于非视觉工作流，MCP 通过 Claude 或 Codex 是主要界面 - 包括语音控制。原生屏幕阅读器支持计划在版本 2 中推出。",
     },
     attrs: {
+        "nav-account": { title: "在新标签页中打开" },
         "nav-logo": { alt: "TayPE 标志" },
         "hero-logo": { alt: "TayPE 磁带盘标志" },
         "screenshot-tape": { alt: "TayPE 磁带机 - 多轨混音通道上方的开盘磁带传输" },
@@ -2738,6 +2813,7 @@ defineSiteLocale("ko-kr", {
         "nav-saying": "사용자 후기",
         "nav-made-in-taype": "Made in Taype",
         "nav-download-link": "TayPE 받기",
+        "nav-account-label": "내 계정",
         "hero-descriptor": "macOS용 멀티트랙 DAW",
         "hero-tagline-text": "다시 창작에 몰입하세요.\n다른 방식의 DAW와 함께",
         "hero-manifesto-heading": "옛 감성, 새로운 기법",
@@ -2766,11 +2842,10 @@ defineSiteLocale("ko-kr", {
         "a11y-heading": "작업이 먼저. 접근성은 설계부터.",
         "pricing-heading": "가격",
         "affiliate-consent-title": "나를 이곳으로 안내한 사람을 지원하기",
-        "affiliate-consent-copy": "이 링크는 제휴 링크입니다. 동의하면 Lemon Squeezy가 쿠키와 기기 정보에서 생성된 식별자를 90일 동안 사용합니다. TayPE를 구매할 경우 추천한 사람이 20% 수수료를 받을 수 있으며, 구매자에게 추가 비용은 없습니다.",
+        "affiliate-consent-copy": "이 추천 코드를 쿠키에 90일 동안 저장해도 될까요? TayPE를 구매하면 추천인이 수수료를 받을 수 있도록 코드를 Moonbase에 보냅니다. 구매 가격은 그대로입니다.",
         "affiliate-consent-details": "제휴 추적 작동 방식",
         "affiliate-consent-allow": "추천 추적 허용",
         "affiliate-consent-decline": "추적 없이 계속",
-        "affiliate-consent-loading": "추천 추적을 활성화하는 중…",
         "affiliate-consent-error": "추천 추적을 활성화하지 못했습니다. 추적 없이 계속할 수 있습니다.",
         "price-personal-try-first": "구매 전에 꼭 다운로드해서 사용해 보세요.",
         "price-commercial-try-first": "구매 전에 꼭 다운로드해서 사용해 보세요.",
@@ -2781,19 +2856,24 @@ defineSiteLocale("ko-kr", {
         "demo-trust-4": "세션이 잠기지 않음",
         "demo-connector": "TayPE를 제대로 써 보세요. 음악을 만드는 방식의 일부가 되었다면 영구 라이선스를 구매하세요. 그것이 TayPE가 계속 새 길을 내고 버그를 잡게 해 줍니다.",
         "price-personal-title": "개인",
+        "moonbase-currency": "결제 통화",
+        "moonbase-buy": "{price}에 구매",
+        "moonbase-view": "{currency} 가격 보기",
+        "moonbase-unavailable": "결제 시 확인",
+        "commercial-upgrade": "상업용 라이선스로 업그레이드",
+        "commercial-upgrade-note": "Moonbase에서 개인 라이선스를 구매하셨나요? 결제 화면에서 같은 계정으로 로그인하세요. 결제 전에 50% 할인이 적용됐는지 확인하세요.",
+        "moonbase-accessibility-note": "가격이 부담되거나 다른 방법으로 결제하고 싶다면 이메일을 보내 주세요.",
         "price-personal-note": "일회성 구매",
         "price-personal-feature-1": "전체 애플리케이션, 모든 기능",
         "price-personal-feature-2": "2개의 주요 버전(Eras) 업데이트 포함",
         "price-personal-feature-3": "비상업적 사용, 수익화하지 않는 공개 포함",
         "price-personal-feature-4": "다른 DAW에서 TayPE 스톡 플러그인 무제한 사용",
-        "price-personal-cta": "지금 구매",
         "price-commercial-title": "상업용",
         "price-commercial-note": "일회성 구매",
         "price-commercial-feature-1": "전체 애플리케이션, 모든 기능",
         "price-commercial-feature-2": "2개의 주요 버전(Eras) 업데이트 포함",
         "price-commercial-feature-3": "상업적 공개, 수익화한 발매 및 클라이언트 작업",
         "price-commercial-feature-4": "다른 DAW에서 TayPE 스톡 플러그인 무제한 사용",
-        "price-commercial-cta": "지금 구매",
         "education-heading": "교육",
         "education-copy": "학생은 무료입니다. 할인 코드는 DM으로 문의하세요.",
         "education-instagram": "Instagram →",
@@ -2848,6 +2928,7 @@ defineSiteLocale("ko-kr", {
         "a11y-copy": "<strong>작업에는 접근이 필요합니다.</strong> <strong>접근성은 기능이 아니라 기반입니다.</strong> 인터페이스는 음악가가 있는 자리에서 만나야 하기 때문입니다. TayPE는 전체적으로 WCAG 2.2 AA를 목표로 합니다. 15:1+ 텍스트 대비를 갖춘 고대비 모드. 모든 상태는 색만이 아니라 모양과 아이콘으로 전달됩니다. 모든 작업에 키보드 단축키가 있습니다. 비시각 워크플로에서는 Claude 또는 Codex를 통한 MCP가 기본 인터페이스입니다 - 음성 제어 포함. 네이티브 스크린 리더 지원은 버전 2에서 제공할 예정입니다.",
     },
     attrs: {
+        "nav-account": { title: "새 탭에서 열립니다" },
         "nav-logo": { alt: "TayPE 로고" },
         "hero-logo": { alt: "TayPE 테이프 릴 로고" },
         "screenshot-tape": { alt: "TayPE 테이프 머신 - 멀티트랙 믹서 채널 위의 릴투릴 테이프 트랜스포트" },
@@ -2907,9 +2988,8 @@ let currentGregisms = currentLocaleData.gregisms;
 let gregismIndex = 0;
 let activeAnchorHash = null;
 let activeAnchorUntil = 0;
-let affiliateScriptPromise = null;
-let affiliateTrackInProgress = false;
 let affiliateConsentStatusKey = null;
+let pendingReferralDestination = null;
 
 function pickRandomGregismIndex(previousIndex = -1) {
     const count = currentGregisms.length;
@@ -3067,19 +3147,11 @@ function handleHashAnchorClick(event) {
     settleHashScroll(hash, prefersReducedMotion ? "auto" : "smooth");
 }
 
-function getAffiliateRef(url = new URL(window.location.href)) {
-    const value = url.searchParams.get("aff");
-    if (!value) return null;
-
-    const ref = value.trim();
-    return AFFILIATE_REF_PATTERN.test(ref) ? ref : null;
-}
-
 function getLocaleNavigationSearch() {
     const search = new URLSearchParams();
-    const affiliateRef = getAffiliateRef();
-    if (affiliateRef) search.set("aff", affiliateRef);
     const incoming = new URL(window.location.href).searchParams;
+    const refs = incoming.getAll("ref");
+    if (refs.length === 1 && AFFILIATE_REF_PATTERN.test(refs[0])) search.set("ref", refs[0]);
     if (incoming.get("utm_source") === "download_email") {
         // Keep email attribution through the product's locale redirect. Its
         // analytics owner validates values before sending anything to GA.
@@ -3090,30 +3162,11 @@ function getLocaleNavigationSearch() {
 }
 
 function navigateToLocale(locale, options = {}) {
-    const target = `${getSitePath(locale)}${getLocaleNavigationSearch()}${window.location.hash || ""}`;
+    const legacy = new URL(location.href).searchParams.has("aff");
+    const hash = pendingReferralDestination || (legacy ? "#pricing" : window.location.hash);
+    const target = `${getSitePath(locale)}${getLocaleNavigationSearch()}${hash}`;
     if (options.replace) window.location.replace(target);
     else window.location.assign(target);
-}
-
-function hasAffiliateCookie() {
-    return document.cookie
-        .split(";")
-        .map((part) => part.trim())
-        .some((part) => part.startsWith(`${AFFILIATE_COOKIE_NAME}=`));
-}
-
-function replaceAffiliateUrl(options = {}) {
-    const url = new URL(window.location.href);
-    if (options.removeRef) url.searchParams.delete("aff");
-    if (options.pricing) url.hash = "pricing";
-
-    window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-}
-
-function setAffiliateConsentBusy(isBusy) {
-    affiliateTrackInProgress = isBusy;
-    if (affiliateConsentAllow) affiliateConsentAllow.disabled = isBusy;
-    if (affiliateConsentDecline) affiliateConsentDecline.disabled = isBusy;
 }
 
 function setAffiliateConsentStatus(statusKey = null) {
@@ -3128,7 +3181,6 @@ function setAffiliateConsentStatus(statusKey = null) {
 function hideAffiliateConsent() {
     if (affiliateConsent) affiliateConsent.hidden = true;
     setAffiliateConsentStatus();
-    setAffiliateConsentBusy(false);
     window.requestAnimationFrame(updateAnchorOffset);
 }
 
@@ -3137,134 +3189,174 @@ function showAffiliateConsent(statusKey = null) {
 
     affiliateConsent.hidden = false;
     setAffiliateConsentStatus(statusKey);
-    setAffiliateConsentBusy(false);
     window.requestAnimationFrame(() => {
         updateAnchorOffset();
         settleHashScroll("#pricing", "auto");
     });
 }
 
-function loadAffiliateScript() {
-    if (typeof window.createLemonSqueezyAffiliate === "function") {
-        return Promise.resolve();
+// Set the copy before the deferred checkout script captures button labels.
+function localiseMoonbasePricing(pricing) {
+    const text = currentLocaleData.text;
+    pricing.querySelector(".checkout-currencies")?.setAttribute("aria-label", text["moonbase-currency"]);
+    for (const card of pricing.querySelectorAll("[data-checkout-product]")) {
+        const actions = card.querySelector(".checkout-actions");
+        const price = card.querySelector("[data-checkout-price]");
+        if (!actions || !price) continue;
+        actions.dataset.buy = text["moonbase-buy"];
+        price.dataset.unavailable = text["moonbase-unavailable"];
+        if (currentLocale !== "en-gb") price.dataset.launch = "{standard} → {price}";
+        for (const link of actions.querySelectorAll("a[href]")) {
+            const currency = new URL(link.href).searchParams.get("currency");
+            if (currency === "EUR" || currency === "USD")
+                link.textContent = text["moonbase-view"].replace("{currency}", currency);
+        }
     }
-    if (affiliateScriptPromise) return affiliateScriptPromise;
-
-    affiliateScriptPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = AFFILIATE_SCRIPT_URL;
-        script.async = true;
-        script.dataset.taypeAffiliate = "true";
-        script.addEventListener("load", () => {
-            if (typeof window.createLemonSqueezyAffiliate === "function") resolve();
-            else reject(new Error("Lemon Squeezy affiliate script did not initialise"));
-        }, { once: true });
-        script.addEventListener("error", () => {
-            reject(new Error("Lemon Squeezy affiliate script could not be loaded"));
-        }, { once: true });
-        document.head.append(script);
-    }).catch((error) => {
-        affiliateScriptPromise = null;
-        throw error;
-    });
-
-    return affiliateScriptPromise;
 }
 
-function trackAffiliateReferral(affiliateRef = null) {
-    return new Promise((resolve, reject) => {
-        let trackingStarted = false;
-        let settled = false;
-        let startupTimeoutId = null;
-
-        const finish = (callback, value) => {
-            if (settled) return;
-            settled = true;
-            if (startupTimeoutId !== null) window.clearTimeout(startupTimeoutId);
-            callback(value);
-        };
-        startupTimeoutId = window.setTimeout(() => {
-            finish(reject, new Error("Lemon Squeezy affiliate tracking could not start"));
-        }, 10000);
-
-        window.lemonSqueezyAffiliateConfig = {
-            store: AFFILIATE_STORE,
-            trackOnLoad: false,
-            onReady: (affiliate) => {
-                if (settled || trackingStarted) return;
-                trackingStarted = true;
-                window.clearTimeout(startupTimeoutId);
-                startupTimeoutId = null;
-                Promise.resolve(affiliate.Track(affiliateRef))
-                    .then(() => {
-                        if (!settled) {
-                            finish(
-                                reject,
-                                new Error("Lemon Squeezy did not confirm affiliate tracking"),
-                            );
-                        }
-                    })
-                    .catch((error) => finish(reject, error));
-            },
-            onTrack: (result) => finish(resolve, result),
-        };
-
-        loadAffiliateScript()
-            .then(() => {
-                if (!settled) window.createLemonSqueezyAffiliate();
-            })
-            .catch((error) => finish(reject, error));
+// Moonbase checks ownership after sign-in. The upgrade uses the same checkout
+// as a new Commercial purchase. Never put a discount or account claim in a URL.
+function initCommercialUpgrade(pricing) {
+    const section = pricing.querySelector("[data-commercial-upgrade]");
+    const upgrade = section?.querySelector("#commercial-upgrade");
+    if (!upgrade) return;
+    const actions = upgrade.closest("[data-checkout-product]")?.querySelector(".checkout-actions");
+    if (!actions) return;
+    function sync() {
+        const selected = actions.querySelectorAll("a[href]:not([hidden])");
+        const url = selected.length === 1 ? new URL(selected[0].href) : null;
+        const ready = url?.origin === "https://ruminantaudioworks.moonbase.sh" &&
+            url.pathname === "/buy/taype-1-commercial" &&
+            ["EUR", "USD"].includes(url.searchParams.get("currency"));
+        if (ready) upgrade.href = url.href;
+        else upgrade.removeAttribute("href");
+        section.hidden = !ready;
+    }
+    // Currency selection changes visibility. Referral consent changes the URL.
+    new MutationObserver(sync).observe(actions, {
+        subtree: true, childList: true, attributeFilter: ["hidden", "href"],
     });
+    sync();
 }
 
-function enableAffiliateReferral(affiliateRef) {
-    if (affiliateTrackInProgress) return;
+// Use the Harmonculus ?ref / UTM convention. TayPE has a separate, host-only
+// consent cookie and two offers. Never infer permission from another product.
+function initMoonbaseReferral(pricing) {
+    const cookie = "__Host-raw_taype_ref";
+    const lifetime = 90 * 24 * 60 * 60;
+    function isTaypeOffer(link) {
+        const url = new URL(link.href);
+        return url.origin === "https://ruminantaudioworks.moonbase.sh" &&
+            /^\/buy\/taype-1-(personal|commercial)$/.test(url.pathname);
+    }
+    const links = [...pricing.querySelectorAll(".checkout-actions a[href]")].filter(isTaypeOffer);
+    const address = new URL(location.href);
+    const refs = address.searchParams.getAll("ref");
+    const incoming = refs.length === 1 && AFFILIATE_REF_PATTERN.test(refs[0]) ? refs[0] : null;
+    const legacy = address.searchParams.has("aff");
+    const destination = address.hash || "#pricing";
 
-    setAffiliateConsentBusy(true);
-    setAffiliateConsentStatus("affiliate-consent-loading");
+    function cleanAddress(hash) {
+        const url = new URL(location.href);
+        url.searchParams.delete("ref");
+        url.searchParams.delete("aff");
+        url.hash = hash;
+        history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
 
-    trackAffiliateReferral(affiliateRef)
-        .then(() => {
-            replaceAffiliateUrl({ removeRef: true, pricing: true });
-            hideAffiliateConsent();
-        })
-        .catch(() => {
-            showAffiliateConsent("affiliate-consent-error");
-        });
+    function storedCode() {
+        try {
+            const entry = document.cookie.split(/;\s*/).find(item => item.startsWith(cookie + "="));
+            const value = entry?.slice(cookie.length + 1);
+            return value && AFFILIATE_REF_PATTERN.test(value) ? value : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function remember() {
+        try {
+            document.cookie = `${cookie}=${incoming}; Path=/; Secure; SameSite=Lax; Max-Age=${lifetime}`;
+            return storedCode() === incoming;
+        } catch {
+            return false;
+        }
+    }
+
+    function refreshLinks() {
+        const code = storedCode();
+        for (const link of links) {
+            if (!isTaypeOffer(link)) continue;
+            const url = new URL(link.href);
+            if (code) {
+                url.searchParams.set("utm_source", code);
+                url.searchParams.set("utm_medium", "affiliate");
+            } else if (url.searchParams.get("utm_medium") === "affiliate") {
+                url.searchParams.delete("utm_source");
+                url.searchParams.delete("utm_medium");
+            }
+            if (link.href !== url.href) link.href = url.href;
+        }
+    }
+
+    // Recheck when returning from site-data, including restored and open tabs.
+    window.cookieStore?.addEventListener("change", refreshLinks);
+    window.addEventListener("pageshow", refreshLinks);
+    window.addEventListener("focus", refreshLinks);
+    document.addEventListener("visibilitychange", refreshLinks);
+    for (const event of ["click", "auxclick", "contextmenu"]) {
+        pricing.addEventListener(event, refreshLinks, true);
+    }
+
+    if (!incoming || !links.length) {
+        if (refs.length || legacy) cleanAddress(legacy ? "#pricing" : address.hash);
+        refreshLinks();
+        return;
+    }
+    if (storedCode() && remember()) {
+        cleanAddress(destination);
+        refreshLinks();
+        return;
+    }
+
+    const copy = document.getElementById("affiliate-consent-copy");
+    const details = document.getElementById("affiliate-consent-details");
+    if (!affiliateConsent || !affiliateConsentAllow || !affiliateConsentDecline || !copy || !details) {
+        cleanAddress(destination);
+        console.error("Missing TayPE referral consent controls");
+        return;
+    }
+    // Keep ref through an explicit language switch while the choice is pending.
+    pendingReferralDestination = destination;
+    address.searchParams.delete("aff");
+    history.replaceState(history.state, "", address.pathname + address.search + "#pricing");
+    function finish() {
+        pendingReferralDestination = null;
+        hideAffiliateConsent();
+        cleanAddress(destination);
+        refreshLinks();
+        const target = getHashTarget(destination) || pricing;
+        if (!target.hasAttribute("tabindex") && target.tabIndex < 0) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        settleHashScroll("#" + target.id, "auto");
+    }
+    affiliateConsentAllow.addEventListener("click", () => {
+        if (!remember()) {
+            setAffiliateConsentStatus("affiliate-consent-error");
+            return;
+        }
+        finish();
+    });
+    affiliateConsentDecline.addEventListener("click", finish);
+    showAffiliateConsent();
 }
 
 function initAffiliateReferral() {
-    if (!affiliateConsent || !affiliateConsentAllow || !affiliateConsentDecline) return;
-
-    const url = new URL(window.location.href);
-    const affiliateRef = getAffiliateRef(url);
-    const hadAffiliateParameter = url.searchParams.has("aff");
-
-    affiliateConsentAllow.addEventListener("click", () => {
-        const currentRef = getAffiliateRef();
-        if (currentRef) enableAffiliateReferral(currentRef);
-    });
-    affiliateConsentDecline.addEventListener("click", () => {
-        replaceAffiliateUrl({ removeRef: true, pricing: true });
-        hideAffiliateConsent();
-    });
-
-    if (!affiliateRef) {
-        if (hadAffiliateParameter) replaceAffiliateUrl({ removeRef: true });
-        if (hasAffiliateCookie()) trackAffiliateReferral().catch(() => {});
-        return;
-    }
-
-    replaceAffiliateUrl({ pricing: true });
-
-    if (hasAffiliateCookie()) {
-        trackAffiliateReferral(affiliateRef)
-            .then(() => replaceAffiliateUrl({ removeRef: true, pricing: true }))
-            .catch(() => showAffiliateConsent("affiliate-consent-error"));
-        return;
-    }
-
-    showAffiliateConsent();
+    const pricing = document.getElementById("pricing");
+    if (!pricing?.querySelector("[data-checkout-product]")) return;
+    localiseMoonbasePricing(pricing);
+    initCommercialUpgrade(pricing);
+    initMoonbaseReferral(pricing);
 }
 
 function updateDocsLinks(locale) {

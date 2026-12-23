@@ -14,7 +14,7 @@
 <link id="canonical-link" rel="canonical" href="https://taype.ruminantaudioworks.com/product/">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
+<script type="application/ld+json" data-checkout-schema>
 {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -36,8 +36,7 @@
             "@type": "Offer",
             "name": "TayPE Personal licence",
             "description": "Perpetual licence for non-commercial use, including non-monetised publishing.",
-            "price": "75",
-            "priceCurrency": "EUR",
+            "sku": "taype-1-personal",
             "availability": "https://schema.org/InStock",
             "url": "https://taype.ruminantaudioworks.com/product/#pricing"
         },
@@ -45,8 +44,7 @@
             "@type": "Offer",
             "name": "TayPE Commercial licence",
             "description": "Perpetual licence for commercial publishing, monetised releases and client work.",
-            "price": "150",
-            "priceCurrency": "EUR",
+            "sku": "taype-1-commercial",
             "availability": "https://schema.org/InStock",
             "url": "https://taype.ruminantaudioworks.com/product/#pricing"
         }
@@ -69,6 +67,8 @@
 <link rel="stylesheet" href="/assets/typography.css">
 <link rel="stylesheet" href="/assets/analytics-consent.css">
 <link rel="stylesheet" href="/assets/youtube-embed.css">
+<link rel="stylesheet" href="/assets/checkout.css">
+<script defer src="/assets/checkout.js"></script>
 <link rel="stylesheet" href="/assets/testimonials.css?v=9dc7ee3">
 <script defer src="/assets/analytics-consent.js"></script>
 <script defer src="/assets/youtube-embed.js"></script>
@@ -176,17 +176,24 @@ nav {
     background: rgba(14, 13, 11, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    height: 56px;
+    padding: 0.25rem 2rem;
+    min-height: 56px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 0.45rem 1rem;
+    flex-wrap: wrap;
 }
+
+/* Let the menu move below the brand and language picker as a unit when
+   the translated links need more room. */
+.nav-right { display: contents; }
 
 nav .nav-brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    margin-right: auto;
 }
 
 nav .nav-brand img {
@@ -197,14 +204,10 @@ nav .nav-brand img {
 
 nav .nav-links {
     display: flex;
-    gap: 1.25rem;
+    gap: 0.45rem 1.25rem;
     align-items: center;
-}
-
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 nav .nav-links a {
@@ -214,6 +217,21 @@ nav .nav-links a {
     text-transform: uppercase;
 }
 nav .nav-links a:hover { color: var(--brass); }
+
+.account-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    white-space: nowrap;
+    min-height: 2rem;
+}
+
+/* Keep the account at the physical right while Arabic menu items read right to left. */
+html[dir="rtl"] nav { direction: ltr; }
+html[dir="rtl"] nav .lang-switch,
+html[dir="rtl"] nav .nav-links { direction: rtl; }
+html[dir="rtl"] nav .nav-links { justify-content: flex-start; }
+html[dir="rtl"] nav .account-link { order: -1; }
 
 .nav-cta {
     background: var(--brass);
@@ -763,6 +781,23 @@ dialog#screenshot-zoom img {
     opacity: 0.65;
 }
 
+#pricing .checkout-currencies {
+    display: flex;
+    justify-content: center;
+    --accent: var(--brass);
+}
+#pricing .checkout-currencies[hidden] { display: none; }
+
+.price-card .checkout-actions {
+    justify-content: center;
+    max-width: 100%;
+}
+
+.price-card .checkout-actions a {
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
 .pricing-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1231,35 +1266,25 @@ footer {
 
 /* ---- Responsive ---- */
 
-/* The full nav doesn't fit on one line below 1180px (in the longer locales),
-   so the stacked phone layout applies up to there. */
-@media (max-width: 1180px) {
+/* The language picker keeps its translated accessible label in compact mode. */
+@media (max-width: 88rem) {
+    .lang-switch-label { display: none; }
+    nav .nav-links { column-gap: 0.85rem; }
+}
+
+@media (max-width: 84rem) {
     :root {
         --nav-anchor-offset: 144px;
     }
     nav {
-        height: auto;
-        min-height: 56px;
         padding: 0.65rem 1rem;
-        align-items: flex-start;
+        column-gap: 0.45rem;
     }
-    .nav-right {
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 0.45rem;
-    }
-    nav .nav-links {
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-    }
+    nav .nav-links { column-gap: 0.75rem; }
     nav .nav-links a { font-size: 0.75rem; }
     .lang-switch {
         gap: 0.45rem;
         padding: 0.25rem 0.55rem;
-    }
-    .lang-switch-label {
-        display: none;
     }
     .lang-select {
         min-width: 8.5rem;
@@ -1387,6 +1412,13 @@ footer {
             <a id="nav-saying" href="#they-say">Testimonials</a>
             <a id="nav-made-in-taype" href="/made-in-taype/">Made in Taype</a>
             <a id="nav-download-link" href="#download" class="nav-cta">Get TayPE</a>
+            <a id="nav-account" class="account-link" href="https://account.ruminantaudioworks.com/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
+                </svg>
+                <span id="nav-account-label">My account</span>
+            </a>
         </div>
     </div>
 </nav>
@@ -1652,8 +1684,8 @@ with a different kind of DAW</p>
 
     <div id="affiliate-consent" class="affiliate-consent" role="region" aria-labelledby="affiliate-consent-title" hidden>
         <h3 id="affiliate-consent-title">Support the person who sent you</h3>
-        <p id="affiliate-consent-copy">This is an affiliate link. With your permission, Lemon Squeezy will use a cookie and a device-derived identifier for 90 days so the person who referred you can receive 20% commission if you buy TayPE. It costs you nothing.</p>
-        <p><a id="affiliate-consent-details" href="/site-data/#affiliate-tracking" target="_blank" rel="noopener noreferrer">How affiliate tracking works</a></p>
+        <p id="affiliate-consent-copy">May we save this referral code in a cookie for 90 days? If you buy TayPE, we’ll send the code to Moonbase so the person who sent you here can earn a commission. Your price stays the same.</p>
+        <p><a id="affiliate-consent-details" href="/site-data/#taype-moonbase-referrals" target="_blank" rel="noopener noreferrer">How affiliate tracking works</a></p>
         <p id="affiliate-consent-status" class="affiliate-consent-status" role="status" aria-live="polite"></p>
         <div class="affiliate-consent-actions">
             <button id="affiliate-consent-allow" type="button">Allow referral tracking</button>
@@ -1673,10 +1705,14 @@ with a different kind of DAW</p>
         <p id="demo-connector">Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.</p>
     </div>
 
+    <div class="checkout-currencies" role="radiogroup" aria-label="Payment currency" dir="ltr" hidden>
+        <label><input type="radio" name="currency" value="EUR" checked> EUR</label>
+        <label><input type="radio" name="currency" value="USD"> USD</label>
+    </div>
     <div class="pricing-cards">
-        <div class="price-card featured">
+        <div data-checkout-product class="price-card featured">
             <h3 id="price-personal-title">Personal</h3>
-            <div class="price">€75</div>
+            <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
             <p id="price-personal-note" class="price-note">one-time purchase</p>
             <ul>
                 <li id="price-personal-feature-1">Full application, all features</li>
@@ -1684,12 +1720,15 @@ with a different kind of DAW</p>
                 <li id="price-personal-feature-3">Non-commercial use, including non-monetised publishing</li>
                 <li id="price-personal-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
             </ul>
-            <a id="price-personal-cta" href="https://ruminantaudioworks.lemonsqueezy.com/checkout/buy/b1c9ff08-4518-43a2-8d82-8c31bb2fa8f1" target="_blank" rel="noopener" class="btn-primary" style="font-size: 0.8rem;">Buy Now</a>
+            <div class="checkout-actions" data-buy="Buy for {price}">
+                <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-personal?currency=EUR" aria-describedby="price-personal-title">View EUR price</a>
+                <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-personal?currency=USD" aria-describedby="price-personal-title">View USD price</a>
+            </div>
             <p class="try-first-note"><a id="price-personal-try-first" href="#download">Be sure to download and try before you buy.</a></p>
         </div>
-        <div class="price-card">
+        <div data-checkout-product class="price-card">
             <h3 id="price-commercial-title">Commercial</h3>
-            <div class="price">€150</div>
+            <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
             <p id="price-commercial-note" class="price-note">one-time purchase</p>
             <ul>
                 <li id="price-commercial-feature-1">Full application, all features</li>
@@ -1697,7 +1736,10 @@ with a different kind of DAW</p>
                 <li id="price-commercial-feature-3">Commercial publishing, monetised releases, client work</li>
                 <li id="price-commercial-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
             </ul>
-            <a id="price-commercial-cta" href="https://ruminantaudioworks.lemonsqueezy.com/checkout/buy/c5688bcd-0bdd-40a6-a540-c8d880c66b91" target="_blank" rel="noopener" class="btn-primary" style="font-size: 0.8rem;">Buy Now</a>
+            <div class="checkout-actions" data-buy="Buy for {price}">
+                <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-commercial?currency=EUR" aria-describedby="price-commercial-title">View EUR price</a>
+                <a class="btn-primary" href="https://ruminantaudioworks.moonbase.sh/buy/taype-1-commercial?currency=USD" aria-describedby="price-commercial-title">View USD price</a>
+            </div>
             <p class="try-first-note"><a id="price-commercial-try-first" href="#download">Be sure to download and try before you buy.</a></p>
         </div>
     </div>
@@ -1845,7 +1887,7 @@ with a different kind of DAW</p>
     </div>
     <div class="footer-links">
         <a id="footer-docs" data-docs-link href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
-        <a id="footer-affiliates" href="https://ruminantaudioworks.lemonsqueezy.com/affiliates" target="_blank" rel="noopener noreferrer">Affiliates</a>
+        <a id="footer-affiliates" href="/site-data/#affiliate-tracking" target="_blank" rel="noopener noreferrer">Affiliates</a>
         <a id="footer-terms" href="/terms/">T&amp;Cs</a>
         <a id="footer-privacy" href="/privacy/">Privacy</a>
         <a id="footer-site-data" href="/site-data/">Cookie Policy</a>

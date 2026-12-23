@@ -67,7 +67,9 @@ Automation View changes what the timeline shows and what Record means. It does
 not switch automation playback on or off. Existing automation plays during
 normal playback and during ordinary audio recording. Track-header Record is
 hidden while Automation View is on, because capture does not need a track
-armed. Mixer Record is unchanged.
+armed. Mixer Record is unchanged. On a track shorter than 56 px the header's
+MON is hidden too, where the automation row takes its place; mixer MON is
+unchanged.
 
 Mixer and channel-strip controls follow their automated values during playback
 and when you move the stopped playhead, so the control display agrees with the

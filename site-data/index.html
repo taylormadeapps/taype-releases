@@ -29,6 +29,8 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
+    --policy-nav-height: 56px;
+    scroll-padding-top: calc(var(--policy-nav-height) + 1rem);
     scroll-behavior: smooth;
     background: var(--bg);
     color: var(--text);
@@ -64,7 +66,7 @@ nav {
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 2rem;
-    height: 56px;
+    height: var(--policy-nav-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -243,7 +245,7 @@ footer {
 <main class="policy-content">
 
 <h1>Cookie Policy</h1>
-<p class="last-updated">Last updated: 2 December 2026</p>
+<p class="last-updated">Last updated: 23 December 2026</p>
 
 <p>
     <!-- vv:video.policy.cookies -->Analytics cookies, affiliate tracking and optional YouTube players each follow the choices described below.<!-- /vv -->
@@ -284,25 +286,22 @@ footer {
 </p>
 
 <h2 id="affiliate-tracking">Affiliate tracking</h2>
+<p><!-- vv:video.policy.affiliate -->TayPE and Harmonculus use separate referral cookies. You can choose whether to allow each one.<!-- /vv --></p>
+<h3 id="taype-moonbase-referrals">TayPE referrals on Moonbase</h3>
 <p>
-    <!-- vv:video.policy.affiliate -->If you arrive through an affiliate link, we offer you a choice about referral tracking. Lemon Squeezy’s affiliate script is not loaded unless you choose Allow referral tracking or this browser already has the affiliate cookie from an earlier choice.<!-- /vv -->
+    A TayPE referral link ends in a code such as <strong>?ref=partner</strong>.
+    If you allow tracking, we save that code for 90 days in a cookie called
+    <strong>__Host-raw_taype_ref</strong> on taype.ruminantaudioworks.com.
+    A new TayPE referral link replaces the saved code and starts a new 90 days.
+    Choose <strong>Continue without tracking</strong> to discard the code.
 </p>
 <p>
-    Affiliate links contain a short referral code. If you allow tracking,
-    the page loads Lemon Squeezy's affiliate script. The script sends Lemon
-    Squeezy the referral code, the page URL, the referring page, and a
-    device-derived browser identifier. Lemon Squeezy returns a click
-    identifier and stores it in a cookie named <strong>ls_aff_ref</strong>.
-</p>
-<p>
-    The cookie lasts for 90 days. Its only purpose on this site is to connect
-    a later TayPE purchase with the person who referred you. That person
-    receives 20% commission; your price does not change.
-</p>
-<p>
-    If you choose <strong>Continue without tracking</strong>, the referral
-    code is removed from the address, the Lemon Squeezy script is not loaded,
-    and no affiliate cookie is created.
+    When you follow a Personal or Commercial buy link, we pass the saved code
+    to Moonbase so the person who referred you can earn commission. Your price
+    stays the same. We use no third-party referral script for this.
+    Old Lemon Squeezy links and cookies give no credit on Moonbase.
+    The button below also clears the old <code>ls_aff_ref</code> cookie.
+    <a href="#change-affiliate-choice">Remove referral cookies</a>.
 </p>
 
 <h2 id="harmonculus-affiliate-tracking">Harmonculus affiliate tracking</h2>
@@ -340,7 +339,7 @@ footer {
     You can clear it at any time from your browser's site data settings.
 </p>
 
-<h2>Change your affiliate choice</h2>
+<h2 id="change-affiliate-choice">Change your affiliate choice</h2>
 <div class="cookie-control">
     <p>
         You can remove the TayPE and Harmonculus affiliate cookies from this
@@ -378,7 +377,7 @@ footer {
         <a href="/product/">Home</a>
         <a href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
         <a href="https://www.reddit.com/r/taype/" target="_blank">Community</a>
-        <a href="https://ruminantaudioworks.lemonsqueezy.com/affiliates" target="_blank" rel="noopener noreferrer">Affiliates</a>
+        <a href="/site-data/#affiliate-tracking" target="_blank" rel="noopener noreferrer">Affiliates</a>
         <a href="/terms/">T&amp;Cs</a>
         <a href="/privacy/">Privacy</a>
         <a href="/site-data/">Cookie Policy</a>
@@ -388,31 +387,7 @@ footer {
     </p>
 </footer>
 
-<script>
-const removeAffiliateCookie = document.getElementById("remove-affiliate-cookie");
-const removeAffiliateCookieStatus = document.getElementById("remove-affiliate-cookie-status");
-
-removeAffiliateCookie.addEventListener("click", () => {
-    const hostname = window.location.hostname;
-    const registrableDomain = hostname.split(".").slice(-2).join(".");
-    const domains = new Set([
-        hostname,
-        `.${hostname}`,
-        registrableDomain,
-        `.${registrableDomain}`,
-    ]);
-
-    ["ls_aff_ref", "raw_hm_ref"].forEach((cookieName) => {
-        document.cookie = `${cookieName}=; Max-Age=0; path=/`;
-        domains.forEach((domain) => {
-            document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
-        });
-    });
-
-    removeAffiliateCookieStatus.textContent =
-        "The affiliate tracking cookies have been removed from this browser.";
-});
-</script>
+<script src="/assets/remove-referrals.js"></script>
 
 </body>
 </html>
