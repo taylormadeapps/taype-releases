@@ -92,10 +92,12 @@ MCP Registry and local server setup instructions: [mcp/README.md](mcp/README.md)
 
 ## Pricing
 
-| License | Price | Who |
+| License | Standard price | Who |
 |---------|-------|-----|
 | Personal | €75 | Non-commercial use, including non-monetised publishing |
 | Commercial | €150 | Commercial publishing, monetised releases and client work |
+
+[Check your local price](https://taype.ruminantaudioworks.com/product/#pricing) in EUR or USD. Prices include tax. Your billing country determines the final price at checkout.
 
 Both tiers have identical functionality. All licenses include 2 major versions (Eras) of included updates.
 
