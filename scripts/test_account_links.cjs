@@ -43,8 +43,31 @@ test('My account ends the landing footer and each localised product menu', async
         assert.ok(label && hint, url);
         assert.equal(label === 'My account', english, url);
         assert.equal(hint === 'Opens in a new tab', english, url);
+        if (locale) {
+            const buy = page.locator('#nav-pricing');
+            const download = page.locator('#nav-download-link');
+            assert.equal(await page.locator('nav #nav-pricing + #nav-download-link').count(), 1, url);
+            assert.equal(await buy.getAttribute('href'), '#pricing');
+            assert.equal(await download.getAttribute('href'), '#download');
+            const labels = await Promise.all([buy.textContent(), download.textContent()]);
+            assert.ok(labels.every(label => label.trim()), url);
+            if (english) assert.deepEqual(labels, ['Buy', 'Download']);
+            for (const target of [buy, download]) {
+                await target.focus();
+                await page.keyboard.press('Enter');
+                assert.equal(page.url(), url + await target.getAttribute('href'));
+            }
+            await page.goto(url, { waitUntil: 'domcontentloaded' });
+        }
         for (const width of [1440, 1280, 768, 360, 320]) {
             await page.setViewportSize({ width, height: 850 });
+            if (locale) {
+                const [buy, download] = await page.locator('#nav-pricing, #nav-download-link').evaluateAll(
+                    links => links.map(link => link.getBoundingClientRect()));
+                assert.ok(buy.top < download.bottom && download.top < buy.bottom, url + ' at ' + width);
+                assert.ok(buy.right <= download.left || download.right <= buy.left, url + ' at ' + width);
+                assert.ok(Math.min(buy.left, download.left) >= 0 && Math.max(buy.right, download.right) <= width);
+            }
             const fits = await link.evaluate(a => {
                 const box = a.getBoundingClientRect();
                 const menu = a.parentElement.getBoundingClientRect();

@@ -210,6 +210,13 @@ nav .nav-links {
     justify-content: flex-end;
 }
 
+/* Keep Buy and Download on the same row when the menu wraps. */
+nav .nav-actions {
+    display: inline-flex;
+    align-items: center;
+    column-gap: inherit;
+}
+
 nav .nav-links a {
     color: var(--text-muted);
     font-size: 0.85rem;
@@ -1406,12 +1413,14 @@ footer {
         </form>
         <div class="nav-links">
             <a id="nav-features" href="#philosophy">Features</a>
-            <a id="nav-pricing" href="#pricing">Pricing</a>
             <a id="nav-docs" data-docs-link href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
             <a id="nav-community" href="#community">Community</a>
             <a id="nav-saying" href="#they-say">Testimonials</a>
             <a id="nav-made-in-taype" href="/made-in-taype/">Made in Taype</a>
-            <a id="nav-download-link" href="#download" class="nav-cta">Get TayPE</a>
+            <span class="nav-actions">
+                <a id="nav-pricing" href="#pricing">Buy</a>
+                <a id="nav-download-link" href="#download" class="nav-cta">Download</a>
+            </span>
             <a id="nav-account" class="account-link" href="https://account.ruminantaudioworks.com/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">
                 <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <circle cx="12" cy="7" r="4"/>
