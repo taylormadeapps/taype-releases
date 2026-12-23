@@ -94,6 +94,14 @@ html:is([data-font-mode="arabic"], [data-font-mode="cjk"]) #they-say {
     text-wrap: pretty;
 }
 
+#saying-trustpilot {
+    display: inline-block;
+    text-wrap: balance;
+    margin-block-start: 1.4rem;
+    padding-block: .5rem;
+}
+
+#they-say #saying-trustpilot,
 #they-say figcaption a {
     color: var(--testimonial-link);
     font-weight: 650;
@@ -101,6 +109,7 @@ html:is([data-font-mode="arabic"], [data-font-mode="cjk"]) #they-say {
     text-underline-offset: .16em;
 }
 
+#they-say #saying-trustpilot:hover,
 #they-say figcaption a:hover {
     color: #4b2f15;
 }

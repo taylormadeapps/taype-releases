@@ -14,4 +14,6 @@ Start here:
 * [Reels](reels/) for saving, checkpoints, packing, thinning, and upgrades.
 * [MCP Integration](mcp/) if you want an AI client or script to drive TayPE.
 
+To read or leave a review of Ruminant Audio Works, follow the Trustpilot link below the [TayPE testimonials](https://taype.ruminantaudioworks.com/product/#they-say).
+
 TayPE counts playback time towards the [autosave interval](reels/README.md#autosave). If a snapshot is due while you’re playing or recording, TayPE waits until you stop.
