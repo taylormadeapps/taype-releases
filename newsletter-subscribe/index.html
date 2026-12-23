@@ -1,107 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Newsletter – Ruminant Audio Works</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="/assets/img/raw-logo-square.png">
-<link rel="canonical" href="https://taype.ruminantaudioworks.com/newsletter-subscribe/">
-<style>
-* { box-sizing: border-box; }
-html { color-scheme: dark; background: #0e0d0b; color: #f5f1e8; }
-body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 2rem 1.25rem;
-    display: grid;
-    place-items: center;
-    font: 1rem/1.5 "Avenir Next", system-ui, sans-serif;
-}
-main { width: min(100%, 26rem); min-width: 0; }
-/* Leave room alongside Moonbase’s drawer on wide screens. */
-@media (min-width: 62rem) {
-    body:has([role="dialog"]) { padding-right: 30rem; }
-}
-.brand { display: inline-flex; align-items: center; gap: .875rem; font-weight: 600; text-decoration: none; }
-.brand img { width: 2.5rem; height: auto; }
-main h1 { font-size: clamp(2rem, 8vw, 2.75rem); line-height: 1.1; margin: 1.75rem 0 1.5rem; }
-main p { margin: 1rem 0 0; color: #e2d8c7; }
-main a { color: #f0c96a; text-underline-offset: .2em; }
-main a:hover { color: #ffe6a5; }
-:focus-visible { outline: .15rem solid #f0c96a; outline-offset: .25rem; }
-#open-signup {
-    width: 100%;
-    margin-top: 1.5rem;
-    padding: .75rem 1rem;
-    border: 0;
-    border-radius: .375rem;
-    background: #f0c96a;
-    color: #100e09;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-#open-signup:hover { background: #ffe6a5; }
-.details { font-size: .925rem; }
-#unavailable { color: #ffb7a6; }
-</style>
+<title>Newsletter – Ruminant Audio Works</title>
+<script>location.replace('/product/#newsletter');</script>
 </head>
 <body>
-<main>
-    <a class="brand" href="https://www.ruminantaudioworks.com/">
-        <img src="/assets/img/raw-logo-160.png" width="160" height="196" alt="">
-        Ruminant Audio Works
-    </a>
-    <h1>Newsletter</h1>
-    <p>Get release news and offers by email for all Ruminant Audio Works products.</p>
-    <noscript><p>Please enable JavaScript to open the Moonbase signup form.</p></noscript>
-    <p id="loading" role="status" hidden>Opening the signup form…</p>
-    <p id="unavailable" role="alert" hidden>We couldn’t load the signup form. <a href="/newsletter-subscribe/">Try again</a>.</p>
-    <button id="open-signup" type="button" hidden>Open signup form</button>
-    <p class="details">Unsubscribe at any time. <a href="/privacy/#mailing-list">Privacy policy</a></p>
-</main>
-<script>
-const openSignup = document.getElementById('open-signup');
-const loading = document.getElementById('loading');
-const unavailable = document.getElementById('unavailable');
-function showError() {
-    loading.hidden = openSignup.hidden = true;
-    unavailable.hidden = false;
-}
-// This page only opens the newsletter. Ignore incoming widget commands and tracking parameters.
-if (location.search || location.hash) history.replaceState(null, '', location.pathname);
-loading.hidden = false;
-const timeout = setTimeout(showError, 15000);
-const widget = document.createElement('script');
-widget.src = 'https://assets.moonbase.sh/storefront/moonbase.js';
-widget.onerror = () => {
-    clearTimeout(timeout);
-    showError();
-};
-widget.onload = async () => {
-    try {
-        await Moonbase.setup('https://ruminantaudioworks.moonbase.sh', {
-            toolbar: { enabled: false },
-            promotions: { enabled: false },
-            attribution: { consent: false },
-            communicationPreferences: { show: { newsletter: true, productUpdates: false } },
-            theme: { dark: true, colors: { primary: '#f0c96a' }, fonts: { heading: 'system', body: 'system' } }
-        });
-        loading.hidden = unavailable.hidden = true;
-        openSignup.hidden = false;
-        openSignup.addEventListener('click', () => Moonbase.subscribe());
-        openSignup.focus({ preventScroll: true });
-        Moonbase.subscribe();
-    } catch {
-        showError();
-    } finally {
-        clearTimeout(timeout);
-    }
-};
-document.head.append(widget);
-</script>
+<noscript>Please enable JavaScript to open the newsletter form.</noscript>
+<a href="/product/#newsletter">Continue to TayPE</a>
 </body>
 </html>
