@@ -1,6 +1,9 @@
 {
   "account.label": "My account",
   "account.new_tab": "Opens in a new tab",
+  "actions.try": "Try TayPE now",
+  "actions.buy": "Buy Now",
+  "actions.explore": "Explore further",
   "new_tricks.logo_alt": "Model Context Protocol (MCP)",
   "new_tricks.heading": "New Tricks",
   "new_tricks.voice": "Ready for another take? Ask a connected AI voice assistant to roll while you keep your hands on your instrument.",

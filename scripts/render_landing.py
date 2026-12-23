@@ -8,7 +8,7 @@ import json
 from render_community import ROOT, TOKEN
 
 
-SECTIONS = ("new-tricks", "safety", "account")
+SECTIONS = ("new-tricks", "safety", "actions", "account")
 
 
 def render(source: str) -> str:
