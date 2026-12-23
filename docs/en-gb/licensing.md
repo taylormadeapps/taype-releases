@@ -6,7 +6,9 @@ TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of 
 
 These are the standard prices. [Check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
 in EUR or USD. Prices include tax. Your billing country determines the
-final price at checkout.
+final price at checkout. If you see a banner above the currency selector,
+the prices already include the saving. You can close the banner without
+changing the price.
 
 - **Personal — €75:** non-commercial use, including non-monetised publishing.
 - **Commercial — €150:** commercial publishing, monetised releases (including your own music), paid client work, work-for-hire, paid production services, and use on behalf of studios, businesses, labels and organisations.
