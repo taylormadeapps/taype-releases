@@ -212,8 +212,9 @@ the arranger; turn it off to keep and remember an independent MIDI zoom.
 the MIDI editor stays still while arranger Follow continues normally.
 **Quantise Grid** defaults on. The muted cell-grid icon means note editing uses
 the editor's own Quantise grid. Click it to follow the arranger's grid. The ruler
-icon turns yellow, like the Zoom and Follow links. These are view preferences
-that leave the MIDI draft clean.
+icon turns yellow, like the Zoom and Follow links. As you zoom out, the grid lines
+thin out to longer notes, then bars, so they never crowd together; notes still snap
+to the value you chose. These are view preferences that leave the MIDI draft clean.
 
 Press a piano key to audition its pitch. The key lights up while held.
 Right-click a key to select only the notes at that pitch. Cmd-right-click adds

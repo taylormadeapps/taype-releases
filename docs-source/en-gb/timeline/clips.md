@@ -141,7 +141,9 @@ the arranger; turn it off to keep and remember an independent MIDI zoom.
 **Follow Link** defaults on, using the arranger's Follow setting; detached means
 the MIDI editor stays still while arranger Follow continues normally.
 **Quantise Grid** defaults on; turn it off when ordinary note editing should use
-the arranger's exact current grid instead. These are view preferences and do
+the arranger's exact current grid instead. As you zoom out, the grid lines thin
+out to longer notes, then bars, so they never crowd together; notes still snap to
+the value you chose. These are view preferences and do
 not make the MIDI draft dirty.
 
 While the MIDI editor is open, playback follows the notes currently shown in
