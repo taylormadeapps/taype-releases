@@ -14,7 +14,7 @@ If wheel edits get in the way of scrolling channel strips, enable **Preferences 
 
 Double-click gain and balance knobs to reset them to zero. Double-click the fader to return it to unity. Double-click editable readouts such as fader dB or pan where shown to type an exact value.
 
-Section headers collapse or reopen on double-click across the title band. The chevron is a single-click toggle. Section power and section visibility are separate: a bypassed section can remain open and visibly dimmed.
+Section headers collapse or reopen on double-click across the title band. The chevron is a single-click toggle. If the window is too short to fit the fader, for example at a large UI Scale, **FADER** folds to its header so the other sections stay in reach. It opens again when you make the window taller or lower the UI Scale. Section power and section visibility are separate: a bypassed section can remain open and visibly dimmed.
 
 Empty search browses your plug-in
 folders in the insert picker while the Back/path strip stays fixed.
