@@ -4,7 +4,7 @@ TayPE is a recorder, mixer, and tape-minded production desk for people who want 
 
 ![TayPE timeline](../../assets/img/docs/timeline-overview.png)
 
-Use this manual when you want to know what a control does, where a workflow lives, or how TayPE expects you to move through a session. It describes the shipped app, not the development roadmap.
+Use this manual to look up what a control does, where to find something, or how to work through a session. It describes the shipped app, not the development roadmap.
 
 Start here:
 
@@ -14,4 +14,8 @@ Start here:
 * [Reels](reels/) for saving, checkpoints, packing, thinning, and upgrades.
 * [MCP Integration](mcp/) if you want an AI client or script to drive TayPE.
 
-TayPE autosaves your reel as you work. There is no separate save ritual: make the record, and TayPE keeps the session state moving with you.
+To read offline, download the [latest PDF of this manual](https://github.com/taylormadeapps/taype-releases/releases/latest/download/TayPE-Manual.pdf).
+
+To read or leave a review of Ruminant Audio Works, follow the Trustpilot link below the [TayPE testimonials](https://taype.ruminantaudioworks.com/product/#they-say).
+
+TayPE counts playback time towards the [autosave interval](reels/README.md#autosave). If a snapshot is due while you’re playing or recording, TayPE waits until you stop.
