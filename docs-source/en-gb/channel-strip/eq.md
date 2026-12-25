@@ -31,6 +31,10 @@ meter threshold line stays at the base `THR` level. If the tilted threshold
 goes above or below the visible graph range, the green guide is clipped at the
 graph edge instead of drawing a false horizontal floor or ceiling.
 
+## Output Trim
+
+The small knob below the EQ Visualiser's **IN** and **OUT** meters trims the level after the EQ, from -24 to +12 dB. Right-click the readout beside it to type an exact level, then press Return. Escape leaves the trim as it was.
+
 ## Workflow
 
 Use filters first, broad EQ moves second, and narrow mid moves only when you know what problem you are chasing. Keep the output level honest when judging boosts.
