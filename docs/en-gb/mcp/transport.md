@@ -8,31 +8,35 @@ Start playback.
 
 ### `stop`
 
-Stop transport. While recording, stop follows the active record mode and safety rules. While an Offline print is running, stop cancels it as the Stop button does: the print keeps what it wrote and its report reads Cancelled.
+Stop playback. While recording, `stop` is refused and the recording carries on. Use `record_stop` to end the take. While an Offline print is running, stop cancels it as the Stop button does: the print keeps what it wrote and its report reads Cancelled.
 
 ### `get_state`
 
-Return transport, reel, selection, tempo, marker, and current-track state.
-`content_extent_seconds` is the informational end of known content or explicit
-timeline anchors. It is not a transport limit and may be less than `position`.
+Return whether TayPE is playing, recording or printing, with the position,
+record modes, loop, selected cut's zero point, latency compensation, and SSL 360
+information. Use `status` for the reel, tempo, time signature and markers, and
+`get_view_state` for the selection.
+
+`content_extent_seconds` is where known content or explicit timeline anchors
+end. It is not a transport limit and may be less than `position`.
 `unbounded_timeline` is always true. `duration` is a compatibility alias of
 `content_extent_seconds`. Tape Length affects only the mixer reel graphic.
 
 ### `print_mix`
 
-Render the current mix to an audio file. The call with `enabled: false` that
-stops the print answers once the print's files are closed and playback has
-stopped. It reports a print that failed as an error, including one stopped
-before any audio reached its file, which is deleted. Otherwise it returns
+Render the current mix to an audio file. Call it with `enabled: false` to stop
+the print. That call answers once the print's files are closed and playback has
+stopped. A failed print is reported as an error. So is one stopped before any
+audio reached its file, and that file is deleted. Otherwise the call returns
 `stopped_plugins_passed_through`: one `{track, plugin}` entry for each plug-in
 stopped until reload whose input the print passed through in its place, or an
 empty list. By then the print's report is saved beside its file, as for a print
-from the menu, even when the print failed, and Finder shows what it wrote, but
-no window opens in TayPE. If the report could not be saved, the answer's
+from the menu, even when the print failed. Finder shows what it wrote, but no
+window opens in TayPE. If the report could not be saved, the answer's
 `warning` says so. If you quit TayPE during an MCP print, the print ends as
 cancelled, and its report says so.
 
-A start that cannot begin is answered as an error, in English, saying why: the
+If the print cannot start, the answer is an error, in English, saying why: the
 print folder could not be created, Playback could not start, or the print pass
 could not start. Nothing is printed, and the Session Log gives the reason.
 
@@ -47,29 +51,42 @@ Set or clear the selected cut's zero point.
 
 ### `set_transport`
 
-Set tempo, loop, count-in, ruler, or related transport settings.
+Set the tempo, time signature, or loop. Stop the transport first. For the count-in, use `set_metronome`. For the ruler, use `set_ruler_mode`.
+
+Optional parameters:
+
+| Param | Description |
+|---|---|
+| `tempo` | Tempo in BPM. With varispeed on, this changes the playback speed and leaves the cut's own tempo as it is |
+| `numerator` / `denominator` | Time signature |
+| `loop_enabled` | Whether the loop is on |
+| `loop_start_seconds` / `loop_end_seconds` | Loop range in seconds. It must be at least 0.5 seconds long |
 
 ### `set_metronome`
 
-Enable, disable, or configure metronome behaviour.
+Turn the metronome on or off, or set the count-in.
+
+Optional parameters. Send at least one:
+
+| Param | Description |
+|---|---|
+| `enabled` | Whether the metronome is on |
+| `pre_roll_bars` | Count-in length in bars: `0`, `1`, `2` or `4` |
 
 ## Varispeed
 
 ### `set_varispeed`
 
-Set the transport-level varispeed multiplier. Valid range is `0.5` to `2.0`. Pitch is preserved. Recording is allowed under varispeed, but changing varispeed is blocked while a take is running.
+Set the playback speed, or turn varispeed on or off. Pitch is preserved. Recording is allowed under varispeed, but changing varispeed is blocked while a take is running.
 
-Required parameters:
+Optional parameters. Send at least one:
 
 | Param | Description |
 |---|---|
-| `multiplier` | Playback speed multiplier |
+| `multiplier` | Playback speed multiplier, `0.5` to `2.0` |
+| `enabled` | Whether varispeed is on. `false` plays at normal speed but keeps the chosen multiplier |
 
-Example:
-
-```json
-{ "multiplier": 0.75 }
-```
+If you send only `multiplier`, `1.0` turns varispeed off and any other value turns it on.
 
 ### `get_varispeed`
 
@@ -80,23 +97,13 @@ Return the current multiplier and effective tempo.
 Deadline-miss totals reset on each new Play, including resume from Pause, and
 remain available after Stop. Startup misses are included in both the DSP monitor
 and `get_performance`; pressing Play again while already playing does not reset
-them. Plug-in processing peaks use the same reporting window.
-
-The separate process-spike forensic probe is test-only and disabled by default.
-Opening the DSP monitor or enabling ordinary detailed telemetry does not enable it;
-normal DSP timing and deadline-miss reporting remain available.
+them. Plug-in processing peaks cover the same period.
 
 ### `get_performance`
 
-Return audio-engine performance metrics such as DSP load, render timing,
-overrun state, latency, active track/plugin counts, and optional per-track
-rows. Effective latency includes active post-master Listen Bus latency on every
-audible route. Raw session-PDC values remain separate, and a synthetic Listen
-Bus row exposes its own plug-in and DSP attribution. While active, that row is
-the terminal output stage at `depth: 0`; Master and its descendants shift down
-one level instead of presenting Listen Bus as a child of Master. A track whose
-`output_id` is `"off"`, or names an archived bus, feeds nothing: its row and the
-rows of tracks routed into it follow Master's tree, never under Master.
+Return performance figures: DSP load, render timing, missed deadlines, latency,
+track and plug-in counts, and optional per-track rows. When the Listen Bus is
+on, its latency is included and it has its own row.
 
 Optional parameters:
 

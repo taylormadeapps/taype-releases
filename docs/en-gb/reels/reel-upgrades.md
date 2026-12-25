@@ -1,18 +1,25 @@
 # Reel Upgrades
 
-TayPE can upgrade older reels when the saved schema changes.
+TayPE can upgrade older reels when the reel format changes.
 
 ## Before Upgrade
 
-TayPE creates a safety checkpoint before migrating a reel. If the migration fails, TayPE rolls back rather than leaving the reel half-converted.
+TayPE creates a safety checkpoint before upgrading a reel. If the upgrade fails, TayPE rolls back rather than leaving the reel half-converted.
 
 ## Opening Newer Reels
+
+Older TayPE builds refuse reels that need a newer app version, rather than silently stripping data. The **Reel needs newer Taype** message tells you the minimum version needed.
+
+If the reel has a checkpoint your version can open, you can choose:
+
+* **Open Last Compatible Checkpoint** to open that checkpoint on a new branch of the reel's history. The newer work stays in history. After you update TayPE, the reel still opens at the older point, so restore the newer work from the reel's history in the reel browser.
+* **Cancel** to leave the reel as it is.
+
+If there is no compatible checkpoint, update TayPE to the version shown to open the reel.
 
 If the checkpoint recorded during the upgrade is missing, TayPE looks for
 the most recent compatible checkpoint it can still open. The warning still
 shows which app version you need to open the newer state.
-
-Older TayPE builds refuse reels that require a newer app version. The message tells you the minimum version needed instead of silently stripping data.
 
 ## Mono EQ in reel format 1.18
 
@@ -31,18 +38,12 @@ gains beyond ±9 dB hit the limit. The session log lists the affected tracks
 and which settings reached the limit. Your pre-upgrade checkpoint keeps
 the original settings.
 
-## MIDI renders in reel format 2.0
-
-When you upgrade a reel from format 1.18, TayPE keeps your EQ settings
-and automation unchanged. For each MIDI clip with a render track, TayPE
-treats the existing audio as up to date. The upgrade leaves the audio
-itself alone.
-
-If you later change the MIDI or the instrument, an indicator on the clip
-shows that the audio is out of date. Use it to render the clip again.
-If you had already changed the instrument before upgrading, listen back
-and re-render any clip that needs it.
-
 ## After Upgrade
 
-Once a reel has been upgraded, keep using a TayPE version that understands that reel. If you need to share with someone on an older version, pack a copy before upgrading.
+Once you have upgraded a reel, keep using a TayPE version that can open it.
+
+If you need to share the reel with someone on an older version, make a copy before you upgrade:
+
+1. Choose **Cancel** when TayPE asks to upgrade the reel.
+2. Copy the reel in Finder, or open it in the older TayPE version and pack it there.
+3. Open the original reel again and choose **Upgrade to Current Format**.

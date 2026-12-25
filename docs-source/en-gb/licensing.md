@@ -4,9 +4,12 @@ TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of 
 
 ## Licence tiers
 
-These are the standard prices. [Check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
-in EUR or USD. Prices include tax. Your billing country determines the
-final price at checkout.
+Choose **Buy Now** on the homepage or **Buy** in the product menu to
+[check your local price](https://taype.ruminantaudioworks.com/product/#pricing)
+in EUR or USD. The standard prices below include tax. Your billing country determines the
+final price at checkout. If you see a banner above the currency selector,
+the prices already include the saving. You can close the banner without
+changing the price.
 
 - **Personal — €75:** non-commercial use, including non-monetised publishing.
 - **Commercial — €150:** commercial publishing, monetised releases (including your own music), paid client work, work-for-hire, paid production services, and use on behalf of studios, businesses, labels and organisations.
@@ -14,6 +17,17 @@ final price at checkout.
 Both tiers include the full application with identical functionality and updates for the current major version (Era) and the next. The difference is the permitted use. If your use becomes commercial, obtain a Commercial licence before continuing that use. Both tiers also include unrestricted use of TayPE's stock plug-ins in other DAWs.
 
 Use TayPE alongside your existing DAW, or make the whole record here. See the [licence agreement](https://taype.ruminantaudioworks.com/terms/) for the full terms.
+
+## Activating your licence
+
+1. Copy the full licence key from your purchase email, including **TAYPE1-** at the start.
+2. In TayPE, choose **TayPE > License Now**.
+3. Click **Already have a licence?**
+4. Paste the key under **Enter License Key**, then click **Activate**.
+
+The window closes when TayPE accepts the key, and a **Licensed** window opens to show your licence tier. To see it again, choose **TayPE > License**.
+
+If TayPE says the key is invalid, copy the whole key again and retry. If it says it couldn't save your licence, open **Tools > Session Log** for details.
 
 ## Upgrading from Personal to Commercial
 
@@ -38,10 +52,10 @@ If you really want to use TayPE but can’t afford our prices, or you’d like t
 
 ## Trustware Demo
 
-TayPE stays fully functional after 30 days. You can still open, edit and save your sessions, and export your mixes. During the 30-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 30 days, the reminder shown when you launch TayPE or open another reel has a ten-second dismissal countdown.
+TayPE stays fully functional after 30 days. You can still open, edit and save your sessions, and export your mixes. During the 30-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 30 days, the reminder shown when you launch TayPE or open another reel counts down ten seconds before you can close it.
 
 Stock plug-ins in other DAWs share TayPE's 30-day evaluation. After it ends, their editors display a dismissible **Buy TayPE** banner when opened. The controls remain usable.
 
 ## Agreement
 
-A licence supports continued development, maintenance, signing, distribution, and support. Keep your licence email somewhere safe; TayPE can recover existing licences through the support path when needed.
+Your licence helps pay for continued development, maintenance, signing, distribution, and support. Keep your licence email somewhere safe. If you lose it, support can recover your existing licence.

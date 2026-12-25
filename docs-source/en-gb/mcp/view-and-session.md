@@ -4,7 +4,7 @@
 
 ### `get_view_state`
 
-Return current view, selected track, focus, archive view, spill, E-Zoom, ruler mode, Razor Mode, mixer width, and related UI state.
+Return current view, selected track, focus, archive view, spill, E-Zoom, ruler mode, mixer width, and related UI state.
 
 ### `set_view_state`
 
@@ -14,29 +14,32 @@ Change view-related state in one call.
 
 Enable or disable Automation View and optionally choose the displayed parameter.
 
-Required parameters:
+Optional parameters:
 
 | Param | Description |
 |---|---|
-| `enabled` | Whether Automation View is shown |
+| `enabled` | Whether Automation View is shown. Leaving it out turns Automation View off, so send `true` when you change `display` |
+| `display` | `volume`, `pan`, or `width` |
+
+### `set_focus`
+
+Turn Focus on or off. Focus shows the tracks with clips at the playhead, or in the loop when the loop is on, with the buses they play into. It also shows armed and monitored tracks. With `tags`, it shows the tracks that have those tags instead.
 
 Optional parameters:
 
 | Param | Description |
 |---|---|
-| `display` | `volume`, `pan`, or `width` |
-
-### `set_focus`
-
-Focus the working view on a track or context.
+| `enabled` | Whether Focus is on. Leaving it out turns Focus off |
+| `tags` | List of tags to show |
+| `filter_mode` | `or` shows tracks with any of the tags. `and` shows only tracks with all of them |
 
 ### `set_archive_view`
 
-Show or hide archived tracks.
+Turn Archive View on or off with `enabled`. When it is on, only the archived tracks and the Master are shown. When it is off, archived tracks are hidden. Leaving out `enabled` turns it off.
 
 ### `set_spill`
 
-Show a narrowed working set.
+Narrow the view to the selected bus plus the tracks that output or send to it. While Spill is on, selecting another bus or the master spills that one instead. Selecting a track that is not a bus keeps the last spilled bus.
 
 ### `set_e_zoom`
 
@@ -48,11 +51,11 @@ Switch ruler display.
 
 ### `select_track`
 
-Select a track by ID.
+Select a track by ID. While Spill is on, selecting a bus or the master spills that one instead.
 
 ### `select_clip`
 
-Select a clip by ID. The owning track becomes selected too.
+Select a clip by ID. Its track is selected too.
 
 ### `tab_to_transient`
 
@@ -74,15 +77,14 @@ Mixer targets report native control ranges; plug-in targets use normalised
 0..1 values. Pass `include_unavailable: true` to include registered mixer
 controls that do not exist in the track's current module or mode state.
 
-Every plug-in automation operation requires the insert's live parameter
-catalogue to be ready so the parameter identity can be verified. Calls fail
-while the catalogue is unready; they never read or mutate reel state using an
-unverified parameter ID.
+Plug-in automation calls need the insert's live parameter catalogue to be
+ready, so that the parameter ID can be verified. Until it is, they fail without
+reading or changing the reel.
 
 ### `get_automation_points`
 
 Get automation points for one structured target in the selected cut.
-This read remains available during recording and take finalisation.
+It also works during recording and take finalisation.
 
 ### `set_automation_points`
 
@@ -101,9 +103,9 @@ Switch one target's automation lane on or off for the whole reel. A powered-off 
 
 `set_automation_points`, `clear_automation`, and `set_automation_enabled` are
 all refused while audio or automation recording is active, while recording is
-stopping or finalising, and while a failed finalisation remains retained for
-recovery or discard. They remain available during ordinary playback and may be
-grouped inside an MCP transaction when recording is idle.
+stopping or finalising, and while a take that failed to finalise is waiting to
+be recovered or discarded. They work during ordinary playback, and you can group
+them inside an MCP transaction when nothing is recording.
 
 Automation data tools use:
 
@@ -115,23 +117,18 @@ Automation data tools use:
 A mixer target contains `kind: "mixer"`, `parameter_id`, and `object_id` when
 the control belongs to a send destination or insert instance. A plug-in target
 contains `kind: "plugin"`, `parameter_id`, `plugin_instance_id`, and
-`plugin_uid`. Slot numbers are presentation locations, not automation identity.
+`plugin_uid`. Slot numbers only say where an insert
+sits; they do not identify an automation target.
 
-Mixer point values use native mixer units. Plug-in point values use the
-host-normalised 0..1 domain. In particular, `send.level` accepts and returns
-0..2; higher submitted values clamp to 2.
+Mixer point values use native mixer units. For example, `send.level` accepts
+and returns 0..2; higher values clamp to 2. Plug-in point values use the
+host-normalised 0..1 range.
 
 ## Undo / Redo
 
 ### `undo` / `redo` / `get_undo_state`
 
-Move through undo history and inspect whether undo/redo is available. Like other edits, `undo` and `redo` are refused while `get_reel_info` reports `graph_busy: true`, for example while an unarchived track's plug-ins load, and the error says so: "Another plug-in or reel load is still in progress. Wait for it to finish or cancel it before trying again."
-
-If the audio engine cannot take an `undo` or `redo`, it is not applied: the error starts "The edit was not applied." and says why, and the reel, `canUndo` and `canRedo` stay as they were. Try again once the cause has cleared.
-
-While any `tx_begin` batch is open, yours or another client's, `undo` and `redo` are refused and change nothing: "Undo and redo are not available while an MCP batch is open. Commit or abort the batch first." The batch stays open. `get_undo_state` reports `canUndo` and `canRedo` as `false` while a batch is open, while an edit waits for its plug-ins to load (another client's, or one of yours that has not replied yet), and while TayPE is flattening a comp or bouncing. They can still be refused when it reports `true`: while the transport plays or prints, or while plug-ins load, and the error then says why.
-
-With no batch open, if TayPE is flattening a comp or bouncing, `undo` and `redo` say so: "Flatten Comp Bus is still running. Wait for it to finish, then try again." or "A bounce is still running. Wait for it to finish or cancel it, then try again." A refused `undo` or `redo` is reported in its reply only: TayPE shows no message of its own.
+Move through undo history and inspect whether undo/redo is available. Like other edits, `undo` and `redo` are refused while `get_reel_info` reports `graph_busy: true`, for example while an unarchived track's plug-ins load.
 
 ## Theme
 

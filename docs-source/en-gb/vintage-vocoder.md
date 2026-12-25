@@ -8,7 +8,7 @@ The Windows x86-64 installer provides AAX Native, VST2 and VST3 for compatible
 64-bit Windows hosts.
 
 Vintage Vocoder is free for personal and commercial use. It does not require a
-TayPE purchase or licence and has no trial expiry.
+TayPE purchase or licence and has no trial activation or expiry.
 
 Visit the [Vintage Vocoder product page](https://www.ruminantaudioworks.com/vintage-vocoder/)
 for the download, compatibility details and installation guide.
@@ -23,10 +23,10 @@ currency to check the amount on Moonbase before you pay.
 On a phone, choose **On your phone? Email yourself the download links.** on
 either the desktop or MPC product page, then enter your address and choose
 **Send links**. The email includes both versions’ download and setup pages.
-RAW will not store your address or subscribe you to a mailing list. You can request two emails per address per product, followed by a 24-hour cooldown for that product. Vintage Vocoder remains free with no trial activation.
+RAW will not store your address or subscribe you to a mailing list. You can request two emails per address per product, followed by a 24-hour cooldown for that product.
 
-You can also reach it from the Vintage Vocoder button beside Explore TayPE on
-the [Ruminant Audio Works company page](https://www.ruminantaudioworks.com/).
+You can also reach the product page from the Vintage Vocoder button beside
+Explore TayPE on the [Ruminant Audio Works company page](https://www.ruminantaudioworks.com/).
 
 Use **Take a listen** below the interface screenshot to play the 45-second audio
 demo, which fades out over its final second.
@@ -38,7 +38,9 @@ then press Play. **Watch on YouTube** opens the video directly.
 
 The Vintage Vocoder, Harmonculus and Ruminant Audio Works pages share a
 **Community & Support** section with links to the newsletter, Instagram,
-YouTube, Reddit and Discord. Use **Get in Touch** for bugs, questions or
+YouTube, Reddit and Discord. Choose **Newsletter** to open the Ruminant Audio
+Works signup form on the same page. Close it to return to the links.
+Use **Get in Touch** for bugs, questions or
 suggestions. For Vintage Vocoder queries, choose **Vintage Vocoder** in the
 required **Product** dropdown. Website links start at **N/A**. Email is
 optional. Leave it if you would like a reply.
@@ -51,33 +53,31 @@ Unticking a format during an upgrade leaves an existing installation of that
 format in place. AAX installs in
 `/Library/Application Support/Avid/Audio/Plug-Ins/`.
 
-AAX Native is PACE-signed and passed audio and MIDI smoke tests in official
-Pro Tools Intro 2026.4.1 on Apple Silicon. Intel Pro Tools operation has not been
-separately tested. Your Pro Tools version may require a newer macOS than the
-plug-in's macOS 12 minimum. Vintage Vocoder needs no separate iLok licence.
+AAX Native is PACE-signed. Your Pro Tools version may require a newer macOS than
+the plug-in's macOS 12 minimum. Vintage Vocoder needs no separate iLok licence.
 
-The Windows installer offers **AAX (Pro Tools)**, **VST2** and **VST3**,
-independently selectable and initially all selected. Existing installations of
-unselected formats are retained. The Windows AAX is PACE-signed and passed the
-developer's Pro Tools smoke test on a Windows laptop. It requires no separate
-Vintage Vocoder licence or iLok activation.
+The Windows installer offers **AAX (Pro Tools)**, **VST2** and **VST3**. All
+three start selected; untick any you do not need. Unticking a format you
+already have leaves that installation in place. The Windows AAX is PACE-signed
+and needs no separate Vintage Vocoder licence or iLok activation.
 
 Windows destinations:
 
 - AAX: `C:\Program Files\Common Files\Avid\Audio\Plug-Ins\`
-- VST2: `C:\Program Files\Common Files\VST2\` — add this to your host's scan paths.
+- VST2: `C:\Program Files\Common Files\VST2\`. Add this to your host's scan paths.
 - VST3: `C:\Program Files\Common Files\VST3\`
 
-The published Linux downloads remain VST3. Forthcoming Linux packages add
-VST2; those candidates are not the current public downloads. The TayPE
-installer continues to include VST3 and AU. Desktop Linux downloads are not
-MPC plug-ins.
+The Linux downloads are desktop VST3s, not MPC plug-ins.
 
 ## Get a sound
 
-1. Quit your DAW. On macOS or Windows, run the installer. The Windows installer
-   requires administrator approval; select the formats you need from its
-   Components page. It installs to the system-wide folders listed above.
+TayPE already includes Vintage Vocoder FX, so there is nothing to install. Add
+it from the insert picker and start at step 2.
+
+1. For another DAW, quit the DAW first. On macOS or Windows, run the installer.
+   The Windows installer requires administrator approval; select the formats you
+   need from its Components page. It installs to the system-wide folders listed
+   above.
    On Linux, extract the archive
    matching your system and copy the complete **Vintage Vocoder FX.vst3** bundle
    into `~/.vst3/`. Reopen your DAW and rescan plug-ins if needed; the Linux host
@@ -119,12 +119,12 @@ the plug-in together. MIDI mode does not use the sidechain.
 | MOD R | Right input is the modulator; left input is the carrier. |
 
 If MIDI mode is silent, check that both audio and MIDI reach the effect. If EXT
-is silent, check the sidechain carrier as well as the main audio. There is no
-automatic internal carrier fallback in EXT.
+is silent, check the sidechain carrier as well as the main audio. EXT does not
+fall back to the internal carrier.
 
 The **PRESETS** button offers 30 factory sounds. **SAVE AS** saves your own
-named presets. Turn on the **?** button beside the Sonicism badge and hover over
-a control for an explanation and mouse actions.
+named presets. Hover over a control for an explanation and mouse actions. The
+**?** button beside the Sonicism badge turns this help off and on.
 
 Click the title or Sonicism badge to open **About**. It includes the original
 story and credits, the Ruminant Audio Works
@@ -137,11 +137,6 @@ The [GitHub release](https://github.com/taylormadeapps/taype-releases/releases/t
 provides both Linux archives, SHA-256 checksums, detached OpenPGP signatures and
 the Sonicism public key. Follow its verification instructions before installing.
 The extracted archive includes file checksums and installation instructions.
-
-Both Linux builds passed the standalone DSP/MIDI and processor checks, including
-180 factory renders each and loading/rendering/recalling the real VST3 bundles.
-The x86-64 checks ran under Docker emulation; third-party Linux DAW integration
-and physical audio-device operation were not verified by those checks.
 
 ## Windows download verification
 

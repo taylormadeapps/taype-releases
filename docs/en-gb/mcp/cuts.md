@@ -8,28 +8,35 @@ Return the full project model for the current reel, including the selected cut, 
 
 ### `list_cuts`
 
-List cuts in the current reel.
+List the names of the cuts in the current reel, and which one is selected.
 
 ### `select_cut`
 
-Select a cut by ID.
+Select a cut by `name`. Stop the transport first.
 
 ### `add_cut`
 
-Create a new cut.
+Create a new cut. Stop the transport first.
 
 ### `duplicate_cut`
 
-Duplicate an existing cut. Referenced-Cut marker ranges keep their span but
-become No Cut ranges in the non-Main duplicate.
+Duplicate the selected cut. Stop the transport first. Referenced-Cut marker
+ranges keep their span but become No Cut ranges in the non-Main duplicate.
 
 ### `rename_cut`
 
-Rename a cut.
+Rename a cut. Stop the transport first. The Main cut cannot be renamed.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `name` | Current cut name |
+| `new_name` | New name. No other cut may already use it |
 
 ### `delete_cut`
 
-Delete a cut when the edit is allowed.
+Delete a cut by `name`. Stop the transport and open a transaction with `tx_begin` first. The Main cut cannot be deleted.
 
 ## Markers
 
@@ -49,7 +56,7 @@ Optional parameters:
 
 ### `set_marker`
 
-Update a marker's position, name, colour, Cut-local No Cut range, or Main Cut Cut assignment. This is allowed during playback but not while recording.
+Update a marker's position, name, colour or No Cut range, or its Cut assignment on Main. This is allowed during playback but not while recording.
 
 Required parameters:
 

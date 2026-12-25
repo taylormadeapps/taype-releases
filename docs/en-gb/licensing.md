@@ -18,6 +18,17 @@ Both tiers include the full application with identical functionality and updates
 
 Use TayPE alongside your existing DAW, or make the whole record here. See the [licence agreement](https://taype.ruminantaudioworks.com/terms/) for the full terms.
 
+## Activating your licence
+
+1. Copy the full licence key from your purchase email, including **TAYPE1-** at the start.
+2. In TayPE, choose **TayPE > License Now**.
+3. Click **Already have a licence?**
+4. Paste the key under **Enter License Key**, then click **Activate**.
+
+The window closes when TayPE accepts the key, and a **Licensed** window opens to show your licence tier. To see it again, choose **TayPE > License**.
+
+If TayPE says the key is invalid, copy the whole key again and retry. If it says it couldn't save your licence, open **Tools > Session Log** for details.
+
 ## Upgrading from Personal to Commercial
 
 **Bought Personal through Moonbase?** Choose **Upgrade to Commercial** on the
@@ -41,10 +52,10 @@ If you really want to use TayPE but can’t afford our prices, or you’d like t
 
 ## Trustware Demo
 
-TayPE stays fully functional after 30 days. You can still open, edit and save your sessions, and export your mixes. During the 30-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 30 days, the reminder shown when you launch TayPE or open another reel has a ten-second dismissal countdown.
+TayPE stays fully functional after 30 days. You can still open, edit and save your sessions, and export your mixes. During the 30-day evaluation, the licensing window shows how many days are left and can be closed immediately. After 30 days, the reminder shown when you launch TayPE or open another reel counts down ten seconds before you can close it.
 
 Stock plug-ins in other DAWs share TayPE's 30-day evaluation. After it ends, their editors display a dismissible **Buy TayPE** banner when opened. The controls remain usable.
 
 ## Agreement
 
-A licence supports continued development, maintenance, signing, distribution, and support. Keep your licence email somewhere safe; TayPE can recover existing licences through the support path when needed.
+Your licence helps pay for continued development, maintenance, signing, distribution, and support. Keep your licence email somewhere safe. If you lose it, support can recover your existing licence.

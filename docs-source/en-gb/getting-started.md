@@ -10,27 +10,52 @@ The email takes you to the macOS download and explains the trustware evaluation.
 No card or email signup is required to try TayPE.
 RAW will not store your address or subscribe you to a mailing list. You can request two emails per address per product, followed by a 24-hour cooldown for that product. The email option appears only in the mobile layout.
 
-TayPE opens into a working reel with a timeline, a transport, a selected track, and a channel strip. The aim is simple: get audio or MIDI onto tracks, shape it, and keep committing useful takes.
+TayPE opens into a working reel with a timeline, a transport, a selected track, and a channel strip. Get audio or MIDI onto tracks, shape it, and keep committing useful takes.
 
-During launch, the splash screen stays in front of TayPE while startup finishes, shows the current build label in full (for example, `v1.2.0 · beta 1`), and leaves the front when you switch to another app.
+The splash screen stays in front of TayPE until startup finishes, unless you switch to another app. It shows the full build label (for example, `v1.2.0 · beta 1`).
 
 When TayPE finds new or changed plug-ins, the splash screen scans them first, with a progress bar and the name of the plug-in it is scanning. A scan has no time limit: some plug-ins, such as those that check an iLok licence, take a while the first time. Once one plug-in has been scanning for 30 seconds, a **Skip Plug-in** button appears beside its name. Skipping it lets the scan carry on; **Tools > Plugin Manager** lists that plug-in as **Needs Attention**, and you can still insert it. Its first load finishes the job: its slot and the Plugin Manager then show its real name, and the Plugin Manager lists it as **Validated**.
 
 On the Welcome card, choose **Let's Roll** or click the close icon at the top
 left to continue with the current reel.
 
+## Your user folder
+
+TayPE keeps your reels, prints, presets, NAM profiles and other files in its
+user folder, shown as **TayPE User Folder** in **Preferences > General**. If
+TayPE cannot write to that folder when it starts, it uses a Taype folder inside
+your Music folder instead and tells you so. If it could not save that change to
+its settings, the message says so: TayPE tries again when you quit, and if it
+still cannot, it tries your original folder again the next time it starts.
+
+If TayPE cannot write to either folder, it shows **User Folder Unavailable**
+with the folders it tried. Check that the drive is connected and that you can
+write to it, then restart TayPE, or choose another folder with **Change...** in
+**Preferences > General**.
+
+When you choose another folder with **Change...**, TayPE asks what to do with
+your existing files:
+
+- **Move Library** moves them to the new folder. If that folder is on another drive, TayPE copies them and keeps the old folder, with **.moved-** and the date and time added to its name. Check the new library first. Then delete the old folder yourself if you want the space back.
+- **Switch Only** leaves them in the old folder. TayPE uses the new folder from
+  then on.
+
+If the new folder already has files in it, only **Switch Only** is offered.
+Either way, TayPE closes the current reel and needs a restart. Finish any
+recording or print first.
+
 ## Checking for updates
 
-Choose **Check for Updates** on Welcome or in **About TayPE**. If startup
+Choose **Check for Updates** on Welcome or in **About Taype**. If startup
 checks are off, the prompt opens with **Check for updates on startup** selected.
 Clear it to check just this once. **Don’t ask about startup again** then appears
 unchecked. Select it if you want future manual checks to skip this prompt. Click
 **Check for Updates** to run the check and save your choice. The close icon and
 Escape dismiss the prompt without saving your choice.
 
-With startup checks on, **Check for Updates** remains available in About TayPE.
-To restore the Welcome button and the prompt, turn off **Check for updates on
-startup** in **Preferences > General**.
+With startup checks on, **Check for Updates** remains available in
+**About Taype**. To restore the Welcome button and the prompt, turn off **Check
+for updates on startup** in **Preferences > General**.
 
 When TayPE checks for an update, it sends its build and licence tier to the
 update service. The service uses a temporary token derived from the connecting
@@ -44,19 +69,21 @@ TayPE has two main work views:
 - **Timeline**: record, edit, arrange, name tracks, work with clips, markers, and track states.
 - **Mixer**: work across channel strips, inserts, faders, routing, sidechains, sends, and buses.
 
-Use the View controls or shortcuts to move between them. The transport and focused track stay connected as you switch views.
+Use the View controls or shortcuts to move between them. The transport and focused track carry over when you switch.
 
 ## Reels
 
-A reel is TayPE's session format. Use **File > New Reel**, **Open Reel**, or the reel browser to start work. TayPE autosaves; **Save** creates an intentional checkpoint rather than being the only thing standing between you and disaster.
+A reel is TayPE's session format. Use **File > New Reel...**, **File > Open Recent**, or the reel browser to start work. Open the reel browser with **File > Reel Browser...** or **Cmd+R**. Its **Open From File...** button opens a reel from disk.
 
-Use **File > Manage Reel** to rename or duplicate the current reel, save it as a template, reveal it in Finder, or pack it. **Save Checkpoint** is directly in the **File** menu.
+TayPE autosaves when the transport is stopped. The [autosave timer](reels/README.md#autosave) starts with the first unsaved edit and keeps running during playback. **Save** creates an intentional checkpoint you can return to later: choose **File > Save Checkpoint...** or press **Cmd+S**.
+
+Use **File > Manage Reel** to rename or duplicate the current reel, save it as a template, reveal it in Finder, or pack it.
 
 Use [Reels](reels/README.md) for checkpoints, history, pack/unpack, thin reels, and upgrades.
 
 ## Recording
 
-Choose an input on the track header or channel strip, arm the track, then press **Record**. Audio tracks record audio. Instrument tracks can host a VSTi on the first insert slot and record MIDI or rendered instrument output depending on the workflow.
+Choose an input on the track header or channel strip, arm the track, then press **Record**. Audio tracks record audio. Instrument tracks can host a VSTi at the front of the insert rack and record MIDI or rendered instrument output depending on the workflow.
 
 Set up the interface, channel names and default routes in **Preferences →
 Audio**. See [Audio Preferences and I/O Mapping](audio-preferences.md) for
@@ -65,11 +92,13 @@ multi-channel interfaces and missing-device recovery.
 Right-click **Stop** to choose **Record Stop Mode**, which decides what pressing
 Record again or Stop does during a take:
 
-- **Return** commits the pass and returns to the pass start.
-- **Punch** commits the pass and parks at the take end.
-- **Do-Over** commits only long enough to remove the just-recorded pass, then restarts from the pass start.
+| Mode | Press Record again | Press Stop |
+|---|---|---|
+| **Return** | Keeps the take and returns to where it started. | Keeps the take and returns to where it started. |
+| **Punch** | Keeps the take while playback carries on. | Keeps the take and stops at its end. |
+| **Do-Over** | Scraps the take and starts recording again from the same place, with the count-in if you use one. | Keeps the take and stops at its end. |
 
-`Z` is always the escape hatch. It stops transport and gets you out of the current pass safely.
+In the Default key profile, `Z` stops the transport and gets you out of the current pass safely. In the Industry Standard Bruh profile, press **Cmd+.** instead.
 
 Right-click **Record** to choose **Record Mode**:
 
@@ -79,23 +108,31 @@ Right-click **Record** to choose **Record Mode**:
   linear child take when it is not.
 - **Dub** does the same with layered **Don't Comp** takes and adds live lap
   feedback when Loop is enabled.
-- **Sooper-Looper** keeps the loop-required armed-track workflow.
+- **Sooper-Looper** records your armed tracks one after another. It records one
+  loop pass on a track, plays the loop once, then moves to the next armed track.
+  Arm the tracks, set the loop braces and turn Loop on before you press Record.
 
 ## Playback
 
-Use **Space** for Play/Stop and **P** for Play/Pause. Right-click **Play** to make Space pause instead of stop (Play/Stop Mode). Playback-safe edits can happen while the transport is rolling; edits that would risk the take are blocked until you stop. Recording is stricter: TayPE protects the active pass and asks you to finish it before changing the timeline structure.
+Use **Space** for Play/Stop and **P** for Play/Pause. Right-click **Play** to make Space pause instead of stop (Play/Stop Mode). You can edit while the transport is rolling, but edits that would risk the take are blocked until you stop. Recording is stricter: TayPE asks you to finish the pass before you change the timeline structure.
 
 Play uses a very short anti-click ramp at the exact point where transport
-starts. Silence before a later note or drum hit does not move that ramp onto
-the attack, so starting playback shortly before a hit leaves the hit intact.
+starts. If you start in the silence before a note or drum hit, the ramp does not
+move onto the attack, so the hit stays intact.
 
 The ruler can show bars/beats or time. Marker shortcuts jump directly to numbered marker slots, and the marker buttons also move to loop braces even when loop playback is off.
 
 ## Importing Audio
 
-Drag audio onto the timeline or use **File > Import > Import Audio**. Multiple files can be placed together, one per track, and TayPE keeps references inside the reel so the session can reopen cleanly later.
+Drag audio onto the timeline or use **File > Import > Import Audio...**. To add stems as new tracks, drag two or more audio files onto the Master lane or the space below it. TayPE adds one track per file above Master, names it after the file, and lines up the clips at the drop point. Imported audio is copied into the reel.
 
-If imported media needs resampling, TayPE handles it during import or playback so the reel runs at the active sample rate.
+TayPE works at 48 kHz, whatever sample rate your interface uses. If imported audio has a different rate, TayPE converts the copy in the reel to 48 kHz.
+
+If you have a folder of stems, choose **File > Import > Import Stems Folder...**. TayPE uses the audio files directly inside the folder, adds one track per file above Master, and lines up the clips at the playhead.
+
+You can also drag the folder from Finder onto the timeline. The stems go onto new tracks above Master and line up where you drop the folder.
+
+To turn a MIDI file into audio, you need a track with a VSTi or External MIDI Out. Move the playhead to where the part should start, then choose **File > Import > Import MIDI to Audio...**. Pick the track under **MIDI render track:**, click **OK**, then choose the file. TayPE adds the clip at the playhead and renders it through that track. See [Inserts](channel-strip/inserts.md) for setting up instruments and External MIDI Out.
 
 ## Editing
 
@@ -105,11 +142,11 @@ MIDI clips open in the MIDI editor. ARA-only plug-ins open from a clip, not as n
 
 ## The Channel Strip
 
-Every track has a built-in strip: Trim, Preamp, Filters, EQ, Compressor, Inserts, Fader, Pan, Meter, and Output. The docked strip on the left follows the selected track. As in the mixer, its buttons, In/Out and name sit below the fader. The mixer shows many strips at once and has its own width mode.
+Every track has a built-in strip: Trim, Preamp, Filters, EQ, Compressor, Inserts, Fader, Pan, Meter, and Output. The docked strip on the left follows the selected track, with its name, In/Out and buttons at the top. In the mixer, they sit below the fader. The mixer shows many strips at once and has its own width mode.
 
-To keep the master in view as well, press **Cmd+I**, Cmd-click the strip button at the far left of the ruler header, or choose **View > Master Strip**. The master strip docks on the right without selecting the master, and the button gets an orange outline. The two strips work on their own: click the button or press **I** to show or hide the track strip, Cmd-click it or press **Cmd+I** to show or hide the master strip, and keep both open if you like. The master strip stays on the master as you change the selection or open another reel. While it shows, selecting the master leaves the track strip empty, so the master never shows twice.
+To show or hide the docked strip, press **I**, click the strip button at the far left of the ruler header, or choose **View > Channel Strip**.
 
-Use **W** to toggle the focused width context. In the timeline it controls both docked strips. In the mixer or detached mixer it controls the mixer rack. TayPE remembers those width choices separately.
+Press **W** to switch the strip width. In the timeline it controls the docked strip. In the mixer or detached mixer it controls the mixer rack. TayPE remembers the two widths separately.
 
 ## App Scale
 
@@ -117,15 +154,15 @@ Use **View > UI Scale** or **Cmd+Option+- / Cmd+Option+=** to change the global 
 
 ## Popup Help
 
-Use **Help > Popup Help** or the help button in the transport bar to toggle hover help. When enabled, TayPE explains controls after a short hover. Help text shows the shortcut currently assigned in your active keyboard profile, and transport help refreshes when that profile changes. Routing selectors still reveal the full route on hover even when popup help is disabled.
+Use **Help > Popup Help** or the help button in the transport bar to toggle hover help. When enabled, TayPE explains controls after a short hover. Help text shows the shortcuts from your active keyboard profile, and transport help updates when you change it. Routing selectors still reveal the full route on hover even when popup help is disabled.
 
 ## App Language
 
-TayPE ships with translated app language packs. Use the Help menu language selector or the welcome card language picker. Changing language takes effect after restart, and the restart notice appears in the newly selected language.
+TayPE comes with language packs for the app. Choose a language from the Help menu or the welcome card. The change takes effect after you restart, and the restart notice appears in the new language.
 
-The welcome card keeps the startup surface to current actions and live status; it does not show roadmap or coming-soon notices.
+The welcome card shows only current actions and live status, not roadmap or coming-soon notices.
 
-The public GitBook manual is maintained for every shipped GitBook language. Use **Help > Read the Fine Manual** to open the matching docs language, or the Help menu search field on macOS to search the manual in your browser.
+The manual is in English. Use **Help > Read the Fine Manual** to open it in your browser, or the Help menu search field on macOS to search it in your browser.
 
 ## MIDI Monitor
 
@@ -133,32 +170,29 @@ Use the MIDI Monitor when you need to see what TayPE is receiving from controlle
 
 ## Session Log
 
-Use **Tools > Session Log** to inspect current-session diagnostics. Filter by
+Use **Tools > Session Log** to see diagnostics for the current session. Filter by
 severity or text, copy the rows currently shown, or reveal the underlying log
 file in Finder when support asks for it. INFO rows are normal status and
-successful lifecycle events; WARN and higher indicate degraded or failed
-operation. Debug-level detail is off by default; enable **Log debug messages**
-in Audio Preferences only for a measured diagnostic session.
+things that worked; WARN and higher mean something is degraded or has failed. Extra detail is off by default. Turn on **Log debug messages** in
+**Preferences > General** only while you are reproducing a problem.
 
-If TayPE opens an **Audio Engine Offline** dialog, the selected audio device has
-not started delivering the callbacks required to process sound, or an
-established callback path has stopped. Playback, recording and live input
-monitoring remain unavailable instead of running from an inaccurate software
-clock. Your MON settings are left as they are, so monitoring comes back by
-itself when the device does.
+If TayPE opens an **Audio Engine Offline** dialog, the audio interface has not
+started, or has stopped sending or receiving sound. Playback, recording and live
+input monitoring are off until it comes back. Your MON settings are left as they
+are, so monitoring comes back by itself when the device does.
 
 Closing the laptop lid is a common cause. If the same device is still available
 when you open the lid, TayPE tries to resume it without changing your audio
 settings. If the dialog is still showing, open **Preferences** and press
-**Apply Audio Changes** even if you have not changed anything — that reopens
+**Apply Audio Changes** even if you have not changed anything. That reopens
 the current device. **Submit Feedback** sends the failure details for
 investigation.
 
 If a preferred device is unplugged, TayPE keeps running on whatever is still
-available and labels the missing choice as unplugged with that live fallback.
-Channel mapping and master routing stay locked until the preferred device
-returns, or until you choose a device that is actually available — including
-the live fallback itself — and apply it. You do not need to plug the missing
+available. It labels the missing device as unplugged and shows the fallback it
+is using. Channel mapping and master routing stay locked until the preferred
+device returns, or until you choose an available device and apply it. That can
+be the fallback itself. You do not need to plug the missing
 device back in first.
 
 ## Control Surfaces
@@ -171,11 +205,11 @@ To create a custom MCU profile, copy the **Default Transport Template** from Tay
 
 ## Stem Splitter
 
-Stem Splitter uses bundled model support to split a source into musical stems when the feature is available on your Mac. See [Stem Splitter](stem-splitter.md) for model setup, render flow, and failure cases.
+Stem Splitter splits an audio clip into musical stems. It needs a one-time download first: choose **Tools > Stem Splitter Setup**, click **Download Stem Splitter** and accept the model licence. Stem splitting needs a Mac with Apple silicon. See [Stem Splitter](stem-splitter.md) for model setup, render flow, and failure cases.
 
 ## TONE3000
 
-The NAM profile browser can work with local profiles and TONE3000 search/download flows. See [TONE3000 and NAM Profiles](tone3000.md) for profile storage, sign-in, package downloads, and loading profiles into the preamp.
+The NAM profile browser works with your local profiles and can search and download from TONE3000. See [TONE3000 and NAM Profiles](tone3000.md) for profile storage, sign-in, package downloads, and loading profiles into the preamp.
 
 ## Licensing
 

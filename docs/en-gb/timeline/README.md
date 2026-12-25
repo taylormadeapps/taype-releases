@@ -8,23 +8,34 @@ The timeline is where you record, edit, navigate, and arrange the reel.
 
 The top ruler shows time or bars/beats. The tape head marks the current play position. Tracks run vertically down the left, with clips arranged on lanes to the right.
 
-The arranger and transport have no right endpoint. You can seek, scroll, edit, record, or keep playing beyond the last clip; playback continues through silence until you press Stop or Pause. The horizontal scrollbar expands its working canvas as you move further right and is not an end-of-reel marker. The Tape Length selected for Tape Mode clamps only the reel and ribbon graphic, not the timeline or playback.
+The timeline has no fixed end. You can seek, scroll, edit, record, or keep playing beyond the last clip; playback runs on through silence until you press Stop or Pause. The horizontal scrollbar makes more room as you move right, so its end is not the end of the reel. The Tape Length you choose for Tape Mode limits only the reel and ribbon graphic, not the timeline or playback.
 
-The transport position follows that ruler format. Its larger lower line shows the current time or bar and beat. Click the readout to toggle between the single display and a two-line display with the alternate value above it; TayPE remembers that choice globally. Double-click the larger value to type a new position in the format shown, then press Return to seek there. Escape or clicking away cancels the entry.
+The transport position uses the same format as the ruler. Its larger lower line shows the current time or bar and beat. Click the readout to switch between the single display and a two-line display with the other format above it; TayPE remembers that choice globally. Double-click the larger value to type a new position in the format shown, then press Return to seek there. Escape or clicking away cancels the entry.
 
-The selected track drives the docked channel strip on the left, hardware-control focus, and many keyboard operations. TayPE keeps that selection visible when you change view, scale, or strip width.
+The docked channel strip on the left, hardware control focus and many keyboard commands follow the selected track. TayPE keeps that selection visible when you change view, scale, or strip width.
 
 ## Ruler Header Controls
 
-The ruler header includes controls for follow-playhead behaviour, mixer width, track creation, archive view, snap, Razor Mode, and other view tools. Follow keeps the playhead visible during playback without yanking your edit focus while you are making a deliberate selection or drag. With the transport stopped, the timeline never scrolls back to the playhead on its own, whether Follow is on or off. Commands that take you somewhere, such as Return to Zero, Home, End, typing a position or jumping to a marker, still bring that place into view.
+The ruler header is the area above the track headers, to the left of the ruler. It has six buttons, from left to right:
+
+* **Channel Strip**: show or hide the selected track's strip.
+* **Add Track**: add an audio track.
+* **Follow Playhead**: keep the view moving with the playhead.
+* **Automation**: show or hide the automation lanes.
+* **Snap**: turn snap on or off.
+* **Grid**: switch the ruler between time and bars/beats.
+
+The mixer, mixer width, Tape Mode, **Focus**, **Tags**, **Spill** and **Archive** buttons are at the left end of the transport bar, at the bottom of the window.
+
+Follow keeps the playhead visible during playback without yanking your edit focus while you are making a deliberate selection or drag. With the transport stopped, the timeline never scrolls back to the playhead on its own, whether Follow is on or off. Commands that take you somewhere, such as Return to Zero, Home, End, typing a position or jumping to a marker, still bring that place into view.
 
 ## Track States
 
-A track can be current, focused, muted, soloed, record-armed, monitored, archived, or part of a bus/comp group. TayPE uses these states to keep busy reels readable: focus narrows attention, archive hides finished material, and grouped controls let selected tracks move together without flattening their relative balances.
+A track can be current, focused, muted, soloed, record-armed, monitored, archived, or part of a bus/comp group. On a busy reel, Focus narrows the view, Archive hides finished material, and grouped controls move selected tracks together without losing the balance between them.
 
 ## Editing Model
 
-Most edits are non-destructive. Moving, splitting, trimming, fading, archiving, and disabling clips change the reel state without rewriting the original media. Splitting clips adds the current default fade at the new cut edges. Use checkpoints when you want a named recovery point before a bigger move.
+Most edits are non-destructive. Moving, splitting, trimming, fading, archiving, and disabling clips change the reel, not the original media files. Splitting clips adds the current default fade at the new cut edges. Use checkpoints when you want a named recovery point before a bigger move.
 
 Dragging a clip onto the Master row or into the empty space below it creates
 a track immediately above Master and places the clip there. Option-drag
@@ -34,7 +45,7 @@ leaves the clips in place.
 
 ## Exporting Main as AAF
 
-Choose **File → Export → Export AAF** and save the file. TayPE exports the audio edits
+Choose **File → Export → Export AAF...** and save the file. TayPE exports the audio edits
 from Main, even when another Cut is open. It embeds mono and stereo source
 audio in one AAF as 24-bit PCM at 48 kHz, including the available trim handles.
 MIDI-backed audio clips export using their existing WAV renders.
@@ -47,13 +58,32 @@ The log also lists omitted Cut regions and rendered overlaps.
 The clips around a rendered overlap remain editable. A crossfade between a
 mono and stereo clip keeps its original fade shape across the two export tracks.
 
+The AAF includes:
+
+* track names and order;
+* clip names, positions, trims, gain and fades;
+* track volume and its automation;
+* pan and its automation on mono tracks.
+
+The AAF does not include:
+
+* plug-ins, hardware inserts, NAM preamps and summing, or channel-strip
+  processing;
+* sends, or the routing of tracks into buses and outputs;
+* pan on stereo tracks, which the log lists;
+* track Mute and Solo;
+* MIDI notes or instruments;
+* archived tracks or the Master.
+
 ## Importing an AAF into a new reel
 
-Choose **File → Import → Import AAF**, select the AAF and pick a name and location for
+Choose **File → Import → Import AAF...**, select the AAF and pick a name and location for
 the new reel. TayPE imports the audio arrangement into Main and stores the
 embedded mono and stereo sources as 24-bit WAVs at 48 kHz inside the reel.
 TayPE restores clips marked as disabled in the Avid AAF format. You can
 re-enable them on the timeline and play their original audio.
+TayPE also imports track volume and pan, with their automation, where the AAF
+has them. It does not import plug-ins, sends, buses or mixer routing.
 Check **Tools → Session Log** for skipped external media, unsupported tracks
 and any controls rendered into audio.
 
@@ -64,9 +94,9 @@ reel's print folder, and Print Marker Ranges makes one for each range. When
 **Master** is selected too, the master sits at the top of that folder. A
 stem print's `stems` folder holds the stems and their converted copies, and a
 `reports` folder with the print's report, so you can drag the stems out of
-Finder in one go. Each stem's file name still starts with the print folder's
-name, so it says which print it came from, followed by a number, so Finder
-lists the stems in the order they were printed: for example
+Finder in one go. Each stem's file name starts with the print folder's name,
+so you can tell which print it came from. A number follows, so Finder lists
+the stems in the order they were printed: for example
 `My Reel-Stems-v01-01-Bass.wav`, then `My Reel-Stems-v01-02-Keys.wav`. The
 numbers start at 01 in each print folder. Stems printed together are numbered
 in track order; a JD's Law or Seldon's Law print, which prints one stem at a
@@ -83,9 +113,9 @@ is heard, the print doesn't start and TayPE tells you why.
 
 ## The Print Report
 
-Every print saves a report when it ends, whatever ended it: it finished, it
-failed, you cancelled it, or TayPE quit during it. Only a print that could not
-start at all saves none; it shows a message saying why. The report has one
+Every print saves a report when it ends, whether it finished, failed, was
+cancelled or TayPE quit during it. Only a print that could not start at all
+saves none; it shows a message saying why. The report has one
 line for each file you asked for, named as it is in the print folder (for
 example `stems/My Reel-Stems-v01-01-Bass.wav`), saying whether the file is
 complete, and one plain line for each problem on the way. A stem print's report
@@ -116,6 +146,9 @@ The report starts with the print's status:
   print (while Seldon's Law matches its stems too) or during a Live Print
   Marker Ranges or JD's Law print, or TayPE quit during it.
 
+Pressing Stop during a Live Print Mix or Print Loop without JD's Law does not
+cancel it. The print finishes at that point, and TayPE keeps what it has printed.
+
 Every complete WAV is converted to the FLAC, AAC or MP3 copies you asked for,
 even when the print failed or was cancelled, and each copy is listed under its
 WAV. A WAV that was cut short is not converted. If a copy cannot be made, its
@@ -130,7 +163,7 @@ got no audio at all is deleted, and the report lists it as not created; a Live
 print stopped before any audio reached it prints nothing and says the print
 failed. A file of silence that runs its full length is complete: TayPE judges a
 file by its length, never by what is in it. If an MP3, M4A or FLAC copy cannot
-be finished, the unfinished copy is deleted and its WAV stays beside it.
+be finished, the unfinished copy is deleted and the WAV stays.
 
 When a print does not read **Completed**, the **Print Report** window opens
 and shows the report, once any converted copies are made. A Live print that
@@ -144,8 +177,8 @@ cannot be saved, the window says so.
 In the Print Mix, Print Loop, or Print Marker Ranges export window, select
 **Stems**, choose the tracks or buses you want, then enable **JD's Law**. TayPE
 prints each selected stem through its downstream buses and the master, one at
-a time. This includes the downstream mix processing rather than only the
-direct post-fader stem. A selected bus includes its contributing tracks and
+a time, so you get the downstream mix processing and not only the direct
+post-fader stem. A selected bus includes its contributing tracks and
 their sends to shared effects returns. Those returns process only sound from
 that bus's pass, not other tracks feeding the same return. A track that keys a
 plug-in's sidechain still keys it when the track is not in the stem, is muted,
@@ -162,9 +195,9 @@ that were already hidden with Option+P remain hidden.
 
 Muted targets remain muted. If **Master** is also selected, TayPE prints the
 ordinary full mix once and then prints the wet stems. Live mode plays every
-pass in real time; Offline mode performs the same sequence without sending it
-to the speakers. Any solo state that existed before printing is restored when
-the operation finishes or is cancelled. If a JD's Law print fails, is
+pass in real time; Offline mode runs the same passes without sending them to
+the speakers. When the print finishes or is cancelled, TayPE puts your solos
+back as they were before it started. If a JD's Law print fails, is
 cancelled, is stopped, or TayPE quits during it, the files its passes already
 wrote stay in its print folder.
 In Live mode each pass starts only once the previous pass has fully stopped.
@@ -173,7 +206,8 @@ cannot be opened, or JD's Law cannot isolate its stem, TayPE names it and the
 reason in the Print Report and carries on with the next one. With Print Marker
 Ranges, a range whose folder cannot be made is named and skipped, and the
 other ranges still print. Because a pass was not printed, the print reads
-**Failed**. Pressing Stop during a Live JD's Law print keeps the pass you
+**Failed**. A failed Live print shows a message instead of the Print Report
+window, so open the saved report to see the names. Pressing Stop during a Live JD's Law print keeps the pass you
 stopped and ends the print as **Cancelled**.
 If an Offline pass finishes but TayPE cannot return to realtime processing
 afterwards, it keeps the completed files, converts them, and stops the
@@ -189,7 +223,7 @@ the stems keep the master's sound and, played together with The Mule, add back
 up to the master.
 
 In the Print Mix, Print Loop or Print Marker Ranges export window, choose
-**Offline** and **Stems**, then enable **Seldon's Law**. It starts off each
+**Offline** and **Stems**, then enable **Seldon's Law**. It is off each
 time the window opens and turns off if you switch to **Live**. You can use
 JD's Law or Seldon's Law, not both: enabling one turns the other off.
 
@@ -241,12 +275,20 @@ yourself, and the print reads **Completed with issues**. The Print Report also
 says when the stems and The Mule do not add back up to the master within the
 -100 dBFS target.
 
+## Print tails
+
+**Print tails** in the export window is on by default. TayPE remembers the choice globally, even if you cancel. It applies to Print Mix, Print Loop and Print Marker Ranges, in Live and Offline mode, including master files, stems and JD’s Law.
+
+When it is on, TayPE keeps printing past the end point until the sound fades below -80 dB, for up to 30 seconds. This keeps the end of a reverb or delay. The end point is the right brace for Loop and the range end for Marker Ranges. For Mix it is one second after the last clip that is heard, or the right loop brace if you have set one later than that.
+
+Turn it off for an exact end with no added fade or tail: Mix stops at the last clip end, excluding archived tracks and tracks muted for the whole print (a muted track whose mute automation unmutes it counts); Loop stops at the right brace; Marker Ranges stop at each range end. Mix adds no extra second or extension to a later loop brace.
+
 ## Offline plugin oversampling
 
 Select **Offline** in the Print Mix, Print Loop or Print Marker Ranges export
-window to show **use 4x plugin oversampling**. This optional setting processes
-each uninterrupted audio-effect plugin section at 192 kHz, then returns its
-audio to TayPE’s 48 kHz engine. It also applies to offline stems and JD’s Law
+window to show **use 4x plugin oversampling**. With it on, TayPE processes each
+uninterrupted section of audio-effect plugins at 192 kHz, then returns the
+audio to its 48 kHz engine. It also applies to offline stems and JD’s Law
 passes. MIDI-capable audio effects are included; instruments, hardware handling
 and ToTaype’s built-in processing remain unchanged. The output file’s sample
 rate does not change.
@@ -254,17 +296,16 @@ rate does not change.
 TayPE remembers this choice globally, including when you cancel the dialog.
 The checkbox is hidden in Live mode. It has no effect on realtime prints,
 playback or tracking. Oversampling can reduce aliasing from nonlinear plugins;
-its extra processing cost applies only while printing offline.
+it uses the extra processing only while printing offline.
 
 ## Plugin oversampling for bounce
 
-**Preferences → General → use 4x plugin oversampling for bounce** enables
-192 kHz processing around each uninterrupted audio-effect plugin section
-during **Bounce Clips to Stem** and **Bounce Tracks to Stem**. It uses the
+**Preferences → General → use 4x plugin oversampling for bounce** processes
+each uninterrupted section of audio-effect plugins at 192 kHz during **Bounce Clips to Stem** and **Bounce Tracks to Stem**. It uses the
 same 4x plugin oversampling as offline Print; the bounced file stays at 48 kHz.
 
 The choice is saved globally, separately from the Print dialog setting, and
-defaults to off. It does not affect synth rendering, comp flatten, Bounce
+is off by default. It does not affect synth rendering, comp flatten, Bounce
 External, playback or tracking.
 
 ## When a Live print cannot start
@@ -284,8 +325,8 @@ From an Offline print's first pass until it ends, including while Seldon's Law
 matches the stems, TayPE doesn't play or record. If you press Play or Record,
 on the transport, with the keyboard or over MCP, the transport says so and the
 print carries on. Press Stop to cancel the print. While a pass is printing,
-the transport shows it playing, so Space, which plays and stops, stops it and
-cancels the print as Stop does. Only a Live print plays.
+the transport shows it playing, so pressing Space stops it and cancels the
+print, as Stop does. Only a Live print plays.
 
 ## When an Offline print cannot write a file
 
@@ -337,7 +378,7 @@ in the chosen tracks is heard, so there is nothing to bounce."
 
 ## Plug-ins and NAM that fall behind in prints
 
-An Offline print keeps playing when a plug-in or NAM falls behind. If a plug-in
+An Offline print keeps going when a plug-in or NAM falls behind. If a plug-in
 does not finish a stretch of audio in time, that stretch is printed with the
 plug-in's input in its place. If a plug-in stops responding, TayPE waits 30
 seconds, then prints the rest without it and without the plug-ins that share
@@ -372,9 +413,3 @@ and bounce as usual.
 * [Automation](automation.md): show, edit, and capture volume, pan, or width moves.
 * [Varispeed](varispeed.md): rehearse or record at a different playback speed while preserving pitch.
 * [Video Reference](video-reference.md): keep one picture reference in sync with the reel for scoring work.
-
-## Print tails
-
-**Print tails** in the export window defaults to on. TayPE remembers the choice globally, even if you cancel. It applies to Print Mix, Print Loop and Print Marker Ranges, in Live and Offline mode, including master files, stems and JD’s Law.
-
-Turn it off for an exact end with no added fade or tail: Mix stops at the last clip end, excluding archived tracks and tracks muted for the whole print (a muted track whose mute automation unmutes it counts); Loop stops at the right brace; Marker Ranges stop at each range end. Mix adds no extra second or extension to a later loop brace. Turning it on preserves the existing tail behaviour.

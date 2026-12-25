@@ -16,7 +16,7 @@ List available Core MIDI output destinations for the MIDI Out insert, and in
 
 ### `add_insert`
 
-Load a plugin into an insert slot.
+Load a plugin into an insert slot. Stop the transport first.
 
 Important parameters:
 
@@ -45,7 +45,7 @@ into a slot whose plug-in is still loading.
 
 ### `remove_insert`
 
-Unload an insert slot.
+Unload an insert slot. Stop the transport first.
 
 ### `bypass_insert`
 
@@ -89,14 +89,16 @@ Optional parameters:
 | `instrument_trim_db` | Trim in dB, -144 to +12. Instruments |
 | `midi_from` | `previous_plugin` or `track_input`. Instruments |
 
-Example: `{ "track_id": "...", "slot": 1, "instrument_trim_db": -6.0, "midi_from": "track_input" }`
-
 ### `disable_insert` / `enable_insert`
 
-Disable removes an insert from processing and PDC while keeping its hosted
-instance, editor, assignment, and runtime state resident. Enable reuses that
-instance. Both operations are available during playback; recording and print
-capture remain protected.
+Disable takes an insert out of the signal path and out of latency
+compensation. The insert stays in its slot and keeps its settings.
+
+By default TayPE also unloads the disabled plug-in, and enable loads it again
+with its settings. If **Keep disabled plug-ins hot** is on in the Performance
+Monitor, a disabled plug-in stays loaded and enable brings it straight back.
+
+Both work during playback. Both are refused while recording or printing.
 
 ### `get_insert_info`
 
@@ -154,7 +156,20 @@ processed yet is not saved and does not survive a restart.
 
 ### `list_insert_presets` / `load_insert_preset`
 
-List and load presets for the insert.
+List and load presets for the insert. `load_insert_preset` needs stopped transport.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `track_id` | Target track |
+| `preset_name` | Preset to load, as `list_insert_presets` names it. `load_insert_preset` only |
+
+Optional parameters:
+
+| Param | Description |
+|---|---|
+| `slot` | Insert slot index, 0-7 |
 
 ### `open_insert_editor` / `close_insert_editor`
 
@@ -166,9 +181,10 @@ fails with `plugin_stopped_until_reload`.
 
 ### `restart_sandbox`
 
-Restart the plugin sandbox. Always rebuilds the full assigned plugin set on a
-new helper, including disabled assigned plugins. A connected helper is not a
-shortcut that skips reload.
+Restart the plugin sandbox. Stop the transport first. TayPE always starts a new
+helper and reloads the plugins that were loaded, even if the old helper was
+still running. A disabled plugin that TayPE had unloaded stays unloaded until
+you enable it.
 
 Returns `result`: `complete`, `complete_with_exclusions`, `failed`, or
 `refused`. `success` is true only for `complete`.
@@ -203,6 +219,9 @@ protection for a MIDI Out insert.
 Requires stopped transport and no pending MIDI clip render. A refused edit
 leaves the saved route unchanged.
 
+Send the destination and `channel` with every call. The destination is either
+`device_id`, or `plugin_track_id` and `plugin_slot` when the insert plays a plug-in.
+
 Required parameters:
 
 | Param | Description |
@@ -214,9 +233,9 @@ Optional parameters:
 | Param | Description |
 |---|---|
 | `slot` | Insert slot index |
-| `device_id` | Core MIDI output destination |
-| `channel` | MIDI channel, or `0` to keep source channels |
-| `advance_ms` | Early-send timing compensation |
+| `device_id` | Core MIDI output destination; omission clears it |
+| `channel` | MIDI channel, or `0` to keep source channels; omission sets `0` |
+| `advance_ms` | Early-send timing compensation; omission retains it |
 | `audio_input_route_id` | Audio Return route; empty clears to None, omission retains it |
 | `feedback_protection` | `off`, `playing_synth`, or `playing_controller`; omission retains it |
 | `plugin_track_id` | Instead of a device: the track of an audio-effect plug-in with a MIDI input, on another track |
@@ -229,8 +248,26 @@ alongside it. The result reports `plugin_destination_track_id`,
 `plugin_destination_state` (`none`, `available`, `disabled`, `archived` or
 `unavailable`).
 
+## Listen Bus
+
+### `set_listen_bus_enabled`
+
+Turn the Listen Bus on or off.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `enabled` | `true` for on, `false` for off |
+
+### `get_listen_bus`
+
+Return whether the Listen Bus is on, its output, its latency, and the plug-in in each slot.
+
+The Listen Bus is not a track. To add, inspect, bypass or remove its plug-ins, use the insert tools with `track_id` set to `__taype_listen_bus`.
+
 ## Sidechains
 
-Sidechain-capable plugins can receive eligible source taps. Use insert info and `set_insert_sidechain` to inspect and set sidechain state. TayPE validates sidechain choices so a plugin cannot be fed by an invalid or unsafe source.
+For a plugin that supports sidechaining, use `get_insert_info` to read its sidechain and `set_insert_sidechain` to change it. TayPE checks the source, so a plugin cannot be fed by an invalid or unsafe one.
 
 `sidechain_available` is `false` when a chosen source does not reach the plugin, and `sidechain_unavailable_reason` says why: the plug-in refused its sidechain input, the sidechain could not be connected, the plug-in is not loaded, or it has no sidechain input. The choice stays saved, and the plugin window's **Sidechain** selector shows the same reason.

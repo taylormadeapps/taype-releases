@@ -1,12 +1,18 @@
 # Clips
 
+### `import_stems_folder`
+
+Pass an absolute folder `path` to import its audio files as new tracks above
+Master. TayPE names each track after the file and starts all clips at the
+playhead, or at `time` in seconds if you supply it. The result gives the
+new track and clip IDs and reports any files it could not read. Stop the
+transport first. One Undo removes the batch.
+
 ### `add_clip`
 
 Place an audio file on a track. For MIDI, use `create_midi_clip` or `import_midi_file`.
 
-For all three tools: if the engine refuses the new clip, it is not added and the error says why. Inside a `tx_begin` batch the whole batch is rolled back and closed, so there is nothing left to `tx_abort`.
-
-If the reel holds plug-ins that have not loaded yet, for example after an unarchive in TayPE that the audio engine could not take, `add_clip` loads them and replies only once they have loaded, with the MCP lock shown meanwhile.
+For all three tools: if the engine refuses the new clip, it is not added and the error says why. Inside a `tx_begin` batch, the batch keeps whatever the failed call left, so call `tx_abort` to roll the batch back.
 
 ### `create_midi_clip`
 
@@ -36,28 +42,51 @@ On an instrument track the MIDI is rendered through the instrument before the ca
 
 ### `set_clip`
 
-Move, trim, slip, rename, disable, adjust gain, or update fades for a clip.
-Use `slip_offset` for signed waveform slip inside the fixed clip window; `clip_start` remains the trim/source anchor.
+Move, time-stretch, repitch, slip or disable a clip, adjust its gain, or update its fades. It cannot trim or rename a clip. Stop the transport first.
+`slip_offset` slips the waveform inside the clip without moving the clip's edges. `clip_start` is still the trim point in the source.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `id` | Clip ID |
+
+Optional parameters. Send at least one:
+
+| Param | Description |
+|---|---|
+| `time` | New start in seconds |
+| `duration` | New length in seconds. This time-stretches the audio to fit; it does not trim the clip |
+| `pitch_semitones` / `pitch_cents` | Pitch shift in whole semitones and whole cents |
+| `track_id` | Track to move the clip to. This also needs an open `tx_begin` transaction |
+| `disabled` | `true` stops the clip playing without deleting it |
+| `slip_offset` | Waveform slip in seconds, forwards or backwards |
+| `gain_db` | Clip gain in dB |
+| `fade_in` / `fade_out` | Fade lengths in seconds |
+| `fade_in_curve` / `fade_out_curve` | Fade shapes from `-1` (exponential) through `0` (linear) to `1` (logarithmic) |
+
+A new `duration` or pitch has to be rendered first. If the same call also changes the start, track, `disabled`, gain, fades or slip, all the changes are applied together after the render succeeds. `set_clip` replies before then, with `derived_pending` set to `true`. Call `get_clips` until it is `false`, then check the clip's values. If the render fails, none of the changes are made and TayPE shows a warning.
 
 ### `remove_clip`
 
-Remove a clip from the reel.
+Remove a clip from the reel by its `id`. Stop the transport and open a transaction with `tx_begin` first.
 
 ### `rerender_midi_clip`
 
-A clip on an archived track is refused with "Please unarchive to edit MIDI.", and so are `commit_midi_draft` and `restore_original_midi_clip` on one: an archived track runs no instrument and plays no synth.
-
-Render a MIDI clip through its source instrument path. VSTi owners render
-offline. A MIDI Out owner captures its selected Audio Return in real time; with
+Render a MIDI clip again through its track's instrument. A VSTi track renders
+offline. A MIDI Out track captures its selected Audio Return in real time; with
 Audio Return set to None, it passes the current clip audio through offline and
 sends no MIDI to hardware.
 
-When the render lands, the clip's `midi_render_out_of_date` clears, unless its
-MIDI or instrument changed while it rendered.
+A clip on an archived track is refused with "Please unarchive to edit MIDI.", and so are `commit_midi_draft` and `restore_original_midi_clip` on one: an archived track runs no instrument and plays no synth.
+
+After you commit MIDI with
+`keep_unrendered`, or change the instrument, stop the transport and call
+`rerender_midi_clip` with the clip's `id` to render it again.
 
 ### `get_midi_draft`
 
-Read the current clip-scoped MIDI draft. If none is active for this clip, initialise it from committed MIDI. Does not open the editor window.
+Read the clip's current MIDI draft. If the clip has none, TayPE starts one from the committed MIDI. This does not open the editor window.
 
 Required parameters:
 
@@ -71,7 +100,7 @@ Returns draft revision, dirty flag, committed and original MIDI paths, advisory 
 
 ### `replace_midi_draft`
 
-Replace the in-memory draft with a complete event document. One editor-local undo step. Does not write a MIDI file, change clip MIDI paths, rerender, or enter Reel undo.
+Replace the whole draft with a complete set of events. This is one undo step in the draft, not in the reel's Undo. It does not write a MIDI file, change the clip's MIDI paths, or rerender.
 
 Required parameters:
 
@@ -81,44 +110,57 @@ Required parameters:
 | `expected_revision` | Must match `draft_revision` from `get_midi_draft` |
 | `events` | Complete replacement document |
 
-A stale draft revision refuses with no partial change. A changed committed MIDI path is reported by `committed_base_changed`, but remains editable and committable.
+If the draft revision is out of date, the call is refused and nothing changes. If the clip's committed MIDI path has changed, `committed_base_changed` says so, but you can still edit and commit the draft.
 
 ### `quantise_midi_draft`
 
-Set or invoke the same quantiser the MIDI editor uses. Headless scope is the whole draft or an explicit time/channel/pitch filter, never an invisible UI selection.
+Set or run the same quantiser the MIDI editor uses. It works on the whole draft, or on a time, channel, or pitch filter you give it, never on what is selected in the editor. Running it needs `expected_revision`.
 
 ### `undo_midi_draft` / `redo_midi_draft`
 
-Local draft undo and redo. Not Reel undo.
+Undo or redo a change to the draft. This is separate from the reel's Undo.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `expected_revision` | Must match `draft_revision` from `get_midi_draft` |
 
 ### `commit_midi_draft`
 
-Write the draft into clip truth. `keep_unrendered` writes a fresh current MIDI revision without replacing audio. `render_now` writes MIDI then rerenders. Original MIDI is never overwritten.
+Save the draft to the clip. `keep_unrendered` saves the new MIDI and leaves the audio as it is. `render_now` saves the MIDI, then rerenders; stop the transport first. The original MIDI is never overwritten.
 
 Required parameters:
 
 | Param | Description |
 |---|---|
 | `clip_id` | MIDI-origin clip ID |
+| `expected_revision` | Must match `draft_revision` from `get_midi_draft` |
 | `action` | `keep_unrendered` or `render_now` |
 
 ### `discard_midi_draft`
 
-Destroy the ephemeral draft without changing clip MIDI or audio.
+Throw away the draft without changing the clip's MIDI or audio.
+
+Required parameters:
+
+| Param | Description |
+|---|---|
+| `expected_revision` | Must match `draft_revision` from `get_midi_draft` |
 
 ### `midi_editor`
 
-`get`, `open`, or `close` the MIDI editor window. Opening is never required for draft read, replace, or quantise. Closing a dirty draft is refused until you choose Render Now, Keep Unrendered, or Discard Edits. After an asynchronous render replaces committed MIDI, a clean draft follows it automatically. A dirty stale draft still opens unchanged and shows an advisory warning; it remains editable, and your close choice decides whether to keep the new MIDI without rerendering or render it now.
+`get`, `open`, or `close` the MIDI editor window. You do not need to open it to read, replace, or quantise a draft. If the draft has uncommitted edits, closing is refused until you choose Render Now, Keep Unrendered, or Discard Edits. If a render replaces the committed MIDI, a draft with no edits updates to match. A draft with edits opens unchanged and shows a warning. You can still edit it, and what you choose when you close decides whether to keep the new MIDI without rerendering or render it now.
 
 ### `restore_original_midi_clip`
 
-Restore original MIDI. Stop-to-edit. Undoable at the Reel. Does not overwrite original bytes.
+Restore the clip's original MIDI. Stop the transport first. You can undo it with the reel's Undo, and it does not overwrite the original MIDI file.
 
 ### `get_clip_audio`
 
-Read-only observation of the audio file the engine will play for a clip, before inserts, fader, buses, and master. It does not encode samples into JSON or overwrite media.
+Report the audio file the engine will play for a clip, before inserts, fader, buses, and master. It is read-only, and does not return the samples themselves.
 
-`get_clips` path fields are not a substitute: a pending derived path can look present while the engine is not playing it. This tool reports `asset_state` and `in_engine_graph` from the same rule the engine uses.
+Do not rely on the paths from `get_clips` for this: a file that is still rendering can look present while the engine is not playing it. This tool reports `asset_state` and `in_engine_graph` from the same rule the engine uses.
 
 Required parameters:
 
@@ -130,26 +172,6 @@ Required parameters:
 
 List clips and their timing, track, media, and state.
 Clip objects include `clip_start` and `slip_offset`; the audible source start is `clip_start + slip_offset`.
-
-`midi_render_out_of_date` is `true` when a rendered MIDI clip's audio no longer
-matches its MIDI or its instrument: the red plate behind the clip's note symbol
-on the timeline. It is `false` for audio clips, for clips with no recorded
-render, for clips whose track can no longer render MIDI, and while a render is
-pending. A clip on an archived track can read `true`, but `rerender_midi_clip`
-refuses it until you unarchive it. Every tool that returns a clip in this form
-includes the field; the clips in `get_project` don't. To render only the
-out-of-date clips again, pick the clips with this field set and call
-`rerender_midi_clip` for each.
-
-It is also `true` for a MIDI file you imported in TayPE onto an External MIDI
-Out track with an Audio Return that the audio engine could not take yet: TayPE
-keeps the clip and records your synth by itself after your next edit, while
-the reel stays open and no checkpoint or history entry is restored. After you
-reopen the reel or restore one, or if TayPE could not record it, the clip
-stays out of date until you call `rerender_midi_clip`. `import_midi_file`
-over MCP is still undone in that case. An import onto such a track whose synth
-recording fails, from TayPE or over MCP, also stays out of date until you call
-`rerender_midi_clip`.
 
 ### `select_clip`
 
@@ -164,10 +186,10 @@ Required parameters:
 ## ARA2
 
 ARA2 providers open from clips. Choose the global
-provider from TayPE's **ARA2** menu; Melodyne is the default only when no other
-choice has been stored. ARA-only plug-ins are not normal inserts; dual-mode
-ARA2 effects can still load as ordinary non-ARA inserts. These tools are available when the ARA2 lane is present
-in the running build.
+provider from TayPE's **ARA2** menu; Melodyne is the default until you choose
+another. ARA-only plug-ins are not normal inserts; dual-mode ARA2 effects can
+still load as ordinary non-ARA inserts. These tools are available only if the
+build of TayPE you are running includes ARA2.
 
 ### `ara2_transfer`
 
@@ -175,11 +197,11 @@ Transfer a clip's current audible audio to the selected provider. Playback may c
 
 ### `ara2_commit`
 
-Render the provider's processed output and make it the clip's committed playback source. Playback may continue; recording must be stopped.
+Render the provider's edits and make the result the audio the clip plays. Playback may continue; recording must be stopped.
 
 ### `ara2_revert`
 
-Restore the clip's original audio layer, rebuilding stretch/pitch-only audio when required. Playback may continue; recording must be stopped.
+Restore the clip's original audio, rendering its stretch or pitch again if needed. Playback may continue; recording must be stopped.
 
 ### `ara2_status`
 

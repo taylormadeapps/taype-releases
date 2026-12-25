@@ -1,6 +1,6 @@
 # Varispeed
 
-Varispeed changes the transport playback speed for rehearsal and capture while preserving pitch.
+Varispeed changes the playback speed without changing the pitch, for rehearsing and recording.
 
 ## Control
 
@@ -22,9 +22,11 @@ They stay the same when switching Cuts.
 Press Return to apply a typed value. Escape or clicking elsewhere cancels it.
 Use a decimal point, for example `0.75`; `75` without `%` means a factor of 75.
 Invalid entries leave the current value unchanged and show a warning. Factors
-outside `0.5x`–`2.0x` are limited to the nearest endpoint, with a warning showing
-the applied value. If another session change cancels an unfinished edit, TayPE
-also explains that cancellation. Edit outcomes are available in **Tools → Session Log**.
+outside `0.5x` to `2.0x` are limited to the nearest end of that range, with a
+warning showing the applied value. If another change in the session cancels an
+unfinished edit, TayPE tells you. **Tools → Session Log** records what happened
+to each edit. A routine save confirmation does not replace a warning that is
+still showing; the warning stays until it expires.
 
 ## Tempo Display
 
@@ -35,6 +37,10 @@ While **on**, dragging, typing or tapping tempo adjusts the factor, even at
 `1.0x`. The Cut's stored tempo and clips stay unchanged. For example, base
 120 BPM at `0.5x` shows 60; entering 90 sets `0.75x`.
 
+To tap the tempo at any speed other than `1.0x`, use the Tap Tempo key (`'` in
+Default). **Transport > Tap Tempo** is unavailable until the speed is back at
+`1.0x`.
+
 While **off**, tempo edits change the Cut's stored BPM and retain the factor.
 Switching on again applies that factor to the new stored tempo. For example,
 switching off at `0.75x`, changing the stored tempo to 100, then switching on
@@ -42,8 +48,8 @@ plays at 75 BPM.
 
 You can enter tempo with or without `BPM`, for example `120` or `120 BPM`.
 With varispeed on, the allowed tempo is half to twice the Cut's stored BPM.
-For a Cut at 180 BPM, that is 90–360 BPM; an entry beyond those limits shows
-the applied limit and an explanation. With varispeed off, the allowed stored
+For a Cut at 180 BPM, that is 90–360 BPM; if you enter a tempo beyond
+those limits, TayPE shows the limit it applied and explains why. With varispeed off, the allowed stored
 tempo is 20–999 BPM.
 
 Changing Cut, switching On/Off or changing tempo/speed another way starts a fresh
@@ -59,22 +65,22 @@ Return or Escape cancels; click **Commit speed** to proceed.
 
 TayPE multiplies this Cut's tempo by the playback speed, retimes its clips,
 fades, automation, markers and zero point together, then resets varispeed to
-`1.0x` and switches it off. Subsequent tempo edits change the Cut's stored BPM.
+`1.0x` and switches it off. Later tempo edits change the Cut's stored BPM.
 Pitch is preserved. Undo restores the earlier Cut, factor and On/Off state;
 redo restores the committed result with varispeed off.
 TayPE renders the audio before applying the change, with a progress bar while
 the controls and MCP are locked. Original clip audio is untouched. Overlapping
 clips and crossfades keep their full lengths and proportions at the new tempo.
-Each clip uses the same stretch operation as a manual resize.
+Each clip is stretched the same way as when you resize it by hand.
 
-Existing rendered audio is stretched directly, preserving reverse and cropped
-sections. Returning clip stretch to `1.0` and pitch to `0` retains that rendered
-result; it does not replace it with the original audio. Undo restores the earlier
+Audio that is already rendered is stretched as it is, so reversed and cropped
+sections are kept. Setting clip stretch back to `1.0` and pitch to `0` keeps that
+rendered result; it does not bring back the original audio. Undo restores the earlier
 sound and settings.
 
 Commit speed is unavailable during playback or recording.
 
-Main and other Cuts can be committed independently. Referenced Cuts keep their
+You can commit Main and other Cuts separately. Referenced Cuts keep their
 own committed speed. Committing a source Cut does not move its reference
 boundaries in Main: longer content is cropped and shorter content ends early.
 The live varispeed control affects the whole playback mix and stays at the same
@@ -87,28 +93,26 @@ setting uses Main's corresponding setting.
 
 ## Recording
 
-Recording is allowed under varispeed. TayPE freezes the varispeed value for the duration of the take, then reconciles the recorded material after record-stop.
+You can record under varispeed. TayPE freezes the varispeed value for the length of the take, then fits the recording back to the project timeline after you stop.
+
+Sooper-Looper is the exception. It does not start while varispeed is changing the speed, so set the factor to `1.0x` or switch varispeed off first.
 
 Live input and live-triggered instruments stay at real-time speed. Existing audio and MIDI clips follow the varispeed playback rate.
 
-Loop boundaries remain timeline boundaries at every varispeed setting. TayPE
-accounts for the stretcher's latency separately from instrument and insert
-latency, so the repeat head, hosted plug-in transport, and visible playhead stay
-on the same musical position.
+Loop boundaries remain timeline boundaries at every varispeed setting, so loops
+stay in time and the playhead matches what you hear.
 
 ## What Varispeed Is For
 
 Use varispeed to rehearse hard sections slower, check feel faster, or capture a pass against a slower playback without changing the reel's project tempo.
 
-When you manually stretch clips, their existing positions and lengths remain
-visible while audio is rendered. The whole stretch is applied together when it
-succeeds. If rendering fails, the stretch leaves those clips and their neighbours
-unchanged, and TayPE shows a warning. Original audio files remain untouched.
+When you stretch clips by hand, they show their old positions and lengths while
+the audio renders, then all change together. If rendering fails, those clips and
+their neighbours stay as they were and TayPE shows a warning. The original audio
+files are untouched.
 
-When an MCP clip edit combines stretching with a move, fades or slip, those changes
-are also applied together after rendering succeeds.
-
-Later pitch and stretch edits keep the committed clip's trimmed and slipped
-window. Splitting an overlap keeps the derived sound and the outer fade on
-both remaining pieces. If TayPE cannot read a clip's audio bounds, trim, slip
-and marker time edits are refused with a warning; the arrangement stays intact.
+Later pitch and stretch edits keep the committed clip's trim and slip.
+Splitting an overlap keeps the rendered sound and the outer fade on both
+remaining pieces. If TayPE cannot read where a clip's audio starts and ends, it
+refuses trim, slip and marker time edits with a warning and leaves the
+arrangement as it was.

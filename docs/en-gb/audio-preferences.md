@@ -6,9 +6,18 @@ channels TayPE presents for recording, monitoring and external hardware.
 ## Audio Devices
 
 Choose the output device first. Interfaces with separate input and output
-devices also show an **Input device** selector. Sample rate choices come from
-the selected hardware. The buffer size menu lists the power-of-two sizes that
-hardware offers.
+devices also show an **Input device** selector. The buffer size menu lists the
+power-of-two sizes that hardware offers.
+
+TayPE always works at 48 kHz. **Resampling** is off by default. While it is off,
+TayPE asks the interface for 48 kHz and you cannot change the **Sample rate**
+menu.
+
+Turn on **Resampling** only if your interface has to run at a different rate.
+The **Sample rate** menu then lists the rates the interface offers, and TayPE
+converts the sound on its way in and out. If TayPE finds the interface running
+at another rate, it turns **Resampling** on by itself and tells you. If the
+interface is running at 48 kHz, TayPE turns **Resampling** off again.
 
 Press **Apply Audio Changes** after changing the device or routing setup. TayPE
 keeps the current setup until you apply the staged choices.
@@ -45,11 +54,11 @@ The metronome can follow **Master output** or use a separate mapped output.
 
 TayPE preserves a saved route when its channel is disabled, disconnected or no
 longer present. The selector shows the route as unavailable instead of silently
-changing it to another channel. Choose a replacement yourself when that is what
-you intend.
+changing it to another channel. If you want a
+different one, choose it yourself.
 
-This also protects reel routes, Hardware I/O and direct outputs from being
-quietly redirected when the interface topology changes.
+Reel routes, Hardware I/O and direct outputs are not quietly redirected either
+when the interface's channels change.
 
 ## When the Preferred Device Is Missing
 
@@ -60,19 +69,19 @@ preferred interface is unplugged or unavailable. While fallback is active:
 - unavailable preferred routes stay visible but disabled;
 - fallback-device channel names do not replace the preferred channel labels;
 - explicit recording, monitoring, Hardware I/O and direct-output routes are not
-  sent to coincident channel numbers on the fallback device; and
+  sent to the same-numbered channels on the fallback device;
 - applying preferences cannot save fallback channel routes over the preferred
   setup; and
 - the last committed audio buffer size stays in effect when the fallback
   device still supports it.
 
 Reconnect the preferred interface to restore its mapping and routes. To replace
-it intentionally, select a different available device in Audio Preferences and
+it, select a different available device in Audio Preferences and
 apply the change.
 
 ## Hardware Error Compensation
 
-Use **Measure Latency** when an external analogue or digital loop needs manual
+Use **Measure latency** when an external analogue or digital loop needs manual
 round-trip correction. Connect the requested output to the requested input,
 run the measurement, and keep the resulting compensation only when the test
 completes successfully.

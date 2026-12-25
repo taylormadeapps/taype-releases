@@ -4,21 +4,24 @@ The fader is the final track level control before output routing. Pan and width 
 
 ## Fader
 
-The fader cap takes its track's colour, except on the master strip, where it
-is red. The white line across its middle marks the fader's level. When Grouped Track Controls are on and the track is
-one of several selected tracks, its cap turns dark grey and the line takes the
-track colour, so you can see which faders move together.
+The groove across the middle of the fader cap marks the fader's level.
 
-During an ordinary drag within the visible throw, the point you grab stays under
-the pointer, so the complete cap moves without its centre groove jumping to the
-mouse. At either end stop the cap clamps until the pointer moves back into
-range. Shift-drag is intentionally finer: the cap moves by one quarter of the
-pointer movement. Clicking the rail away from the thumb does not move or grab
-the fader. Double-click the thumb to return to unity.
+Drag the cap to move the fader. The point you grab stays under the pointer. At
+either end the cap stops until the pointer moves back into range. Shift-drag for
+finer control: the cap moves a quarter as far as the pointer. Clicking the rail
+away from the cap does not move or grab the fader. Double-click the cap to return
+to unity.
 
 ## Pan and Width
 
-Mono tracks show pan. Stereo tracks show pan plus width. The mono/stereo badge shows the current topology. On the master strip, mono monitoring folds the hardware output for checking without changing the mix bus or print capture.
+Mono tracks show pan. Stereo tracks show pan plus width. The mono/stereo badge shows which one the track is. On the master strip, mono monitoring folds the hardware output for checking without changing the mix bus or print capture.
+
+On a stereo track, right-click **Pan** to choose the **Stereo Pan Type**:
+
+- **Image Position** moves the whole stereo image towards one side. It is the default.
+- **Balance** turns down the side you pan away from.
+
+Right-click **Width** to open **WIDTH SPLIT**. Choose **ABOVE** or **BELOW** to apply width only above or below the **SPLIT FREQUENCY**. For example, **ABOVE** can widen the highs while the bass stays as it was. Choose **OFF** to apply width to the whole signal.
 
 ## Exact Values
 

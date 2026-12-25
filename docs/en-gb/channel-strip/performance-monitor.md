@@ -1,22 +1,21 @@
 # Performance Monitor
 
-The Performance Monitor shows where processing time is being spent.
+The Performance Monitor shows where processing time is being spent. To open it, choose **Tools > DSP Monitor** or press the backtick key. The menu calls it **DSP Monitor**, but the window's title is **Performance Monitor**.
 
 ## Routing Tree
 
-Use it to see track, bus, insert, and sandbox processing in context. It helps distinguish a heavy plugin from a routing or monitoring problem.
+The tree shows track, bus, insert, and sandbox processing, so you can tell a heavy plugin from a routing or monitoring problem.
 
 A track whose output is **Off**, or goes into an archived bus, feeds nothing, so it is not shown under Master: it and the tracks routed into it are listed after Master's tree.
 
-When Listen Bus is active, it appears as the terminal `L0` post-master row with
-its plug-in count, processing use, drop counters, and chain latency. Master
-moves to `L1`, and its existing routing descendants shift by one level; Listen
-Bus is never shown as a child feeding Master. Its latency is also
-included in every track's effective output-path latency and in the session
-total. If Listen Bus uses a separate hardware output, the Master row shows the
-matching output delay that keeps the Master and Listen Bus outputs
-sample-aligned. These figures describe what reaches hardware; they do not add a
-second round of playback compensation to individual tracks.
+When the Listen Bus is active, it comes after Master and has its own `L0` row,
+with its plug-in count, processing use, drop counters, and chain latency. Master
+moves to `L1`, and everything that feeds it moves down one level. The Listen
+Bus latency is also included in every track's output latency and in the session
+total. If the Listen Bus uses a separate hardware output, the Master row shows
+the output delay that keeps the two outputs sample-aligned. These figures
+describe what reaches the hardware; they do not add any more playback
+compensation to individual tracks.
 
 ## Keep Disabled Plug-ins Hot
 
@@ -30,21 +29,42 @@ Turning the setting off also releases any disabled plug-ins that are still loade
 
 ## ALAP Bus Ordering
 
-**ALAP bus ordering** — as late as possible — is a diagnostic A/B control for
-large, deeply routed mixes. Off is the established ASAP (as soon as possible)
-schedule: each bus runs in its earliest valid phase. On moves each bus to its
-latest dependency-safe phase before Master, which can group stem and effects
-buses by their distance from the final mix.
+**ALAP bus ordering** (as late as possible) is off by default. Leave it off
+unless a large mix, with many buses feeding other buses, drops out.
 
-The checkbox applies immediately to the loaded reel and is saved globally. It
-does not change routing, plug-in chains, signal processing or the order of
-dependent buses; it changes only which independent buses share an existing
-parallel phase. TayPE can apply it during playback through the normal live
-graph-swap path. Recording and printing must be stopped.
+If that happens, turn it on and play the same section again. TayPE then processes
+some buses later than it would otherwise, which may help. If the dropouts do not
+improve, turn it off again.
+
+It does not change your routing, your plug-ins or the sound. The change applies
+at once and is kept for every reel. You can change it during playback, but not
+while recording or printing.
+
+## What the Readings Mean
+
+At the top of the window:
+
+- **DSP** shows how much of the available time TayPE needs to process the audio. The nearer it gets to 100%, the more likely a dropout. The light beside it turns red when audio was not ready in time, and the **deadline misses** count shows how often that has happened.
+- **CPU** shows how much of your Mac's total processing power TayPE is using. Green is TayPE itself. Blue is the sandbox that runs your plug-ins.
+
+In the track table:
+
+- **Lvl** is how many steps the track is from the final output. `L0` is Master, or the Listen Bus when that is active.
+- **Track** is the track's name, indented under the bus it feeds.
+- **Preamp/Summing** is the processing used by the track's preamp, or by a bus's summing.
+- **Plugin** is the processing used by the track's inserts.
+- **P/I Drops** and **MIDI Drops** count work that arrived too late. See [Drop Counters](#drop-counters).
+- **Plugs** is the number of active plug-ins on the track.
+- **Chain** is the total delay from the track to your audio interface.
+- **Live** is the delay on a track whose input you are monitoring.
+- **PDC** is the delay TayPE adds to keep the track in time with the others.
+- **Mon** shows how monitored tracks are lined up. **Ref** marks the track the others are matched to.
+
+Tracks are processed at the same time, so their figures do not add up to the DSP figure. Hover over a heading in the window for more detail.
 
 ## Colour Coding
 
-Rows use colour to separate healthy, busy, and risky processing areas. Treat it as a guide for troubleshooting, not a musical judgement.
+Green is healthy, yellow is busy and red is risky. Use the colours as a guide when troubleshooting.
 
 ## Drop Counters
 
@@ -56,8 +76,8 @@ Two columns count work that did not arrive in time. Both reset when playback sta
 
 ## Session Summary
 
-The summary view helps identify whether a reel is light enough for live work or should be printed, archived, or simplified before a serious take.
+The summary helps you decide whether a reel is light enough for live work, or needs printing, archiving or simplifying before a serious take.
 
 ## Preamp / SUM Grouping
 
-Open **Preamp / SUM Grouping** to inspect the worker groups used by track preamps, bus preamps, and master summing. For a grouped NAM track preamp, **Mode** identifies the runtime, such as A2Fast or LSTM, while **Process** shows the kernel used for the latest active block: Direct, Small, Turbo, or Dense. An A2Fast group therefore changes from Direct to Turbo in the existing Process column when it reaches the turbo lane threshold.
+**Preamp / SUM Grouping** opens a table that shows how TayPE shares out the work of track preamps, bus preamps, and master summing. It is a read-only tool for support. You do not need it for everyday work, and nothing in it changes the sound.

@@ -2,26 +2,28 @@
 
 ### `get_tracks`
 
-Return track IDs, names, states, routing, and selected/focused information.
+Return track IDs, names, tags, archived state, routing, and channel settings. Use `get_view_state` for the selected tracks and Focus.
 
 Comp takes report `is_comp_take` and `parent_id` for the owning comp bus. Instrument-output destinations report `instrument_owner_track_id`. `fader_owner_track_id` is the strip that owns fader/pan for that row.
 
-`midi_clips_out_of_date` is `true` when the note symbol before the track's name
-sits on a red plate: a MIDI clip this track's instrument plays is out of date.
-A comp bus reads `true` for its takes' clips, and a take reads `false`. Clips on
-archived tracks and archived takes don't count, so an archived track reads
-`false`. Tracks in `get_project` carry it too. Use `get_clips` and its
-`midi_render_out_of_date` field to find the clips.
-
 ### `add_track`
 
-Create a new track.
+Create a new audio track. Stop the transport first. Set its input, output and other settings afterwards with `set_track`.
 
-Common parameters include name, colour, track type, input, output, and whether the track should be selected. A track cannot be created under an archived bus.
+Optional parameters:
+
+| Param | Description |
+|---|---|
+| `name` | Track name |
+| `color` | Track colour |
+| `parent_bus_id` | Bus to create the track under |
+| `insert_after_track_id` | Track to place the new track after |
+
+A track cannot be created under an archived bus.
 
 ### `set_track`
 
-Update a track. This is the main track-editing tool and can set name, colour, mute, solo, archive, record arm, monitor, trim, preamp, filters, EQ, compressor, fader, pan, width, routing, send, and related strip state.
+Update a track. This is the main track-editing tool and can set name, colour, mute, solo, archive, monitor, trim, preamp, filters, EQ, compressor, fader, pan, width, routing, send, and related strip state. No tool arms a track for recording: give `record_start` the tracks to record.
 
 `archived: true` takes the track out of the mix completely and keeps everything about it for `archived: false`. An archived track never plays, keys a sidechain, solos or mutes another track, adds latency or runs a plug-in, and it does not count towards the 256-track limit. Unarchive is refused when the reel already has 256 live tracks. A new output, send or `comp_sidechain_source` naming an archived track is refused, and so is changing an archived track's `is_bus` or `comp_bus`; links you set before stay as they are and are silent. If unarchiving switched off hardware inserts whose inputs or outputs another track now uses, the response includes `hardware_inserts_switched_off`; if it set the track's hardware output to `"off"` because another track now uses that output, the response includes `output_set_off: true`. Archived tracks never block another track's `output_id` or hardware insert. An unarchived track's plug-ins load in the background: `get_reel_info` reports `graph_busy: true` until they have, and Undo in TayPE waits for them.
 
@@ -48,4 +50,4 @@ that instrument is reloaded or the buffer size is set back.
 
 ### `remove_track`
 
-Remove a track when the edit is allowed. Use archive when you want to keep the material but hide it from the current working set.
+Remove a track by its `id`. Stop the transport and open a transaction with `tx_begin` first. The master track cannot be removed. Use archive when you want to keep the material but hide it.

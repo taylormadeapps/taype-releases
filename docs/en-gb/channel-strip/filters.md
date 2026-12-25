@@ -15,6 +15,6 @@ In the EQ Visualiser and the Taype EQ plug-in, look beside each cutoff knob.
 The graph shows the selected slope. Filter presets remember both switches,
 and you can automate them separately.
 
-The HI filter lamp fills in reverse: lowering the low-pass cutoff lights more of the arc because more top end is being removed.
+The lit arc on each knob shows how much of the range still gets through. It shrinks as you raise the LO cutoff or lower the HI cutoff.
 
 Use filters for cleanup before you reach for EQ boosts.

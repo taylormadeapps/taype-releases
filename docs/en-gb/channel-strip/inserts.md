@@ -4,87 +4,97 @@ Insert slots host VST3 effects, instruments, hardware inserts, MIDI Out, and Tay
 
 ## Plugin Picker
 
-Use the insert picker to choose scanned VST3 plugins, bundled TayPE stock plugins, hardware insert, or MIDI Out. The picker has its own close button, search/filter behaviour, and clear slot actions.
+Use the insert picker to choose scanned VST3 plugins, bundled TayPE stock plugins, hardware insert, or MIDI Out. The picker has its own close button and actions for clearing the slot.
 
 The insert picker is a searchable chooser with `Stock`, `Effects`, and
-`Instruments` type buttons. Empty search browses the plug-in folder hierarchy
-inside the custom picker with a fixed Back/path strip. Typing in Search turns
-off the active type button and searches every plug-in type allowed in that
-slot. Click a type button to narrow the current results; editing the query
-returns to the all-types search. The last type button you explicitly selected
-is remembered while TayPE is running.
+`Instruments` type buttons. With Search empty,
+you browse the plug-in folder hierarchy, and a strip with Back and the current path stays in view. Typing in
+Search turns off the active type button and searches every plug-in type allowed in that
+slot. Click a type button to narrow the results; change the search text
+and it searches every type again. TayPE remembers the last type button you chose
+until you quit.
 
-In search results, Shift-click selects a visible range and Command-click toggles separate audio-effect or hardware-insert rows. The picker then shows a footer with selected/addable status text and **Add** so you can load the selected rows in result order from the opened slot onward. Existing inserts in those destination slots are replaced, and TayPE stops when the rack runs out of slots. Instruments and MIDI Out stay single-select: only audio effects and hardware inserts can be added together, and they go after the last instrument.
+In search results, Shift-click selects a visible range and Command-click toggles separate audio-effect or hardware-insert rows. A footer then shows what is selected and what can be added. Click **Add** to load the selected rows in result order, starting from the slot you opened. They replace any inserts already in those slots, and TayPE stops when the rack runs out of slots. Instruments and MIDI Out are added one at a time: only audio effects and hardware inserts can be added together, and they go after the last instrument.
 
-Right-click any insert slot to open the slot menu. Loaded slots include per-slot actions, and every slot also shows **Delete All** for clearing every plug-in in the insert block. On an empty insert block, **Delete All** is shown but disabled.
+Right-click any insert slot to open the slot menu. A loaded slot has actions for that slot, and every slot has **Delete All**, which clears every plug-in in the insert block. On an empty insert block, **Delete All** is shown but disabled.
 
-Click any populated insert row to open its plug-in window. Whether a disabled
+The rack starts with four rows. Click **MORE** under them to show all eight, or **LESS** to go back to four. The choice applies to every strip, and TayPE remembers it. **MORE** turns yellow when there is a plug-in in the hidden rows.
+
+Click an insert to open its plug-in window. Whether a disabled
 plug-in can open one depends on **Keep disabled plug-ins hot** in the
-Performance Monitor: with it on a disabled plug-in stays loaded and its window
-still opens, and with it off there is no loaded plug-in to show, so disabling
-closes the window and clicking the row does nothing until you enable it again.
+Performance Monitor. With it on, a disabled plug-in stays loaded and its window
+still opens. With it off, disabling closes the window, and clicking the row does
+nothing until you enable the plug-in again.
 Archived-track plug-ins are always unloaded.
 Opening the editor does not re-enable processing.
-If the window is already open behind another plug-in, the click brings it to
-the front; only a window that is already the frontmost plug-in window is closed.
+If the window is open behind another plug-in, the click brings it to the front.
+If it is already the front plug-in window, the click closes it.
 Command+Option-click deletes that insert. Command-click still toggles its bypass
 state, while Option-click disables or re-enables it.
 
 Cmd-dragging an insert to another slot, or duplicating a track that contains
-plug-ins, creates separate live plug-in instances with the copied state. Later
-changes to either instance do not alter the other.
+plug-ins, makes separate plug-ins that start with the same settings. Changing
+one later does not change the other.
 
-Drop a dragged insert onto a row you can see. Letting go over the fader, or
-over a part of the rack scrolled out of view, leaves the inserts as they were.
-Letting go below the eighth row puts the insert in the eighth row, and the
-plug-in that was there leaves the rack.
+Drag an insert to move it. In the mixer you can also drag it to another
+track. What happens depends on where you let go:
 
-If the row your drop would fill is out of view, hold the pointer still for a
-moment: the rack shows that row, opening to all eight rows if it has to, and
-lights it before you let go. Let go sooner and it shows the row once the
-plug-in lands.
+- **On a row:** your plug-in replaces the one in that row. The row lights white
+  before you let go.
+- **Between two rows:** your plug-in goes in there and the plug-ins below move
+  down. Both rows light yellow. A plug-in pushed past row eight leaves the rack.
 
-Deleting an insert from the strip keeps playback running, although the change
-may cause a brief audio discontinuity. Its window closes and stays closed when
+If the row you want is hidden, click **MORE** or scroll the strip to it before
+you start to drag.
+
+Playback keeps running when you delete an insert from the strip, but you may
+hear a brief break in the audio. The insert's window closes and stays closed when
 you restore the other plug-in windows. You can then load another insert. When
-switching reels, TayPE waits for the previous reel’s plug-ins to finish closing.
-If that transition fails, restoration stops and TayPE displays a warning.
-The destination reel remains visible, but the failed transition is not reported
-as a completed open. Check **Tools → Session Log** for the failure details.
+you switch reels, TayPE waits for the previous reel’s plug-ins to finish closing.
+If the switch fails, TayPE stops restoring and shows a warning. The new reel
+stays visible, but TayPE does not report it as opened. Check
+**Tools → Session Log** for the details.
 
 Press **Option+P** to hide every open plug-in window, then press it again to
-restore the same windows in the same bottom-to-top order, including the editor
-that was previously on top. It works while a TayPE dialog, plug-in picker,
+bring them back in the same order, front to back. It works while a TayPE dialog, plug-in picker,
 text field, or hosted plug-in editor has focus. This does not close or reload
 the plug-ins.
-Clicking an insert while the windows are hidden restores the window set and
-brings the clicked plug-in to the front.
+Clicking an insert while the windows are hidden brings them all back, with that
+plug-in at the front.
 
 When TayPE is active, opening or restoring a plug-in window brings that window
 in front of both the main window and every other open plug-in window. TayPE
-keeps the last window you opened or used at the top when application focus
-changes. If the plug-in sandbox has crashed or been fully restarted, its old
-windows are discarded and one click reopens the selected editor.
+keeps the last window you opened or used at the top when you switch between
+apps. If the plug-in sandbox has crashed or been fully restarted, its old
+windows are gone. Click an insert once to open its editor again.
 
-TayPE dialogs, pickers, and other auxiliary windows temporarily sit above the
-plug-in stack while you use them. Print Mix, Print Loop, and Print Marker Ranges
+TayPE's dialogs, pickers and similar windows sit above the plug-in windows
+while you use them. Print Mix, Print Loop, and Print Marker Ranges
 hide every visible plug-in window before opening their export window. Closing
-the export window restores the same plug-ins in their previous order without
-reloading or pulling focus away; plug-ins already hidden with Option+P stay
+the export window brings them back in the same order, without reloading them or
+taking focus; plug-ins already hidden with Option+P stay
 hidden.
 
 The plug-in toolbar's **One** control keeps a single plug-in window open at a
-time. Opening another editor replaces the current one while retaining its
-position where possible. Click the previous insert once to bring its editor
+time. Opening another editor replaces the current one, in the same position
+where possible. Click the previous insert once to bring its editor
 back.
 
 A plug-in the Plugin Manager lists as **Needs Attention** (its scan was skipped) is still in the picker. Inserting it loads it in the plug-in sandbox, which reads its real name and details first, so TayPE never runs the plug-in itself; the slot then shows that name and the Plugin Manager lists it as **Validated**. If the plug-in stops while it is being read (for example, waiting on a licence), only the plug-in sandbox waits: the slot shows it loading, and you can click the slot to cancel. If TayPE cannot keep a plug-in loaded after you insert or enable it, one message says so and the Session Log has the reason; the slot keeps the plug-in and shows it as unavailable.
 
-In **Tools -> Plugin Manager**, **Show plugins before folders** is on by default. When it is on, each picker folder level lists direct plug-ins before child folders.
+In **Tools > Plugin Manager**, **Show plugins before folders** is on by default. When it is on, each folder in the picker lists its own plug-ins before the folders inside it.
 
 In the Plugin Manager's **Menu Path** column, `*` puts a plug-in at the picker root even when the menu order is Vendor, Category, or Flat. You can combine it with comma-separated paths, for example `*, Dynamics/Compressors`.
 
 ARA-only plug-ins such as **SpectraLayers** and **WaveLab** take a Menu Path too. They never appear in insert slots, so their path organises them in the top-level **ARA2** menu instead of the insert picker. Leave the column blank to keep TayPE's generated vendor and category folders.
+
+The Plugin Manager also keeps your plug-in list up to date:
+
+- TayPE looks for new plug-ins when it opens. After you install one, quit and reopen TayPE.
+- **Rescan**, on a plug-in's row, scans that plug-in again the next time you open TayPE.
+- **Invalidate Cache** marks every plug-in to be scanned again the next time you open TayPE.
+- **Delete Missing Plugins** removes entries for plug-ins that are no longer on your Mac.
+- **Menu Order** sets how the picker sorts plug-ins into folders. The choices are **Vendor → Category** (the default), **Category → Vendor**, **Vendor**, **Category** and **Flat**.
 
 TayPE stock entries include **Taype Rooms**, **Ache-Delay**, **T-Clipper**, **Taype Drive**, **Taype EQ**, **Taype Comp** and **Vintage Vocoder FX**. The macOS PKG's **Plug-ins for other DAWs** option installs VST3, Audio Unit and AAX Native copies. It is selected by default; untick it to install only TayPE. A later installer with the option selected replaces all three formats with that installer's versions. The drag-and-drop DMG updates only TayPE.
 
@@ -94,38 +104,34 @@ In a host that lets you resize the stock plug-in window, drag its edge to
 scale the controls and displays together. Each editor has its own zoom,
 independent of TayPE's **View > UI Scale**.
 
-Keep TayPE installed and its home folder configured so the companion plug-ins can share its presets, NAM profiles, IRs, licence and 30-day evaluation. After the evaluation ends, opening an editor in another DAW shows a dismissible **Buy TayPE** reminder. Controls, audio, automation and session recall remain available. A valid TayPE licence hides the reminder. If the pricing page fails to open, the banner shows an error and **Buy TayPE** stays available to retry. Vintage Vocoder is free.
+Keep TayPE installed and its **TayPE User Folder** available so the companion plug-ins can share its presets, NAM profiles, IRs, licence and 30-day evaluation. After the evaluation ends, opening an editor in another DAW shows a dismissible **Buy TayPE** reminder. Controls, audio, automation and session recall remain available. A valid TayPE licence hides the reminder. If the pricing page fails to open, the banner shows an error and **Buy TayPE** stays available to retry. Vintage Vocoder is free.
 
 In another DAW, choose **Init** at the top of the preset menu in Taype Rooms, Ache-Delay, T-Clipper, Taype Drive, Taype EQ or Taype Comp to restore that effect's stock settings. This also restores Drive's profile selections and mode settings, and Rooms' initial impulse response. Init works independently of your saved **Default** preset. The preset field shows **Init**, with a `*` after you change the sound. Vintage Vocoder has its own Init item.
 
-The seven stock effects were checked in Pro Tools Intro 2026.4.1 on Apple Silicon with stereo audio at 48 kHz, including loading, processing and saved-session recall. Mono, sidechain, automation playback and expired-licence cases have not been checked in Pro Tools. Logic Pro is the tested AU host; GarageBand and MainStage are untested.
-
 Reels remember TayPE stock plug-ins by their bundled name, so those inserts
-still load if the TayPE app has been renamed or moved. When TayPE opens an older
-reel that contains a full path into a previous app copy or its retired
-`Taype/VSTs` folder, it loads the matching stock plug-in from the current app,
-even if the reel came from a different macOS account. TayPE replaces the old
-path with the portable name the next time the reel is saved. Third-party
-plug-in locations are unchanged.
+still load if the TayPE app has been renamed or moved. An older reel may still
+point to a stock plug-in in a previous copy of the app. TayPE then loads the
+matching stock plug-in from the current app, even if the reel came from a
+different macOS account, and updates the reel the next time you save it.
+Third-party plug-in locations are unchanged.
 
 In Taype Rooms, the Previous and Next controls step through IRs in natural
 filename order within the current browser folder, wrapping at either end. Use
 the IR selector when you want to move to a different folder or library.
 **NOT SUBTLE** raises only the reverb's wet output by 18 dB after IR
-normalisation. It is off by default, including when older reels and presets are
-loaded, so existing sessions keep their previous balance until you enable it.
+normalisation. It is off by default, and stays off when you load older reels and
+presets, so their balance does not change until you turn it on.
 
-In Ache-Delay, **NOT SUBTLE** maps Tape Drive across the full native ToTape input
-range and engages the same pinned Dubly contour as Taype Drive and the
-channel-strip ToTaype preamp. It is off by default, including when older reels
-and presets are loaded, so existing sessions keep the original, subtler Drive
-response until you enable it. Tape Drive's displayed range and existing
-automation remain unchanged. The Tape Mode selector also includes **OFF**,
-which bypasses only the ToTape input stage while leaving the delay and its
-feedback path active. Existing sessions keep ToTape enabled at their saved
-speed.
+In Ache-Delay, **NOT SUBTLE** gives Tape Drive the full native ToTape input
+range and the same fixed Dubly contour as Taype Drive and the
+channel-strip ToTaype preamp. It is off by default, and stays off when you load
+older reels and presets, so they keep the original, subtler Drive response until
+you turn it on. The range shown on Tape Drive and any automation you already have do not change. Set
+the Tape Mode selector to **OFF** to bypass only the ToTape input stage; the
+delay and its feedback keep running. Existing sessions keep ToTape on at their
+saved speed.
 
-Taype Drive accepts mono and stereo insert buses. Its channel selector offers
+Taype Drive works in mono and stereo. Its channel selector offers
 **Mono**, **Stereo**, and **T-bone**. T-bone uses separate Drive settings for
 the left and right channels and is available when the host supplies stereo.
 Use **L/R** for independent left and right processing, or **M/S** to process the
@@ -135,22 +141,21 @@ has already been separated into Mid and Side.
 Each T-bone lane has its own **MIX** control. Right-click MIX to open **MIX
 SPLIT**. **ABOVE** applies Drive and MIX only above the selected split while
 leaving the lows fully dry; **BELOW** applies them only below the split while
-leaving the highs fully dry. The unselected band always bypasses Drive, even
-with MIX fully up, so the split point defines which part is saturated. This is
-useful for keeping bass solid beneath heavy saturation or preserving clean
+leaving the highs fully dry. The other band stays dry even with MIX fully up.
+This is useful for keeping bass solid beneath heavy saturation or preserving clean
 transients and air above it. **OFF** returns MIX to normal broadband blending.
-MIX uses a linear dry/wet law, avoiding a level lift around the midpoint when
-the dry and saturated signals remain strongly correlated.
+MIX uses a linear dry/wet law, so the level does not rise around the midpoint
+when the dry and saturated signals are very alike.
 Taype Drive follows the NAM preamp quality selected in Preferences when it next
 loads a model.
 
-The Taype Drive window is uniformly resizable. Its NAM profile browser opens in
-front of the Drive window and follows it when TayPE moves between the foreground
-and background.
+The Taype Drive window resizes in proportion. Its NAM profile browser opens in
+front of the Drive window and stays with it when you switch between TayPE and
+other apps.
 
 If a matching plug-in preset is named `Default`, TayPE loads it automatically when you add that plug-in. The plug-in window preset menu includes **Save as Default** to update that default from the current plug-in state.
 
-When an insert has a non-default TayPE plug-in preset associated with it, the insert row shows only that preset name, for example `Vocal Tame`, while popup help keeps the full plug-in and preset, such as `Pro-Q 3 · Vocal Tame`. The reserved `Default` preset keeps the plug-in name in the insert row. A `*` after a displayed preset name means the plug-in state differs from that preset on disk. The same marker appears in the open plug-in window's preset field and remains correct if you close and reopen that window; loading or saving the preset clears it. Changing presets updates the plug-in in its existing window without closing and reopening that window. Clicking anywhere outside the open preset menu closes the menu, including inside that plug-in's own controls or in another plug-in window. Older reels that do not store a TayPE preset name keep the original plug-in-only label.
+When an insert uses a TayPE plug-in preset other than `Default`, the insert row shows only that preset name, for example `Vocal Tame`, while popup help keeps the full plug-in and preset, such as `Pro-Q 3 · Vocal Tame`. With `Default`, the row keeps the plug-in name. A `*` after a preset name means the plug-in's settings differ from the saved preset. The plug-in window's preset field shows the same `*`, and still shows it if you close and reopen the window; loading or saving the preset clears it. Changing presets does not close the plug-in window. Clicking anywhere outside the open preset menu closes the menu, including inside that plug-in's own controls or in another plug-in window. Older reels that do not store a TayPE preset name show only the plug-in name.
 
 ## Vintage Vocoder
 
@@ -158,7 +163,7 @@ Vintage Vocoder's tone generator has eight oscillator columns. Drag across the
 **VOLUME** row to draw a level curve through them.
 
 Hold **Shift** while dragging **VOLUME**, **PITCH**, **TUNING**, or **WAVE** to
-adjust that oscillator and every oscillator to its right relatively. Starting
+adjust that oscillator and every oscillator to its right together. Starting
 at oscillator 1 adjusts all eight; starting at oscillator 3 adjusts 3–8 and
 leaves 1–2 alone; starting at oscillator 8 adjusts only itself. Volume keeps the
 dB differences, pitch keeps the musical intervals, tuning adds equal percentage
@@ -167,36 +172,37 @@ its oscillators reaches a limit. Oscillators to the left do not restrict it.
 Silent levels and zero-Hz pitches stay at zero during relative adjustment.
 
 Hold **Option** for smooth fine adjustment at one tenth of normal sensitivity.
-Combine **Shift+Option** for fine adjustment of the rightward group. Modified
-volume drags start from the current levels without jumping to the pointer.
+Hold **Shift+Option** for fine adjustment of that oscillator and those to its
+right. With either key held, volume drags start from the current levels instead
+of jumping to the pointer.
 
 In **MIDI** mode, ordinary volume, tuning, and waveform edits set all eight
-columns together. Shift-drag preserves their differences within the rightward
-group. MIDI **PITCH** remains a shared semitone transpose. Double-click a volume
+columns together. Shift-drag keeps the differences between that column and those
+to its right. MIDI **PITCH** remains a shared semitone transpose. Double-click a volume
 fader for **0 dB**, or a tuning knob for **zero detune**; in MIDI mode these
 resets apply to all eight columns.
 
 ## Bypass vs Disable
 
-Bypass keeps the insert in the chain and returns latency-aligned dry audio. Disable removes the insert from the processing graph while keeping the assignment and saved state in the reel.
+Bypass keeps the insert in the chain and passes the dry signal through, still in time. Disable removes the insert from the processing graph while keeping the assignment and saved state in the reel.
 
 The Bypass button at the top of a plug-in window switches that plug-in's own Bypass on its track, like the insert slot's power button. While the Inserts section is bypassed it stays lit; clicking it then turns the plug-in's own Bypass off if it was on, and otherwise changes nothing. While Automation View is on and you are recording, it records the insert's Bypass lane instead of changing its stored setting. A disabled plug-in cannot be bypassed; enable it first.
 
-By default, disabling also releases the plug-in from memory, and enabling loads it again with its settings. On a machine with plenty of RAM you can trade that memory back for instant re-enabling by turning on **Keep disabled plug-ins hot** in the Performance Monitor. Disabling works during playback either way; releasing a plug-in mid-playback cuts its reverb or delay tail short. A released plug-in has no window, so you cannot open its editor until it is enabled again.
+By default, disabling also releases the plug-in from memory, and enabling loads it again with its settings. If your Mac has plenty of RAM, turn on **Keep disabled plug-ins hot** in the Performance Monitor to keep it in memory and make re-enabling instant. Disabling works during playback either way; releasing a plug-in mid-playback cuts its reverb or delay tail short. A released plug-in has no window, so you cannot open its editor until it is enabled again.
 Opening a reel follows the same setting. With it off, plug-ins that were disabled when you saved are not loaded at all, so a large session opens using less memory and enabling one loads it then.
 
-TayPE uses each insert's reported latency to align clips, instruments, buses,
-the master, loop repeats, automation, and plug-in playheads at the point where
-that processing actually runs. Large, legitimate latency is supported; it is
-not treated as misbehaviour. On Play or a discontinuous relocation, TayPE
-prepares the downstream effect history before transport rolls so delay,
-lookahead, and reverb buffers cannot leak from the previous pass.
+Some plug-ins add a delay, called latency. TayPE keeps them in time with the
+rest of the reel, including loop repeats and automation, even when the latency
+is large. When you press Play or jump to a new position, delay and reverb tails
+from the previous pass do not carry over.
 
 The Inserts section power button bypasses or re-enables the rack without changing each slot's own bypass state. Option-click the same button to toggle a red rack override that forces all insert plug-ins offline without changing each slot's stored enable or bypass state.
 
-In Archive View, active or bypassed insert rows show as offline red and plugin edits stay locked until you unarchive the track.
+In Archive View, active or bypassed insert rows show as offline red. You can remove or disable a plug-in there. Unarchive the track before you make any other plug-in change.
 
 ## Instruments and MIDI Out
+
+The insert called **External MIDI Out** in some menus and pages is **MIDI Out** on this page.
 
 Instruments go at the front of the insert rack. An instrument can go in any
 slot with only instruments or empty slots before it, and effects and hardware
@@ -287,74 +293,71 @@ MIDI device or **Virtual Keyboard** from the track's input selector, or choose
 **None**. If the track already has a MIDI input or None selected, TayPE keeps it.
 MON controls live MIDI forwarding and lets you hear the selected Audio Return.
 With Audio Return set to None, MIDI clips keep playing through the output during
-normal playback. Once a return is selected, the clip's recorded audio is normal
-playback truth and TayPE does not also send that clip MIDI back to the synth.
+normal playback. Once a return is selected, normal playback uses the clip's
+recorded audio and TayPE does not also send that clip's MIDI back to the synth.
 To preview it through the hardware, keep MON on and open either the MIDI editor
 or the MIDI Out popup. The MIDI editor previews its clip; the popup previews the
 whole track, or every child clip when the MIDI Out belongs to a Comp bus. The
 MON lamp turns orange while hardware preview is active. Opening either window
-never turns MON on by itself.
+does not turn MON on.
 
 To record a MIDI performance, select your MIDI input, keep MON on, arm the MIDI
 Out track and press Record. ARM records the Audio Return even if MON is off;
 incoming MIDI is still recorded only when MON is on and permitted by Feedback
 Protection. The take is one clip containing the raw return audio and editable
-MIDI notes. With Audio
-Return set to None, the take keeps the established silent audio backing.
+MIDI notes. With Audio Return set to None, the take's audio is silent.
 You can also double-click an empty part of the track to create a blank MIDI
 clip, or Cmd-drag an empty range to choose its length.
 
 When Audio Return is selected, importing or re-rendering MIDI sends the
 performance to hardware in real time and records the return into the clip for
 exactly its duration. The return is captured before the strip, inserts and
-fader. Re-rendering a split or trimmed clip keeps its editable MIDI limited and
-aligned to that exact captured section, including clips on Comp take tracks.
+fader. Re-rendering a split or trimmed clip keeps its editable MIDI to exactly
+that section and in time with it, including clips on Comp take tracks.
 When Audio Return is None, a new import starts with silent clip audio;
 later re-renders, including **Render Now** and **Restore OG MIDI**, copy the
 clip's existing audio offline and do not send MIDI to hardware.
 
-Opening an existing reel keeps its saved track input selection. An older reel
-has Audio Return set to None until you choose one; its old audio input is not
-silently reused as the return.
+An existing reel opens with the track input it was saved with. An older reel has
+Audio Return set to None until you choose one; its old audio input is not reused
+as the return.
 
-Click the MIDI Out slot to open its anchored settings popup. It keeps **MIDI
-Output**, **Channel**, **Audio Return**, **Feedback Protection**, and **Advance
-(ms)** together on the left and shows a stereo **Audio Return Level** meter on
-the right. The raw return meter stays live while the popup is open even when
-MON is off and the track is unarmed or muted. If a return is selected and MON
-is already on, keeping this popup open previews clip MIDI through the synth and
-temporarily replaces the corresponding recorded audio. Closing it restores the
-recorded audio and releases preview notes.
+Click the MIDI Out slot to open its settings popup. **MIDI Output**,
+**Channel**, **Audio Return**, **Feedback Protection**, and **Advance (ms)** are
+on the left, with a stereo **Audio Return Level** meter on the right. The meter
+shows the raw return while the popup is open, even when MON is off and the track
+is unarmed or muted. If a return is selected and MON is already on, keeping this
+popup open previews clip MIDI through the synth in place of the recorded audio.
+Closing it restores the recorded audio and releases preview notes.
 
 Audio Return offers **None**, **Default Mono**, **Default Stereo**, and mapped
-physical mono/stereo inputs. An unplugged saved route
-remains shown as unavailable instead of changing to another input. With MON on,
-the missing return stays silent and TayPE raises a warning instead of silently
-substituting another input.
+physical mono/stereo inputs. If the saved route is unplugged, it stays selected
+and shows as unavailable; TayPE does not switch to another input. With MON on,
+the missing return is silent and TayPE shows a warning.
 
 Feedback Protection defaults to **Off** for existing reels. **Playing Synth**
 records MIDI from the synth paired with the selected output but does not send
 that live MIDI back to it. **Playing Controller** ignores MIDI returned by the
-paired synth while other selected inputs—including a separate keyboard through
-**All MIDI**—still pass and record normally. The popup names the protected MIDI
+paired synth. Other selected inputs, including a separate keyboard through
+**All MIDI**, still pass and record normally. The popup names the protected MIDI
 input; **Not found** means TayPE could not safely pair the devices and will not
-guess. Protection applies only to live input. Clip playback and rerender MIDI
-are never filtered by Feedback Protection; return-equipped clips reach the synth
-during editor/popup preview and real-time rerender.
+guess. Protection applies only to live input. It never filters MIDI from clip
+playback or a rerender, so clips with a return still reach the synth during a
+preview in the editor or popup and during a real-time rerender.
 
-The **0–10 ms** manual Advance slider readout shows milliseconds and equivalent
-samples at the current device rate. New inserts default to **0 ms**.
-Positive values send emitted clip MIDI early during playback, preview, and
-real-time rerender; **0** adds no manual advance.
+The manual Advance slider covers **0 to 10 ms** and shows the value in
+milliseconds and in samples at the current device rate. New inserts start at
+**0 ms**, which adds no manual advance. Higher values send clip MIDI early
+during playback, preview, and real-time rerender.
 Tick **Auto** to use the current audio interface round-trip estimate and disable
 the slider. Untick it to adjust the advance manually. The full Auto value is
 shown even when it exceeds 10 ms. When you reopen the popup, Auto is ticked if
 the saved advance matches the current interface estimate.
 Device, Channel, Audio Return, Feedback Protection and Timing changes are refused with a warning
 while a MIDI clip render is pending.
-Double-click the enabled slider to reset it to zero. Changes are saved
-immediately as separate undoable edits. Manual advance is clamped to **0–10
-ms**, including older saved values above that range. Auto can use the full
+Double-click the enabled slider to reset it to zero. Each change is saved at once
+and can be undone on its own. Manual advance is limited to **0 to 10 ms**, and
+older saved values above that are reduced to fit. Auto can use the full
 interface estimate.
 
 ### MIDI Out to an effect plug-in
@@ -388,29 +391,29 @@ names the plug-in; a bounce is refused and the reel is left as it was.
 
 Hardware Insert sends audio out to external gear and returns it to the strip. Choose output and input routes, add trim, optional filtering, recall images, and latency offset. TayPE rejects routes that would overlap the master output. The window still opens if the live I/O mapping is missing, including while Audio Preferences is waiting on an unplugged device, and tells you to open Audio Preferences. Ping, enable, and route changes need a live mapping; they do not ask you to set send and return routes for that case.
 
-You can put more than one Hardware Insert on the same track. Each has its own window; the title includes the slot number so you can tell them apart. Clicking a slot behaves like a plug-in editor: if that window is in front, it closes; if another window is covering it, it comes forward. Hardware Insert windows sit with the rest of the plug-in editors: opening one does not hide the others. Option+P hides and shows Hardware Insert windows with the rest of the plug-in editors; they come back in their previous order and do not jump in front of a plug-in editor unless you click that slot. If a send or return is already used by another Hardware Insert, TayPE keeps the previous routing instead of leaving the menu showing a route it refused.
+You can put more than one Hardware Insert on the same track. Each has its own window; the title includes the slot number so you can tell them apart. Clicking a slot works as it does for a plug-in: if that window is in front, it closes; if another window is covering it, it comes forward. Opening a Hardware Insert window does not hide the other plug-in editors. Option+P hides and shows Hardware Insert windows with the rest; they come back in their previous order and do not jump in front of a plug-in editor unless you click that slot. If a send or return is already used by another Hardware Insert, TayPE keeps the previous routing and the menu goes back to it.
 
-Leave the return route empty and the send still goes out, but nothing comes back: the strip goes quiet at full wet. That is deliberate — passing the dry signal through instead would hide the missing patch, and a take could sound as though it went through gear that was never wired back in. Pull the wet/dry knob back if you want to hear the dry side while you patch.
+Leave the return route empty and the send still goes out, but nothing comes back: the strip goes quiet at full wet. That is deliberate. Passing the dry signal through instead would hide the missing patch, and a take could sound as though it went through gear that was never wired back in. Pull the wet/dry knob back if you want to hear the dry side while you patch.
 
-If you *have* chosen a return route and the interface it points at is missing — unplugged, or the I/O mapping moved — TayPE does the opposite: the strip keeps playing the dry signal so the take stays usable, and records the problem in the session log (**Tools → Session Log**). Check there if a Hardware Insert stops sounding like it is in circuit.
+If you *have* chosen a return route and the interface it points at is missing (unplugged, or the I/O mapping moved), TayPE does the opposite: the strip keeps playing the dry signal so the take stays usable, and records the problem in the session log (**Tools → Session Log**). Check there if a Hardware Insert stops sounding like it is in circuit.
 
-Hardware Insert presets live in `[TAPE_HOME]/Presets/Hardware Inserts`.
+Hardware Insert presets live in `[TAPE_HOME]/Presets/Hardware Inserts`. That is the Presets folder inside your **TayPE User Folder**. See [Getting Started](../getting-started.md) for where to find it.
 
 ## Sidechains
 
-Plugins with sidechain inputs can receive an eligible source tap. Sidechain assignments are part of the insert state and follow the reel.
+If a plugin has a sidechain input, you can choose an eligible source to feed it. Sidechain assignments are part of the insert state and follow the reel.
 
 Archived tracks are never offered as a sidechain source. If a source you chose is archived later, the **Sidechain** selector keeps it and reads, for example, **Kick (archived)**; the plugin hears silence on its sidechain until you unarchive the source. A track routed into an archived bus is still live and still keys.
 
 If a plugin refuses the sidechain you choose, TayPE keeps your choice and the plugin window's **Sidechain** selector says so, for example **Kick — Unavailable: The plug-in refused its sidechain input**. The selector is narrow, so hover over it to read the whole message; that works whether **Popup Help** is on or off. The plugin keeps playing without its sidechain, and the refusal is recorded in the session log (**Tools → Session Log**). TayPE does not ask the plugin again on its own: choose **None** and then the source again, or reload the plugin, to try again.
 
-On bus strips, the input row keeps a **Sender** label for orientation only; bus routing lives in sends and outputs rather than an input picker.
+On bus strips, the input row has a **Sender** label for orientation only. There is no input picker: you route a bus with sends and outputs.
 
 ## Listen Bus
 
 The master strip has an ear button for the global Listen Bus. It is a monitor-only insert rack after the master fader and LaForgé processing, with the same insert mini meters, wet/dry controls, output trim, and gain compensation controls as a channel insert section.
 
-By default the Listen Bus processes the main master monitor path. If you choose a spare stereo hardware output, TayPE taps the master output into the Listen Bus and sends the processed monitor chain to that output while keeping the normal master output time-aligned.
+By default the Listen Bus processes the main master monitor path. If you choose a spare stereo hardware output, TayPE sends the master output through the Listen Bus to that output, and keeps the normal master output in time with it.
 
 Listen Bus settings are saved globally in TayPE, not in the reel, and are not included in normal exports or prints.
 
@@ -420,23 +423,42 @@ The Bypass, Disable, and preset controls in an open Listen Bus plug-in window up
 
 Third-party plugins run in a sandbox helper so a plugin crash is less likely to take the whole app down. Audio keeps going. If a plugin takes the helper down, choose **Tools > Restart Plugin Sandbox**, or the large **Restart Plugin Sandbox** button on the crash report.
 
-Restart always starts a fresh helper and reloads every assigned plugin, including ones you had disabled. TayPE does not keep a live helper that skipped reload, and it does not start a half-empty helper around leftover slots. After a crash, add and enable wait until you restart; remove and disable still work.
+Restart always starts a fresh helper and reloads the plugins that were loaded. A disabled plugin that TayPE had unloaded stays unloaded until you enable it. With **Keep disabled plug-ins hot** on, disabled plugins that were still loaded are reloaded too. After a crash, adding or enabling a plugin waits until you restart; removing and disabling still work.
 
-If you dismiss the crash report while the helper is still down, every enabled plugin row on the mixer — including bypassed — lights red. The plugin that crashed the helper keeps a hot red fill and yellow border. The other lit rows use a quieter red without that border and say the sandbox is down. Disabled plugins stay dim. Restart brings the recoverable ones back.
+If you dismiss the crash report while the helper is still down, every enabled plugin row on the mixer lights red, including bypassed ones. The plugin that crashed the helper keeps a hot red fill and yellow border. The other lit rows use a quieter red without that border and say the sandbox is down. Disabled plugins stay dim. Restart brings the recoverable ones back.
 
-A plugin TayPE positively identified as the crash culprit stays in its slot as Failed. The assignment, on/off, bypass, and last saved sound are unchanged. Failed is not Disable, and it is not written into the reel. The row paints as failed, and a plain click explains why instead of opening the vendor window. Other recoverable plugins come back.
+If TayPE is certain which plugin caused the crash, that plugin stays in its slot as Failed. The assignment, on/off, bypass, and last saved sound are unchanged. Failed is not the same as Disable, and it is not saved in the reel. The row shows as failed, and clicking it tells you why instead of opening the plugin's window. Other recoverable plugins come back.
 
-A plugin can also be stopped until reload, when a buffer size or sample rate change cannot be applied to it or a sidechain change to it cannot be undone, or when an instrument cannot return to live playing after a MIDI clip render. TayPE shows a warning, and the session log (**Tools → Session Log**) names it. While it is enabled, its row on the track strip, the mixer and the Listen Bus shows the same hot red fill and yellow border as a crash culprit, and a plain click explains which change stopped it instead of opening the vendor window. Like Failed, the stop is not written into the reel. TayPE sends the plugin no audio or MIDI, so a stopped instrument is silent and MIDI clip renders through it are refused. On a track with several instruments, a stopped one goes silent and the others keep playing in time; instruments that take their MIDI from a stopped generator go quiet too and never fall back to the notes you play. Two cases silence every instrument on the track until you reload the stopped one. When a buffer size increase stops the track's first instrument, **Tools → Session Log** reports it once and any instrument outputs routed from the track read **Unavailable**. When an instrument cannot return to live playing after a MIDI clip render, the banner names it; TayPE still ends the render, so every other track keeps playing. A stopped effect passes its input through, latency-aligned, and the other plugins on the track keep playing. If TayPE cannot rebuild the chain around it at once, for example while you are recording or printing, the other plugins in its chain pass their input through too until it can; a rebuild during playback may cause a brief audio discontinuity. The plugin stays stopped until you reload it, for example with **Tools > Restart Plugin Sandbox**, or remove it.
+TayPE can also stop a plugin until you reload it. While a stopped plugin is enabled, its row on the track strip, the mixer and the Listen Bus shows the same hot red fill and yellow border as a crash culprit. TayPE shows a warning, and the session log (**Tools → Session Log**) names the plugin. Click the row to see which change stopped it; the plugin's own window does not open.
 
-A plugin that never finishes shutting down cannot hold TayPE up for long. If a plugin is still shutting down after 60 seconds, for example when you open another reel, TayPE stops the sandbox helper the way quitting does, and one warning names the plugin. When you are opening a reel, TayPE starts a new helper and finishes opening it. Otherwise the plugin rows show that the sandbox is down until you choose **Tools > Restart Plugin Sandbox**. The session log (**Tools → Session Log**) names the plugin and what TayPE was doing.
+To bring the plugin back, reload it, for example with **Tools > Restart Plugin Sandbox**. It stays stopped until you reload it or remove it. Like Failed, the stop is not saved in the reel.
 
-A restart can still leave named plugins unavailable. **Plugin Restore Warnings** lists them. That is a complete restart with exclusions, not a silent success. If a plugin had unsaved live changes that died with the sandbox, the list also warns that its recent changes may not have been restored. Choose **OK** to return to the original report, which remains available to send or save. Restarting does not send it.
+A plugin is stopped when one of these happens:
+
+- A buffer size or sample rate change cannot be applied to it.
+- A sidechain change to it cannot be undone.
+- An instrument cannot return to live playing after a MIDI clip render.
+
+TayPE sends a stopped plugin no audio or MIDI. What you hear depends on the plugin:
+
+- **An effect** passes its input through, still in time, and the other plugins on the track keep playing.
+- **An instrument** is silent, and MIDI clip renders through it are refused.
+- **One of several instruments on a track** goes silent and the others keep playing in time. Instruments that take their MIDI from a stopped generator go quiet too, and never fall back to the notes you play.
+
+Two cases silence every instrument on the track until you reload the stopped one:
+
+- A buffer size increase stops the track's first instrument. The session log reports it once, and any instrument outputs routed from the track read **Unavailable**.
+- An instrument cannot return to live playing after a MIDI clip render. The banner names it. TayPE still ends the render, so every other track keeps playing.
+
+If TayPE cannot rebuild the chain around a stopped plugin at once, for example while you are recording or printing, the other plugins in its chain pass their input through until it can. If TayPE rebuilds the chain during playback, you may hear a brief break in the audio.
+
+If a plugin is still shutting down after 60 seconds, for example when you open another reel, TayPE stops the sandbox helper the way quitting does, and one warning names the plugin. When you are opening a reel, TayPE starts a new helper and finishes opening it. Otherwise the plugin rows show that the sandbox is down until you choose **Tools > Restart Plugin Sandbox**. The session log (**Tools → Session Log**) names the plugin and what TayPE was doing.
+
+A restart can finish with some plugins still unavailable. **Plugin Restore Warnings** lists them. If a plugin had unsaved live changes that died with the sandbox, the list also warns that its recent changes may not have been restored. Choose **OK** to return to the original report, which remains available to send or save. Restarting does not send it.
 You can restart during playback; stop recording before restarting.
 
-When the sandbox crashes on a handled fatal signal, the crash feedback report
-includes the sandbox process's best-effort stack trace. Nothing is submitted
-until you choose Send, Copy, or Save in the report window. You can close a
-report while Send is still working; TayPE safely discards the late status
-update when that report window no longer exists.
+When TayPE can get one, the crash report includes a stack trace from the
+sandbox. Nothing is submitted until you choose Send, Copy, or Save in the report
+window. You can close a report while Send is still working.
 
-Plug-in editor windows come to the front without changing the sandbox helper's application role. Switching to another app therefore does not trigger an editor-driven sandbox priority change that can disrupt plug-in DSP. TayPE only performs that focus handoff while TayPE itself is active, so automation does not pull you out of another application.
+TayPE brings a plug-in window to the front only while TayPE is the app you are using. It does not pull you out of another application.

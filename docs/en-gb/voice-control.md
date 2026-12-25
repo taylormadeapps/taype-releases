@@ -1,33 +1,42 @@
 # Voice Control
 
-Voice control is an optional workflow for using TayPE through an AI assistant connected over MCP.
+Voice control is an optional way to use TayPE through an AI assistant connected over MCP.
 
-## Two Modes
+## How It Works
 
-- **Studio mode** is for spoken commands while you are working at the desk.
-- **Brain mode** is for planning, notes, rough session direction, and hands-free setup.
+TayPE does not listen to your voice itself. You speak to your AI assistant, and the assistant controls TayPE.
 
-Both modes depend on an MCP client connected to a running TayPE instance.
+To turn your speech into text, use Dictation in macOS, or your AI client's own voice input if it has one.
+
+The **Call Sign** in **Preferences > MCP** is the word that tells the assistant a command is for TayPE. It is `tape` unless you change it. For example, say "tape, record on track 1".
 
 ## What You Need
 
-You need TayPE running, an MCP-capable AI client, and macOS permissions for any automation that types into another app or triggers shortcuts on your behalf.
+* TayPE, open and running.
+* An AI client that supports MCP.
+* Dictation in macOS, or voice input in your AI client.
 
 ## Setting Up
 
-Use TayPE's connector installer where available, then restart the MCP client and open TayPE before starting the assistant session. The MCP page has the connector details.
+1. Open **Preferences > MCP** and turn on **Enable MCP**. It is off by default.
+2. Read the **Enable MCP Access?** message, then choose **Proceed**. Only applications on this Mac can connect, but they may be able to read and change your session.
+3. Choose **Tools > LLM Integrations > Install Claude Connector** or **Install Codex Connector**.
+4. Restart the AI client.
+5. Keep TayPE open while you use the assistant.
+
+The [MCP page](mcp/README.md) has more about connecting other clients.
 
 ## Example Commands
 
-Try direct musical commands:
+Try commands like these:
 
-- "Add a vocal track and arm it."
+- "Add a track called Vocal."
 - "Turn the selected track down 2 dB."
-- "Open the EQ visualiser for the guitar."
+- "Open the first insert on the guitar."
 - "Create a checkpoint before I try this edit."
 
-Voice control works best when commands are specific, reversible, and tied to visible session state.
+Voice control works best when you are specific, refer to what you can see in the session, and ask for changes you can undo.
 
 ## Permissions
 
-macOS may ask for Accessibility permissions if scripts or shortcuts need to send keystrokes. Grant only what you understand, and keep the workflow local to your machine.
+macOS may ask for Accessibility permissions if you use your own scripts or shortcuts to send keystrokes. Grant only what you understand, and keep the workflow on your own Mac.

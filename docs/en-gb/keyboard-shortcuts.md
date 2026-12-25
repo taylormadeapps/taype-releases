@@ -4,55 +4,8 @@ TayPE ships shortcut profiles. Built-in profiles are read-only; duplicate one in
 
 Standard macOS shortcuts such as undo, copy, paste, and Preferences are handled separately from the editable TayPE shortcut profile.
 
-Your custom JSON assignments are retained exactly when loaded. Missing actions
-are unbound; an empty JSON value also clears a binding. Delete Clip and Toggle
-Clip Disable are the one exception: a profile that does not mention them keeps
-Delete and Backspace for them, so profiles made before these two could be
-changed still delete and disable clips. An empty value clears them as usual.
-Custom profiles never
-inherit shortcuts from Default. New actions stay unbound until you assign them. After external
-edits, use **Reload** in Preferences > Keybindings. If reloading fails, TayPE
-keeps the working bindings and shows a warning. If the selected profile cannot
-load when TayPE starts, it uses Default and warns you. The original file stays
-available for repair, with details in Session Log. TayPE keeps that profile as
-your choice and tries it again the next time it starts, so once you repair the
-file it loads as usual. If keybindings fail to load
-or prepare while TayPE starts, the warning stays on the transport bar until you
-next change your keybindings or another warning appears. If the only problem
-was copying the shipped profiles into your keybindings folder, a successful
-**Open Folder** in Preferences > Keybindings also clears it. Conflicts or
-unknown actions in your profile at startup show a short warning once the TayPE
-window is on screen.
-If loading your keybindings runs into
-more than one problem at once, one warning says how many and Session Log lists
-each of them.
-
-A valid profile with conflicting shortcuts still loads. A warning tells you
-how many conflicts were found; Session Log identifies the competing actions.
-The selected profile's explicit assignments and fixed shortcuts are included.
-For example, assigning both Split and Bounce Clips to B produces a conflict.
-Omitting Bounce leaves it unbound and reserves no key. The file is never rewritten to resolve a conflict.
-
-A profile entry naming an action TayPE does not have, such as a misspelt
-`play_puase`, does nothing, but the profile still loads. A warning names the
-profile and says how many unknown actions it has; Session Log lists each name.
-TayPE never removes these entries from your file, so correct or delete them in
-the JSON file and use **Reload**.
-
-Keys deliberately owned by different editing contexts remain valid: Q quantises
-in the MIDI editor and toggles video in the arranger; L applies MIDI Legato and
-sets the arranger loop. Split, Duplicate and zoom follow their editor context,
-including in a MIDI editor left open while the main window is minimised.
-
-When a sandboxed plug-in editor becomes active, its hosted view receives the
-keyboard so the plug-in handles its own shortcuts first. Unhandled keys go to
-an open MIDI editor, then the arranger. An ARA editor forwards unused keys to
-the arranger; TayPE requires the MIDI editor closed before opening ARA.
-
-Industry Standard Bruh uses **Cmd+Option+B** for Print Mix and
-**Cmd+Option+Shift+B** for Bounce Tracks to Stem. Default uses **Cmd+P** and
-**Cmd+B**, respectively. Track bounce asks for confirmation before archiving
-the selected source tracks; Print Mix opens the Export window.
+The tables list the Default profile. To change shortcuts or make your own
+profile, see [Customising Shortcuts](#customising-shortcuts).
 
 ## Default Shortcuts
 
@@ -64,10 +17,11 @@ the selected source tracks; Print Mix opens the Export window.
 | P | Play / pause (blocked while recording) |
 | Z | Stop / escape pass |
 | Return | Record |
+| None in Default, Return in Industry Standard Bruh | Return to Zero: stop playback and move the playhead to the selected Cut's zero point |
 | Home / Fn+Left | Absolute timeline start (0.0) in the arranger, far-left mixer channel, or focused MIDI clip start (revealed in the piano roll) |
 | End / Fn+Right | Last clip boundary in the arranger, far-right mixer channel, or focused MIDI clip end (revealed in the piano roll) |
-| Page Up / Fn+Up | Top arranger track, page mixer panels upward, RTZ in Reels, or highest used MIDI note |
-| Page Down / Fn+Down | Bottom arranger track, page mixer panels downward, last clip boundary in Reels, or lowest used MIDI note |
+| Page Up / Fn+Up | Top arranger track, page mixer panels upward, return to zero in Tape Mode, or highest used MIDI note |
+| Page Down / Fn+Down | Bottom arranger track, page mixer panels downward, last clip boundary in Tape Mode, or lowest used MIDI note |
 | Cmd+P | Print mix |
 | Cmd+Option+P | Print loop |
 | Option+P | Hide or restore all open plug-in windows from anywhere in TayPE |
@@ -76,7 +30,7 @@ the selected source tracks; Print Mix opens the Export window.
 | Cmd+/ | Set cut zero at playhead |
 
 While the MIDI editor is active, Home, End, Page Up, and Page Down stay with
-the piano roll in normal, maximised, and full-screen window postures. Moving
+the piano roll, whether its window is normal, maximised or full screen. Moving
 focus away, minimising, or closing the editor returns them to the main window.
 `,` and `.` still jump markers and loop braces, and they also stop at the open
 clip's start and end. The editor ruler shows the same markers and loop braces
@@ -89,8 +43,8 @@ tick and do not scroll the piano roll.
 Plain Up and Down move selected MIDI notes by one semitone. Cmd+Up and Cmd+Down
 move them by one octave.
 Plain L applies Legato to selected notes, or every note when none are selected.
-Within each MIDI channel, every note or simultaneous chord onset extends to the
-next chronological target onset regardless of pitch. The final selected onset
+Within each MIDI channel, each of those notes or chords extends to the start of
+the next one, whatever its pitch. The note or chord at the final selected onset
 stays unchanged even when later unselected notes exist.
 In the MIDI editor, L never triggers the arranger's Loop Selected action.
 Escape clears selected MIDI notes first and keeps the editor open. Press Escape
@@ -116,6 +70,12 @@ quit process directly.
 On a Mac laptop, the key marked Delete is Backspace (`⌫`). Press `Fn+⌫` for
 Forward Delete. The tables below show Default. Industry Standard Bruh uses
 Forward Delete for deletion and Backspace for disable, mute or archive.
+
+Industry Standard Bruh also uses different split keys: `B` at the playhead,
+`Cmd+E` at the loop braces, `Cmd+Shift+E` for all clips at the playhead and
+`Cmd+Option+E` for all clips at the loop braces. `Shift+\` splits at the grid in
+both profiles. In Industry Standard Bruh, press `Option+Shift+B` to bounce the
+selected clips to a stem.
 
 Duplicate in the Edit menu follows the same window focus as its shortcut:
 selected notes in the MIDI editor, or selected clips and automation points in
@@ -149,11 +109,15 @@ and Cmd+Shift+Z do.
 |---|---|
 | Split at playhead: the selected clips; with no clip selection, every clip on the selected tracks, or on every track that is not archived when no track is selected, leaving the pieces unselected | `\` |
 | Split selected clips at loop braces | `Cmd+\` |
-| Split selected clips at visible grid | `Cmd+Shift+\` |
+| Split selected clips at visible grid | `Shift+\` |
 | Split all clips at playhead (archived tracks are left alone) | `Option+\` |
 | Split all clips at loop braces (archived tracks are left alone) | `Cmd+Option+\` |
 | Toggle fade | F |
 | Slip waveform inside fixed clip | Cmd+Option+drag clip body |
+| Copy a clip to a new position | Option+drag clip body |
+| Disable or enable a clip (on a comp take, mute or promote it) | Option+click clip |
+| Pitch selected clips up / down one semitone | Option+Up / Option+Down |
+| Pitch selected clips up / down one octave | Option+Shift+Up / Option+Shift+Down |
 | Duplicate selected clips / automation points / MIDI notes | D |
 | Select clips on selected tracks | Cmd+Shift+A |
 | Join clips | J |
@@ -163,6 +127,7 @@ and Cmd+Shift+Z do.
 | Disable selected clips | Forward Delete |
 | Delete selected clips | Backspace |
 | Cut / copy / paste selected clips or automation points | Cmd+X / Cmd+C / Cmd+V |
+| Deselect automation points first, then clips, then tracks, one step per press | Escape |
 
 ### Tracks
 
@@ -175,13 +140,18 @@ and Cmd+Shift+Z do.
 | Rerender every MIDI clip on the selected tracks | Cmd+Shift+H |
 | Offline bounce selected tracks to stem | Cmd+B |
 | Archive selected track | Cmd+Forward Delete |
-| Delete selected track | Cmd+Backspace |
+| Delete every selected track (never the Master) | Cmd+Backspace |
 | Move selected track up / down | Cmd+Option+Up / Cmd+Option+Down |
 | Toggle grouped track controls | Cmd+G |
 
 Industry Standard Bruh uses **Cmd+Shift+N** to open Bulk Add Tracks and
 **Cmd+Ctrl+Shift+N** to add one audio track immediately. Default uses **Cmd+T**
 and **T**, respectively.
+
+Industry Standard Bruh uses **Cmd+Option+B** for Print Mix and
+**Cmd+Option+Shift+B** for Bounce Tracks to Stem. Default uses **Cmd+P** and
+**Cmd+B**, respectively. Track bounce asks for confirmation before archiving
+the selected source tracks; Print Mix opens the Export window.
 
 ### Loop, Markers, and Navigation
 
@@ -213,8 +183,6 @@ and **T**, respectively.
 | Toggle contextual E-Zoom | E |
 | Toggle snap | S |
 | Toggle snap mode | Option+S |
-| Toggle Razor Mode: right-click in the arranger cuts clips at the pointer | `Shift+\` |
-| Toggle Grid Through Clips: show the beats grid across your clips | Shift+G |
 | Snap grid finer / coarser | Shift+. / Shift+, |
 | Toggle Auto grid | Shift+R |
 | Toggle ruler time/beats | R |
@@ -223,7 +191,6 @@ and **T**, respectively.
 | Toggle Tape Mode | Cmd+M |
 | Toggle LaForgé mastering meter | Option+M |
 | Toggle channel strip | I |
-| Show or hide master strip | Cmd+I |
 | Open virtual keyboard | K |
 | Detach mixer | Cmd+Shift+M |
 | Toggle high contrast | Cmd+K |
@@ -248,8 +215,10 @@ local: Reset fits the used note range, and Maximum uses the largest note rows.
 | Mouse wheel | Vertical scroll or focused lane scroll |
 | Cmd+wheel | Horizontal zoom |
 | Option+wheel | Vertical zoom anchored to the selected track, or the pointer when enabled in General preferences |
-| Right-drag horizontally | Timeline pan (while Razor Mode is on: in the lower half of the ruler, or anywhere in Automation View) |
-| Right-drag vertically | Timeline zoom (while Razor Mode is on: in the lower half of the ruler, or anywhere in Automation View) |
+| Cmd+Option+wheel | Horizontal and vertical zoom together |
+| Right-click in the timeline | Move the playhead there, even over a clip |
+| Right-drag horizontally | Timeline pan |
+| Right-drag vertically | Timeline zoom |
 
 ### Utility Windows and Session Tools
 
@@ -264,13 +233,15 @@ local: Reset fits the used note range, and Maximum uses the largest note rows.
 | Toggle Auto Monitor | Shift+; |
 | Select all in current context | Cmd+A |
 | Open Preferences | Cmd+, |
+| Save Checkpoint | Cmd+S |
+| Open the Reel Browser | Cmd+R |
 | Close the current reel | Cmd+W |
 
 ## Customising Shortcuts
 
 **Help → Keyboard Shortcuts** lists every configurable action for the active profile,
-including unbound actions, alongside every fixed shortcut: the same fixed
-shortcuts the visual editor lists. Shortcuts show their modifiers in macOS
+including unbound actions, and every fixed shortcut, the same ones the visual
+editor lists. Shortcuts show their modifiers in macOS
 order, Control, Option, Shift, Command (⌃⌥⇧⌘), whatever order your JSON file
 uses, so `cmd+shift+z` reads ⇧⌘Z; popup help uses the same order, such as
 Shift+⌘+M. For a built-in profile, Help's footer says built-in profiles are
@@ -286,8 +257,8 @@ page the title, TayPE Cheat Sheet, sits between the Ruminant Audio Works and
 TayPE logos with "Profile:" and the profile's name under it; page numbers are at
 the foot. It lists Help's sections in two columns: every action that has a shortcut in the profile
 and every fixed shortcut, named and written as Help shows them. Actions without
-a shortcut, and sections with nothing to list, are left out. The text in the
-PDF is real text, so you can search it and copy from it. If the PDF cannot be
+a shortcut, and sections with nothing to list, are left out. You can search
+the PDF and copy text from it. If the PDF cannot be
 saved, for example in a folder you cannot write to, TayPE says so and why, the
 Session Log has the details, and nothing is left half-written. If the PDF is
 saved but your drive does not confirm it, TayPE keeps it and warns you that a
@@ -326,8 +297,8 @@ MIDI editor** or **Main window**.
 
 Numeric keypad keys are separate keys. A keypad key does only what a shortcut
 for that keypad key says, in every TayPE window, and a main-keyboard key never
-runs a keypad shortcut. Default has no keypad shortcuts, so its keypad no longer jumps to
-markers, records or zooms; the main keyboard's digits, `-`, `=`, `.`, `,`, `/`
+runs a keypad shortcut. Default has no keypad shortcuts, so its keypad does not jump to
+markers, record or zoom; the main keyboard's digits, `-`, `=`, `.`, `,`, `/`
 and Return keep their shortcuts. In Industry Standard Bruh, keypad 7 toggles
 the metronome and the main 7 goes to marker 7. **Record Shortcut** records a
 keypad key as that keypad key, shown as Num 7, Num Enter and so on, and a
@@ -348,7 +319,58 @@ assignments. If the JSON changes outside this window, Apply refuses to overwrite
 it. A failed save keeps the draft open. **Edit JSON** remains available in
 Preferences.
 
-TayPE validates shortcut files. A failed reload keeps the working bindings; a failed startup load uses Default with an explanatory warning. The earlier single-file keybindings.json is imported once into a profile whose resulting assignments are all explicit. That imported profile leaves Razor Mode and Grid Through Clips without a shortcut, so neither takes `Shift+\` or `Shift+G` away from an action your old file put there; add them in the editor if you want them. Ordinary profile reads do not migrate or rewrite your file.
+### Custom profiles
+
+A custom profile has only the shortcuts saved in it. It never borrows missing
+ones from Default. An action that the profile leaves out or leaves empty has no
+shortcut. When an update adds a new action, it has no shortcut in your custom
+profile until you assign one.
+
+Delete Clip and Toggle Clip Disable are the one exception. A profile made before
+these two could be changed does not mention them, so they keep their original
+keys. In that profile, Forward Delete deletes the selected clips. Backspace, the
+key marked Delete on a Mac laptop, disables or enables them. This is the reverse
+of Default. If your profile leaves either action empty, it has no shortcut.
+
+If you change a profile's file with **Edit JSON**, choose **Reload** in
+**Preferences > Keybindings** afterwards. If the reload fails, TayPE keeps the
+shortcuts that were working and shows a warning.
+
+If TayPE cannot load your profile when it starts, it uses Default and warns you.
+Your file is left as it is so that you can repair it, and Session Log has the
+details. TayPE keeps that profile as your choice and tries it again the next
+time it starts, so once you repair the file it loads as usual.
+
+A warning that your keybindings failed to load at startup stays on the transport
+bar until you next change your keybindings or another warning appears. If the
+only problem was copying the built-in profiles into your keybindings folder, a
+successful **Open Folder** in **Preferences > Keybindings** also clears it. If
+there is more than one problem at once, one warning says how many and Session Log
+lists each of them.
+
+A profile with conflicting shortcuts still loads. For example, giving both Split
+and Bounce Clips the key B is a conflict. A warning tells you how many conflicts
+were found, and Session Log names the competing actions. Conflicts with the fixed
+shortcuts count too. TayPE never changes your file to settle a conflict.
+
+If the file names an action TayPE does not have, such as a misspelt one, that
+entry does nothing and the rest of the profile still loads. A warning names the
+profile and says how many unknown actions it has, and Session Log lists each name.
+TayPE never removes these entries, so correct or delete them with **Edit JSON**,
+then choose **Reload**.
+
+When TayPE starts, a warning about conflicts or unknown actions shows for a short
+time once the TayPE window is on screen.
+
+Some keys do a different job in each editor, and that is not a conflict. Q
+quantises in the MIDI editor and toggles video in the arranger. L applies Legato
+in the MIDI editor and sets the loop in the arranger. Split, Duplicate and zoom
+act in the editor you are using, including a MIDI editor left open while the main
+window is minimised.
+
+If you update from an early version that kept your shortcuts in a single file,
+TayPE imports that file once and writes out every shortcut in the new profile.
+Apart from that import, loading a profile never changes your file.
 
 ## Play/Stop Mode
 
@@ -363,16 +385,17 @@ Sooper-Looper, Space still stops, following your Record Stop Mode.
 
 ## Record Stop Modes and Record Modes
 
-Right-click **Stop** to choose Record Stop Mode. **Return** commits and returns,
-**Punch** commits and parks at the end, and **Do-Over** restarts after
-discarding the just-recorded pass when you press Record again. **Z** always
+Right-click **Stop** to choose Record Stop Mode. **Return** commits and returns.
+**Punch** commits and parks at the end of the take when you press Stop. Press
+Record again instead to punch out while playback carries on. **Do-Over** restarts
+after discarding the just-recorded pass when you press Record again. **Z** always
 stops safely.
 
 Right-click **Record** to choose Record Mode. **Auto Punch** records linearly
 and uses the loop braces as a punch window when Loop is enabled. **Comp**
 creates comp history with or without Loop. **Dub** creates layered Don't Comp
 takes with or without Loop and adds live lap feedback when Loop is enabled.
-**Sooper-Looper** keeps its existing loop-required armed-track workflow.
+**Sooper-Looper** records your armed tracks and needs Loop on.
 
 ## Virtual Keyboard Mode
 
@@ -384,22 +407,25 @@ When the virtual keyboard popup is open, QWERTY note keys and other unmodified l
 
 ## Floating Windows
 
-Floating windows such as the EQ Visualiser, Performance Monitor, Hardware Insert recall, video reference, MIDI Monitor, Melodyne, MIDI editor, and plugin editors keep enough shortcut pass-through for transport and common session actions while protecting text fields and plugin focus.
+Transport and common session shortcuts still work from floating windows such as the EQ Visualiser, Performance Monitor, Hardware Insert recall, video reference, MIDI Monitor, Melodyne, MIDI editor, and plugin editors. They do not interfere with text fields or plugin focus.
 
 Option+P remains available while a TayPE dialog, picker, text field, or hosted
-plug-in editor has focus. TayPE-owned auxiliary windows temporarily sit above
-the plug-in stack while active; leaving them restores the previous plug-in
-order without stealing focus. A Print Mix export window owns a stronger
-visibility lease: plug-in windows stay hidden until that export window closes.
+plug-in editor has focus. TayPE's own auxiliary windows sit above the
+plug-in windows while active; leaving them restores the previous plug-in
+order without stealing focus. While a Print Mix export window is open, plug-in
+windows stay hidden.
 
 When a plug-in window is in front, the plug-in editor gets first refusal on
 ordinary keys, including native VST3 views. Toolbar buttons on that window do
 not keep keyboard focus after you click them. Any key the plug-in does not
-consume, including repeats and the matching key-up, is offered to a visible,
-non-minimised MIDI editor first. MIDI-local
+use, including repeats and the key release, goes to a visible,
+non-minimised MIDI editor first. Its own
 Return, Quantise, note navigation and editing, clipboard, split, duplicate, and
-pitch-row zoom therefore stay with the MIDI editor; unhandled keys continue to
-the global shortcut path. Escape still closes the plug-in window first.
+pitch-row zoom therefore stay with the MIDI editor; keys it does not use go on
+to the global shortcuts. Escape still closes the plug-in window first.
+
+An ARA2 editor such as Melodyne passes the keys it does not use to the arranger.
+Close the MIDI editor before you open an ARA2 editor.
 
 When a frontmost plug-in window closes, a visible, non-minimised MIDI editor
 regains focus. If none is available, focus returns to TayPE's main window.

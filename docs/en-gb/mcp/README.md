@@ -1,34 +1,38 @@
 # MCP Integration
 
-TayPE exposes a Model Context Protocol surface so AI clients and local tools can control a running TayPE session.
+TayPE supports the Model Context Protocol (MCP), so AI clients and local tools can control a running TayPE session.
 
 ## How It Works
 
-The MCP bridge connects your client to the running app. Tool calls can query session state, control transport, create tracks, edit clips, manage inserts, work with reels, and change view state.
+The MCP bridge connects your client to the running app. The tools can read the session, control the transport, create tracks, edit clips, manage inserts, work with reels, and change the view.
 
 ## Connecting
 
-Use TayPE's connector installer where available for your MCP client, then restart the client and keep TayPE running while you use the tools.
+MCP is off until you turn it on. To connect an assistant:
 
-The desktop connector installers live under **Tools > LLM Integrations**.
+1. Open **Preferences > MCP** and turn on **Enable MCP**.
+2. Read the message that appears, then press **Proceed**. Only applications on this Mac can connect. A connected application may read your session and change it, so check its privacy policy first.
+3. Open **Tools > LLM Integrations** and choose the connector installer for your assistant: **Install Claude Connector** or **Install Codex Connector**.
+4. Restart Claude Desktop or Codex.
+5. Keep TayPE running while you use the assistant.
 
-Manual client configuration is possible for MCP clients that support stdio bridge commands. Use the connector workflow first unless you know you need manual setup.
+Manual client configuration is possible for MCP clients that support stdio bridge commands. Use the connector installer first unless you know you need manual setup.
 
-`initialize` reports the bridge binary: product version, beta number, protocol 2.0.0 (2026-09-11), catalogue fingerprint, executable path, and `taype_home` (the user's TayPE Home folder, with child folders for Reels, Prints, bounces, NAM, Grooves, IRs, and more). It is not Application Support and not the process working directory. `tools/list` is that bridge's compiled catalogue. It is not proof of the running app. The first app-backed tool call checks that the bridge and app match. A mismatch fails loudly with both identities and paths; restart TayPE and point the client at this build's `taype-mcp`. Personalities are optional mixing/production working styles; call `get_personality` after initialize if you want the active one.
+If your assistant reports that it and TayPE do not match, restart TayPE, run the connector installer again, then restart the assistant.
 
 ## Concepts
 
 ### Stop To Edit
 
-Some edits are safe during playback. Others require transport to stop. Recording is stricter than playback because TayPE protects the active take.
+Some edits are safe during playback. Others need the transport stopped. Recording is stricter than playback, to protect the take.
 
 ### Transactions
 
-Use transactions when a tool or assistant needs several edits to land as one undoable operation.
+Use a transaction when a tool or assistant makes several edits that should undo in one step.
 
 ### Feedback
 
-MCP includes a feedback tool so an assistant can prepare a user-visible problem report or suggestion without hiding what will be sent.
+MCP includes a feedback tool so an assistant can send a problem report or suggestion for you. The assistant should show you the full report and ask before it sends anything. See [Utilities](utilities.md).
 
 ## Tool Areas
 
