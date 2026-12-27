@@ -1,0 +1,99 @@
+/* TayPE's January offer sits outside the regional price widget. */
+.taype-sale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem clamp(1rem, 3vw, 2rem);
+    padding: .75rem 1rem;
+    background: linear-gradient(100deg, #211910, #332617 50%, #211910);
+    color: var(--text);
+    line-height: 1.3;
+    text-align: center;
+}
+
+.taype-sale-offer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: .125rem .65rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+}
+
+.taype-sale-offer strong {
+    color: var(--brass);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.taype-sale-code {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    color: var(--brass);
+    font-weight: 750;
+    letter-spacing: .05em;
+    user-select: all;
+    -webkit-user-select: all;
+}
+
+/* Match RAW's green Buy controls without registering another checkout. */
+.taype-sale .taype-sale-buy {
+    display: inline-flex;
+    min-block-size: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem 1.5rem;
+    border-radius: .35rem;
+    background: #387638;
+    box-shadow: inset 0 0 0 1px #6ec96e;
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.taype-sale .taype-sale-buy:hover { background: #3e7f3e; }
+.taype-sale .taype-sale-buy:active { background: #336b33; }
+.taype-sale .taype-sale-buy:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* The consent prompt already clears the fixed menu when it's present. */
+nav + #main > .taype-sale {
+    margin-block-start: calc(var(--nav-anchor-offset) - 24px);
+}
+
+/* Without the site's menu measurement, let the menu reserve its own height. */
+html:not([data-site-locale]) nav:has(+ #main > .taype-sale) {
+    position: sticky;
+}
+
+html:not([data-site-locale]) nav:has(+ #main > .taype-sale) + #main > .taype-sale {
+    margin-block-start: 0;
+}
+
+#main > .taype-sale + .hero {
+    min-height: auto;
+    padding-block: clamp(2rem, 5vw, 4rem) 3rem;
+}
+
+/* Keep the full studio image and wordmark in the first desktop viewport. */
+@media (min-width: 581px) and (any-hover: hover) {
+    #taype-landing > .taype-sale + .session-hero {
+        max-inline-size: max(20rem, (var(--hero-available-height) - 4.25rem) * 5 / 4);
+    }
+}
+
+@media (max-width: 42rem) {
+    .taype-sale-offer { flex-basis: 100%; }
+    .taype-sale .taype-sale-buy { padding-inline: 1rem; }
+}
+
+@media (max-width: 23rem) {
+    .taype-sale { padding-inline: .75rem; column-gap: .625rem; }
+    .taype-sale .taype-sale-buy { padding-inline: .75rem; }
+}
