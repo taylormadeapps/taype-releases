@@ -3,27 +3,27 @@
 # Consumed by LLMs, CI systems, and tooling.
 
 [release]
-version = "1.6.2"
-date = "2026-12-10"
-commit = "2df4e905"
+version = "1.6.3"
+date = "2026-12-25"
+commit = "32c6abf6"
 
 summary = """\
-**The free evaluation is now 30 days.** If you first launched TayPE before 13 December 2026, you keep your 90 days, and the licensing window shows how long your own evaluation runs.
-**LaForgé's High Quality mode now holds the true peak at the Safe or Hot ceiling,** so the transients that oversampling rebuilds no longer go over. Delay compensation includes its short lookahead, so prints and stems stay sample-aligned.
-**Max True Peak now reads to the ITU-R BS.1770 true-peak standard.**
-**Updated licence terms (revision 2026-12-10):** a 30-day evaluation, and a note that your statutory rights as a consumer still apply.
+**Mono channel EQ is fixed.** On mono tracks, the filters and EQ bands were being applied twice. When you open an older reel, TayPE asks to upgrade it. To compensate, the upgrade sets both filters on mono tracks to 24 dB/oct and doubles the EQ band gains and their automation, up to ±18 dB. Check your mix afterwards, as some EQ curves can change. Upgraded reels need TayPE 1.6.3 or later.
+**Choose 12 or 24 dB/oct filters.** The LO and HI filters each have a 24 dB switch on every mixer strip, in the EQ window and in Taype EQ. You can automate both.
+**Autosave counts time spent playing.** The snapshot timer now starts at your first unsaved edit and keeps running during playback. If it runs out while you are playing or recording, TayPE saves at the next safe stop.
+**Safer reel history and packing.** TayPE won't switch to an older revision if that would remove recovered clip data the revision still needs. Packing stops and tells you why if a checkpoint can't be saved or read.
+**Older packed reels upgrade safely.** Opening one now shows the usual upgrade prompt and works on a private copy, so the original archive stays unchanged.
+**Cleaner print starts.** The master limiter is cleared before each print, so audio left over from playback can't carry into the start.
+**TONE3000 shows the model type you chose.** With **Use A2 models** off, you get original NAM models again.
+**MCP can set the filter slopes,** and changing only the mid EQ band now works.
 """
 
-# Verbatim git log since v1.6.1.
+# Verbatim git log since v1.6.2.
 git_log = """\
-797ca98f Shorten the evaluation to 30 days and hold LaForgé's true peak in Quality
-f8b5ddf4 Track taype-releases ops updates from render_redux
-5c18f7f4 Track the published Harmonculus website update
-3f02eaa5 Track the published Harmonculus website update
-3f6ed4cd Track the published Harmonculus website update
-2fd742ee Record the published New Tricks website revision
-5d8a180a Record the current TayPE website revision
-f592cfea Record the published TayPE website update
-f7ed215e Record RAW audit remediation and prepare next build terms
-2bc453ee Track taype-releases v1.6.1
+12d3a00a Move the clang-format pin to 23.1.8
+7bad8038 Track taype-releases with unstable merged
+9f79801e Beta checkpoint v1.6.3b1
+73749b86 Set the 1.6.3 development version and reject stale custom installers
+070f0bfe Correct mono EQ, protect reel history and isolate test sessions
+3230edeb Track taype-releases v1.6.2
 """

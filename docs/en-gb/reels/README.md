@@ -51,3 +51,7 @@ If someone sends you a `.tpak` in an older reel format, open it in TayPE and cho
 ## Reel Browser
 
 The reel browser lists recent and known reels, shows status, and gives access to open, duplicate, rename, reveal, and history operations.
+
+If a newer version of TayPE has upgraded a template, an older version can still use it. TayPE makes the new reel from the template's last compatible checkpoint. If there is none, it uses its own built-in default template. A message tells you which one was used, and the template itself does not change.
+
+If **Open last reel on startup** is on and that reel needs a newer version of TayPE, the reel browser opens instead.

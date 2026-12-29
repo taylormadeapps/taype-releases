@@ -3,45 +3,45 @@
   "plugins": [
     {
       "name": "Taype Rooms",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "Ache-Delay",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "T-Clipper",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "Taype Drive",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "Taype EQ",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "Taype Comp",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "platform": "mac",
       "download_url": "https://taype.ruminantaudioworks.com/product/#download",
-      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.2"
+      "release_notes_url": "https://github.com/taylormadeapps/taype-releases/releases/tag/v1.6.3"
     },
     {
       "name": "Vintage Vocoder FX",

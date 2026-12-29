@@ -14,4 +14,6 @@ Start here:
 * [Reels](reels/) for saving, checkpoints, packing, thinning, and upgrades.
 * [MCP Integration](mcp/) if you want an AI client or script to drive TayPE.
 
+To read offline, download the [latest PDF of this manual](https://github.com/taylormadeapps/taype-releases/releases/latest/download/TayPE-Manual.pdf).
+
 TayPE autosaves your reel as you work. There is no separate save ritual: make the record, and TayPE keeps the session state moving with you.
