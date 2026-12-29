@@ -1,0 +1,53 @@
+/* French typesetting adjustments to the A4 manual stylesheet. */
+.contents li { line-height: 1.27 }
+.contents .depth0 { margin-top: .85mm }
+section { line-height: 1.45 }
+section h2 { margin-top: 6.5mm }
+section h3 { margin-top: 5mm }
+h1, h2, h3, h4 { break-inside: avoid }
+li { orphans: 2; widows: 2 }
+h3 code { font-size: 10.4pt; font-weight: bold }
+
+/* Keep names intact and parameter labels with the table that follows. */
+th, td { overflow-wrap: normal }
+td code { font-size: 8.1pt }
+thead { break-after: avoid }
+tr:first-child { break-before: avoid }
+p.table-label { break-after: avoid; margin-bottom: 1.5mm }
+section.page-getting-started th:first-child { width: 16% }
+section.page-getting-started th:nth-child(2) { width: 49% }
+section.page-control-surfaces th:first-child { width: 25% }
+section.page-vintage-vocoder th:first-child { width: 15% }
+section.page-stem-splitter th:first-child { width: 24% }
+
+/* The transport table lists shortcuts first. The other tables list actions first. */
+section.page-keyboard-shortcuts table { table-layout: fixed }
+section.page-keyboard-shortcuts th:first-child { width: 27% }
+section.page-keyboard-shortcuts table:nth-of-type(n+2) th:first-child { width: 59% }
+section.page-keyboard-shortcuts table:nth-of-type(6) th:first-child { width: 37% }
+section.page-keyboard-shortcuts th, section.page-keyboard-shortcuts td { padding: 1.35mm 1.9mm }
+
+section[class^=page-mcp-] table { margin-bottom: 3.2mm }
+section[class^=page-mcp-] h3 { margin: 4.5mm 0 1.7mm }
+section[class^=page-mcp-] th:first-child { width: 30% }
+section[class^=page-mcp-] table code, section[class^=page-mcp-] h3 code { white-space: nowrap }
+section[class^=page-mcp-] th, section[class^=page-mcp-] td { padding: 1.3mm 1.8mm }
+
+/* Keep short chapters together and avoid a few lines on a separate page. */
+section.page-voice-control, section.page-timeline-video-reference { line-height: 1.39 }
+section:is(.page-voice-control,.page-timeline-video-reference,.page-mcp-personalities) h2 { margin: 5mm 0 2mm }
+section:is(.page-voice-control,.page-timeline-video-reference,.page-reels-reel-upgrades,.page-mcp-personalities) p { margin-bottom: 2.2mm }
+
+section:is(.page-getting-started,.page-timeline-readme,.page-timeline-automation,.page-reels-readme,.page-vintage-vocoder) { line-height: 1.41 }
+section:is(.page-getting-started,.page-timeline-readme,.page-timeline-automation,.page-reels-readme,.page-vintage-vocoder,.page-mcp-view-and-session) p { margin-bottom: 2.5mm }
+section:is(.page-getting-started,.page-timeline-readme,.page-vintage-vocoder) h2 { margin: 5.5mm 0 2mm }
+section.page-mcp-personalities h2:nth-of-type(3) { break-before: page }
+section.page-timeline-recording h2:nth-last-of-type(2) { break-before: page }
+section.page-reels-reel-upgrades { line-height: 1.35 }
+section.page-reels-reel-upgrades h2 { margin: 4mm 0 1.7mm }
+section.page-reels-reel-upgrades h1 { margin-bottom: 4mm }
+
+section.page-mcp-view-and-session { line-height: 1.38 }
+section.page-mcp-view-and-session h3 { margin: 3.8mm 0 1.1mm }
+section.page-mcp-view-and-session h2 { margin: 4mm 0 1.4mm }
+section.page-mcp-view-and-session table { margin: 0 0 2.5mm }

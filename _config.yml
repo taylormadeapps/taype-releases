@@ -1,1 +1,5 @@
 url: https://taype.ruminantaudioworks.com
+
+# The French manual is a translation draft for review.
+exclude:
+  - docs-source/fr-fr
