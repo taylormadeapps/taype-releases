@@ -284,6 +284,17 @@ print carries on. Press Stop to cancel the print. While a pass is printing,
 the transport shows it playing, so Space, which plays and stops, stops it and
 cancels the print as Stop does. Only a Live print plays.
 
+While a pass is printing it is using your plug-ins, so TayPE won't let you add,
+remove, disable, enable or move one, use Undo or Redo, or delete a track. The
+channel strip won't change a track's routing, preamp mode, name, tags or colours
+either. The transport says that a print is still running, and nothing changes.
+Wait for the print to finish, or cancel it, then try again. The same goes while
+**Bounce Clips to Stem**, **Bounce Tracks to Stem** or flattening a comp bus is
+rendering.
+
+An Offline print, those bounces and flattening a comp bus don't start while a
+plug-in is still loading. TayPE says so. Start again when the plug-in has loaded.
+
 ## When an Offline print cannot write a file
 
 An Offline print writes each of its files on its own. If one file cannot be
