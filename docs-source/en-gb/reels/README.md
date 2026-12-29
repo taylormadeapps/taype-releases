@@ -88,7 +88,7 @@ To get a deleted reel back:
 
 To start from a template, choose **From Template...**, pick one and choose **Select Template**. Then choose a name and location. The new reel is separate, so changing it does not change the template. The same commands are in the **File** menu as **Create from Template...** and **Manage Reel > Save Reel as Template...**.
 
-If a newer version of TayPE has upgraded a template, an older version can still use it. TayPE makes the new reel from the template's last compatible checkpoint. If there is none, it uses its own built-in default template. The first time, a message tells you which one was used. The template itself does not change.
+If a newer version of TayPE has upgraded a template, an older version can still use it. TayPE makes the new reel from the template's last compatible checkpoint. If there is none, it uses its own built-in default template. A message tells you which one was used, and the template itself does not change.
 
 ### Starter Reels
 
