@@ -16,8 +16,9 @@ The website takes its displayed version and the matching **Release notes** link
 from the installer URL in `assets/site.js`. The existing release procedure
 updates that URL and the static installer links together.
 
-The pricing cards state the number of major versions included. The
-[Licensing](https://taype.ruminantaudioworks.com/licensing/) page uses
+Select **Details** beside “Includes 2 major versions of updates” on the homepage or either
+pricing card to open the [Licensing](https://taype.ruminantaudioworks.com/licensing/)
+page in the selected language. The page uses
 `release.toml` to distinguish the current release from the next one. Edit `locales/licensing.json` for shared copy. The Era 1
 example is historical and stays fixed. Run `scripts/render_site_locales.py`
 after changing the release or copy, then run it with `--check` to check the

@@ -20,7 +20,7 @@ def render(source: str, *, product: bool = False, code: Optional[str] = JANUARY_
     catalogue = json.loads((ROOT / "locales/landing.en-GB.json").read_text(encoding="utf-8"))
     if licence is None:
         licence = licensing_catalogue()["en-gb"]
-    for key in ("lead", "entitlement", "upgrade", "title"):
+    for key in ("lead", "entitlement", "upgrade", "details"):
         catalogue[f"licensing.{key}"] = licence[key]
     templates = {
         section: (ROOT / f"templates/landing-{section}.html").read_text(encoding="utf-8")

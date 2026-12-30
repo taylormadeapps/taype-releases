@@ -1033,19 +1033,6 @@ dialog#screenshot-zoom img {
     border-radius: 0.3rem;
 }
 
-.price-licence {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0 0.85rem;
-    margin-top: -0.5rem;
-}
-
-.price-licence .price-note {
-    margin: 0;
-}
-
 #pricing .licensing-link {
     color: var(--brass);
     font-weight: 650;
@@ -1054,8 +1041,13 @@ dialog#screenshot-zoom img {
 }
 
 .price-card ul li:first-child {
-    color: var(--text);
-    font-weight: 650;
+    text-wrap: balance;
+}
+
+.price-card li .licensing-link {
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    white-space: nowrap;
 }
 
 /* ---- Tape Sessions ---- */
@@ -1789,12 +1781,12 @@ with a different kind of DAW</p>
         <div data-checkout-product class="price-card featured">
             <h3 id="price-personal-title">Personal</h3>
             <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
-            <div class="price-licence">
-                <p id="price-personal-note" class="price-note">perpetual licence</p>
-                <a id="personal-licensing" class="licensing-link" href="/licensing/">Licensing</a>
-            </div>
+            <p id="price-personal-note" class="price-note">perpetual licence</p>
             <ul>
-                <li id="price-personal-feature-2">2 major versions included</li>
+                <li>
+                    <span id="price-personal-feature-2">Includes 2 major versions of updates</span>
+                    <a id="personal-licensing" class="licensing-link" href="/licensing/">Details</a>
+                </li>
                 <li id="price-personal-feature-1">Full application, all features</li>
                 <li id="price-personal-feature-3">Non-commercial use, including non-monetised publishing</li>
                 <li id="price-personal-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
@@ -1808,12 +1800,12 @@ with a different kind of DAW</p>
         <div data-checkout-product class="price-card">
             <h3 id="price-commercial-title">Commercial</h3>
             <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
-            <div class="price-licence">
-                <p id="price-commercial-note" class="price-note">perpetual licence</p>
-                <a id="commercial-licensing" class="licensing-link" href="/licensing/">Licensing</a>
-            </div>
+            <p id="price-commercial-note" class="price-note">perpetual licence</p>
             <ul>
-                <li id="price-commercial-feature-2">2 major versions included</li>
+                <li>
+                    <span id="price-commercial-feature-2">Includes 2 major versions of updates</span>
+                    <a id="commercial-licensing" class="licensing-link" href="/licensing/">Details</a>
+                </li>
                 <li id="price-commercial-feature-1">Full application, all features</li>
                 <li id="price-commercial-feature-3">Commercial publishing, monetised releases, client work</li>
                 <li id="price-commercial-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
@@ -2004,7 +1996,7 @@ with a different kind of DAW</p>
     </picture>
 </dialog>
 
-<script src="/assets/site.js?v=8ba44ec9"></script>
+<script src="/assets/site.js?v=dc25b6e5"></script>
 <script src="/assets/session-screenshots.js" defer></script>
 
 </body>
