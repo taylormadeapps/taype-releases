@@ -7,15 +7,21 @@ import json
 from typing import Optional
 
 from render_community import ROOT, TOKEN
+from render_licensing import catalogue as licensing_catalogue
 
 
-SECTIONS = ("sale", "new-tricks", "safety", "actions", "account")
+SECTIONS = ("sale", "new-tricks", "safety", "licensing", "actions", "account")
 # An inactive campaign emits no offer or code, even without JavaScript.
 JANUARY_CODE: Optional[str] = "FLOW25"
 
 
-def render(source: str, *, product: bool = False, code: Optional[str] = JANUARY_CODE) -> str:
+def render(source: str, *, product: bool = False, code: Optional[str] = JANUARY_CODE,
+           licence: Optional[dict] = None) -> str:
     catalogue = json.loads((ROOT / "locales/landing.en-GB.json").read_text(encoding="utf-8"))
+    if licence is None:
+        licence = licensing_catalogue()["en-gb"]
+    for key in ("lead", "entitlement", "upgrade", "title"):
+        catalogue[f"licensing.{key}"] = licence[key]
     templates = {
         section: (ROOT / f"templates/landing-{section}.html").read_text(encoding="utf-8")
         for section in SECTIONS

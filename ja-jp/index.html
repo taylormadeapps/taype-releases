@@ -846,8 +846,9 @@ dialog#screenshot-zoom img {
 }
 
 .price-card .price-note {
-    font-size: 0.75rem;
-    color: var(--text-dim);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
     margin-top: -0.5rem;
     margin-bottom: 1rem;
 }
@@ -910,27 +911,9 @@ dialog#screenshot-zoom img {
     color: var(--brass);
 }
 
-.price-card ul li a.era-link {
-    color: var(--text-muted);
-    text-decoration: underline;
-    text-decoration-color: rgba(240, 201, 106, 0.55);
-    text-underline-offset: 3px;
-}
-
-.price-card ul li a.era-link:hover,
-.price-card ul li a.era-link:focus {
-    color: var(--brass);
-}
-
-.price-card ul li a.era-link:focus-visible {
-    border-radius: 2px;
-    outline: 2px solid var(--brass);
-    outline-offset: 2px;
-}
-
 .price-card ul {
     list-style: none;
-    text-align: left;
+    text-align: start;
     margin: 1.5rem 0;
 }
 
@@ -938,7 +921,7 @@ dialog#screenshot-zoom img {
     color: var(--text-muted);
     font-size: 0.9rem;
     padding: 0.4rem 0;
-    padding-left: 1.2rem;
+    padding-inline-start: 1.2rem;
     position: relative;
 }
 
@@ -946,7 +929,7 @@ dialog#screenshot-zoom img {
     content: '\2713';
     color: var(--brass);
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     font-weight: bold;
 }
 
@@ -960,6 +943,9 @@ dialog#screenshot-zoom img {
 }
 
 .price-accessibility a {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 0.6rem;
     overflow-wrap: anywhere;
     text-decoration: underline;
     text-underline-offset: 0.18em;
@@ -972,23 +958,9 @@ dialog#screenshot-zoom img {
 }
 
 .price-accessibility p {
+    text-wrap: balance;
     color: var(--text-muted);
     font-size: 0.9rem;
-}
-
-.pricing-cadence-note,
-.pricing-ownership-note {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    max-width: 600px;
-    margin: 1.5rem auto 0;
-    line-height: 1.55;
-    white-space: pre-line;
-}
-
-.pricing-ownership-note {
-    margin-top: 0.75rem;
 }
 
 /* ---- Trustware notice ---- */
@@ -1004,14 +976,15 @@ dialog#screenshot-zoom img {
 
 .trustware-notice h3 {
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 1.2rem;
     margin-bottom: 0.5rem;
 }
 
 .trustware-notice p {
     color: var(--text-muted);
-    font-size: 0.9rem;
-    max-width: 600px;
+    font-size: 0.95rem;
+    text-wrap: balance;
+    max-width: 42rem;
     margin: 0 auto;
 }
 
@@ -1026,7 +999,7 @@ dialog#screenshot-zoom img {
     list-style: none;
     padding: 0;
     margin: 0.25rem auto 0.75rem;
-    max-width: 600px;
+    max-width: 100%;
     color: var(--text-muted);
     font-size: 0.9rem;
     display: flex;
@@ -1040,8 +1013,37 @@ dialog#screenshot-zoom img {
     color: var(--accent, #f0c96a);
 }
 
-.trustware-notice #demo-connector {
-    margin-top: 0.5rem;
+#pricing-licensing {
+    display: inline-block;
+    margin: 0.75rem auto;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 0.3rem;
+}
+
+.price-licence {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+    margin-top: -0.5rem;
+}
+
+.price-licence .price-note {
+    margin: 0;
+}
+
+#pricing .licensing-link {
+    color: var(--brass);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.price-card ul li:first-child {
+    color: var(--text);
+    font-weight: 650;
 }
 
 /* ---- Tape Sessions ---- */
@@ -1356,6 +1358,8 @@ footer {
     .hero { padding-inline: 1.25rem; }
     .hero-logo { width: min(240px, 62vw); height: auto; }
     .pricing-cards { grid-template-columns: 1fr; }
+    /* Keep the concessions address together on narrow phones. */
+    .price-accessibility { padding-inline: clamp(0.5rem, 10vw - 1.5rem, 1.5rem); }
     .community-grid { grid-template-columns: 1fr; }
 }
 
@@ -1753,16 +1757,18 @@ with a different kind of DAW</p>
         </div>
     </div>
 
-    <div class="trustware-notice">
-        <h3 id="demo-heading">Here's the deal.</h3>
+    <div class="trustware-notice" id="pricing-cadence-note">
+        <h3 id="pricing-lead">2 major versions included</h3>
+        <p id="pricing-entitlement">Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included.</p>
+        <a id="pricing-licensing" class="licensing-link" href="/licensing/">Licensing</a>
         <ul class="trustware-trust-list">
             <li id="demo-trust-5">No DRM</li>
-            <li id="demo-trust-1">No subscriptions</li>
             <li id="demo-trust-2">No online activation</li>
             <li id="demo-trust-3">No phone home</li>
             <li id="demo-trust-4">Nothing locks your sessions</li>
         </ul>
-        <p id="demo-connector">Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.</p>
+        <p id="pricing-ownership-note">Your licensed versions never expire. No subscription or annual payment.</p>
+        <p id="pricing-upgrade">Later major upgrades are optional and discounted for existing licence holders.</p>
     </div>
 
     <div class="checkout-currencies" role="radiogroup" aria-label="Payment currency" dir="ltr" hidden>
@@ -1773,10 +1779,13 @@ with a different kind of DAW</p>
         <div data-checkout-product class="price-card featured">
             <h3 id="price-personal-title">Personal</h3>
             <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
-            <p id="price-personal-note" class="price-note">one-time purchase</p>
+            <div class="price-licence">
+                <p id="price-personal-note" class="price-note">perpetual licence</p>
+                <a id="personal-licensing" class="licensing-link" href="/licensing/">Licensing</a>
+            </div>
             <ul>
+                <li id="price-personal-feature-2">2 major versions included</li>
                 <li id="price-personal-feature-1">Full application, all features</li>
-                <li id="price-personal-feature-2">2 major versions <a href="#pricing-cadence-note" class="era-link">(Eras)</a> of included updates</li>
                 <li id="price-personal-feature-3">Non-commercial use, including non-monetised publishing</li>
                 <li id="price-personal-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
             </ul>
@@ -1789,10 +1798,13 @@ with a different kind of DAW</p>
         <div data-checkout-product class="price-card">
             <h3 id="price-commercial-title">Commercial</h3>
             <div class="price" data-checkout-price data-price="{price}" data-launch="{price} (was {standard})" data-unavailable="See checkout" role="status" dir="auto">—</div>
-            <p id="price-commercial-note" class="price-note">one-time purchase</p>
+            <div class="price-licence">
+                <p id="price-commercial-note" class="price-note">perpetual licence</p>
+                <a id="commercial-licensing" class="licensing-link" href="/licensing/">Licensing</a>
+            </div>
             <ul>
+                <li id="price-commercial-feature-2">2 major versions included</li>
                 <li id="price-commercial-feature-1">Full application, all features</li>
-                <li id="price-commercial-feature-2">2 major versions <a href="#pricing-cadence-note" class="era-link">(Eras)</a> of included updates</li>
                 <li id="price-commercial-feature-3">Commercial publishing, monetised releases, client work</li>
                 <li id="price-commercial-feature-4">Unrestricted use of TayPE's stock plug-ins in other DAWs</li>
             </ul>
@@ -1815,24 +1827,12 @@ with a different kind of DAW</p>
 
     <div class="price-accessibility">
         <p>
-            <span id="accessibility-note">Drop me a line if our prices are out of reach, you’d like to discuss another way to pay, or you want to upgrade from Personal to Commercial.</span>
-            <span id="moonbase-accessibility-note" hidden>If the price is out of reach or you’d like to pay another way, drop me a line.</span>
-            <br><a id="accessibility-mailto" href="mailto:concessions@ruminantaudioworks.com">concessions@ruminantaudioworks.com</a>
+            <span id="accessibility-note">For bulk licensing, education discounts, other ways to pay, help with the price or a Commercial upgrade, email us at:</span>
+            <span id="moonbase-accessibility-note" hidden>For bulk licensing, education discounts, other ways to pay or help with the price, email us at:</span>
+            <br>
+            <a id="accessibility-mailto" dir="ltr" href="mailto:concessions@ruminantaudioworks.com">concessions@ruminantaudioworks.com</a>
         </p>
     </div>
-
-    <p id="pricing-cadence-note" class="pricing-cadence-note">
-        Major versions (Eras) are typically released at a yearly cadence.
-
-        The latest Era receives new features. The previous Era stays in Long Term Support (LTS), with maintenance and bug-fix releases.
-
-        Your licence includes the current Era and the next, usually giving you 2 years of feature updates and 3 years of maintenance coverage.
-
-        Existing users receive a significant discount on an optional paid upgrade from any previous version.
-    </p>
-    <p id="pricing-ownership-note" class="pricing-ownership-note">
-        Your licensed Eras remain yours. They do not stop working when support coverage ends.
-    </p>
 </section>
 
 <hr class="section-divider">
@@ -1987,7 +1987,7 @@ with a different kind of DAW</p>
     </picture>
 </dialog>
 
-<script src="/assets/site.js?v=2fc5cf6c"></script>
+<script src="/assets/site.js?v=152232f0"></script>
 <script src="/assets/session-screenshots.js" defer></script>
 
 </body>

@@ -340,6 +340,22 @@ body > footer a {
   font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.65;
 }
+#taype-landing .session-licensing strong {
+  display: block;
+  color: var(--cream);
+  margin-block: 1rem .25rem;
+  font-size: 1.125rem;
+}
+#taype-landing .session-licensing a {
+  display: block;
+  width: fit-content;
+  margin: .5rem auto 0;
+  padding: .5rem 1.25rem;
+  border: 1px solid currentColor;
+  border-radius: .3rem;
+  font-weight: 700;
+}
+#taype-landing .session-licensing a,
 #taype-landing .session-safety a {
   color: var(--brass);
   text-underline-offset: .18em;
