@@ -131,9 +131,12 @@ const locales = {
             "affiliate-consent-error": "Referral tracking could not be enabled. You can continue without it.",
             "price-personal-try-first": "Be sure to download and try before you buy.",
             "price-commercial-try-first": "Be sure to download and try before you buy.",
+            "demo-heading": "Here's the deal.",
+            "demo-trust-1": "No subscriptions",
             "demo-trust-2": "No online activation",
             "demo-trust-3": "No phone home",
             "demo-trust-4": "Nothing locks your sessions",
+            "demo-connector": "Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.",
             "price-personal-title": "Personal",
             "moonbase-currency": "Payment currency",
             "moonbase-buy": "Buy for {price}",
@@ -356,9 +359,12 @@ const locales = {
             "affiliate-consent-error": "紹介の追跡を有効にできませんでした。追跡なしでそのまま続けられます。",
             "price-personal-try-first": "購入前にTayPEをダウンロードして試す。",
             "price-commercial-try-first": "購入前にTayPEをダウンロードして試す。",
+            "demo-heading": "話はこうだ。",
+            "demo-trust-1": "サブスクなし",
             "demo-trust-2": "オンライン認証なし",
             "demo-trust-3": "Phone Homeなし",
             "demo-trust-4": "セッションはロックされない",
+            "demo-connector": "TayPE をしっかり試してほしい。音楽づくりの一部になったら、永続ライセンスを購入してほしい。それで TayPE は新しい道を切り開き、バグも潰せる。",
             "price-personal-title": "個人",
             "moonbase-currency": "支払い通貨",
             "moonbase-buy": "{price} で購入",
@@ -563,9 +569,12 @@ const locales = {
             "affiliate-consent-error": "Le suivi d’affiliation n’a pas pu être activé. Vous pouvez continuer sans suivi.",
             "price-personal-try-first": "Téléchargez TayPE et essayez-le avant d’acheter.",
             "price-commercial-try-first": "Téléchargez TayPE et essayez-le avant d’acheter.",
+            "demo-heading": "Voilà le deal.",
+            "demo-trust-1": "Pas d'abonnement",
             "demo-trust-2": "Pas d'activation en ligne",
             "demo-trust-3": "Pas de phone home",
             "demo-trust-4": "Rien ne verrouille vos sessions",
+            "demo-connector": "Essayez TayPE pour de vrai. S'il devient votre façon de faire de la musique, achetez une licence perpétuelle. C'est ce qui permet à TayPE d'avancer et aux bugs de tomber.",
             "price-personal-title": "Personnel",
             "moonbase-currency": "Devise de paiement",
             "moonbase-buy": "Acheter à {price}",
@@ -770,9 +779,12 @@ const locales = {
             "affiliate-consent-error": "Das Empfehlungs-Tracking konnte nicht aktiviert werden. Du kannst ohne Tracking fortfahren.",
             "price-personal-try-first": "TayPE herunterladen und vor dem Kauf testen.",
             "price-commercial-try-first": "TayPE herunterladen und vor dem Kauf testen.",
+            "demo-heading": "So läuft’s.",
+            "demo-trust-1": "Keine Abos",
             "demo-trust-2": "Keine Online-Aktivierung",
             "demo-trust-3": "Kein Phone Home",
             "demo-trust-4": "Nichts sperrt deine Sessions",
+            "demo-connector": "Teste TayPE richtig. Wenn es Teil deiner Art wird, Musik zu machen, kauf eine unbefristete Lizenz. Damit bricht TayPE neue Bahnen, und Bugs werden erschlagen.",
             "price-personal-title": "Privat",
             "moonbase-currency": "Zahlungswährung",
             "moonbase-buy": "Für {price} kaufen",
@@ -977,9 +989,12 @@ const locales = {
             "affiliate-consent-error": "No se pudo activar el seguimiento de afiliado. Puedes continuar sin él.",
             "price-personal-try-first": "Descarga TayPE y pruébalo antes de comprar.",
             "price-commercial-try-first": "Descarga TayPE y pruébalo antes de comprar.",
+            "demo-heading": "El trato es así.",
+            "demo-trust-1": "Sin suscripciones",
             "demo-trust-2": "Sin activación online",
             "demo-trust-3": "Sin phone home",
             "demo-trust-4": "Nada bloquea tus sesiones",
+            "demo-connector": "Prueba TayPE a fondo. Si se convierte en parte de tu forma de hacer música, compra una licencia perpetua. Así TayPE sigue abriendo camino y aplastando bugs.",
             "price-personal-title": "Personal",
             "moonbase-currency": "Moneda de pago",
             "moonbase-buy": "Comprar por {price}",
@@ -1184,9 +1199,12 @@ const locales = {
             "affiliate-consent-error": "Ekki tókst að kveikja á tilvísunarrakningu. Þú getur haldið áfram án hennar.",
             "price-personal-try-first": "Sæktu TayPE og prófaðu áður en þú kaupir.",
             "price-commercial-try-first": "Sæktu TayPE og prófaðu áður en þú kaupir.",
+            "demo-heading": "Hér er samningurinn.",
+            "demo-trust-1": "Engar áskriftir",
             "demo-trust-2": "Engin virkjun á netinu",
             "demo-trust-3": "Ekkert phone home",
             "demo-trust-4": "Ekkert læsir setunum þínum",
+            "demo-connector": "Prófaðu TayPE almennilega. Ef það verður hluti af því hvernig þú gerir tónlist, keyptu varanlegt leyfi. Það heldur TayPE að ryðja brautir og kremja villur.",
             "price-personal-title": "Einstaklingar",
             "moonbase-currency": "Gjaldmiðill",
             "moonbase-buy": "Kaupa á {price}",
@@ -1391,9 +1409,12 @@ const locales = {
             "affiliate-consent-error": "Affiliatetracking kon niet worden ingeschakeld. Je kunt zonder tracking doorgaan.",
             "price-personal-try-first": "Download TayPE en probeer het voordat je koopt.",
             "price-commercial-try-first": "Download TayPE en probeer het voordat je koopt.",
+            "demo-heading": "Zo zit het.",
+            "demo-trust-1": "Geen abonnementen",
             "demo-trust-2": "Geen online activering",
             "demo-trust-3": "Geen phone home",
             "demo-trust-4": "Niets vergrendelt je sessies",
+            "demo-connector": "Probeer TayPE goed. Als het onderdeel wordt van hoe je muziek maakt, koop dan een eeuwigdurende licentie. Dat houdt TayPE vernieuwend en bugs platgelegd.",
             "price-personal-title": "Persoonlijk",
             "moonbase-currency": "Betaalvaluta",
             "moonbase-buy": "Koop voor {price}",
@@ -1598,9 +1619,12 @@ const locales = {
             "affiliate-consent-error": "Impossibile attivare il tracciamento affiliati. Puoi continuare senza.",
             "price-personal-try-first": "Scarica TayPE e provalo prima di acquistare.",
             "price-commercial-try-first": "Scarica TayPE e provalo prima di acquistare.",
+            "demo-heading": "Ecco il patto.",
+            "demo-trust-1": "Niente abbonamenti",
             "demo-trust-2": "Nessuna attivazione online",
             "demo-trust-3": "Niente phone home",
             "demo-trust-4": "Niente blocca le tue sessioni",
+            "demo-connector": "Prova TayPE sul serio. Se diventa parte del tuo modo di fare musica, acquista una licenza perpetua. È questo che fa avanzare TayPE e schiaccia i bug.",
             "price-personal-title": "Personale",
             "moonbase-currency": "Valuta di pagamento",
             "moonbase-buy": "Acquista per {price}",
@@ -1805,9 +1829,12 @@ const locales = {
             "affiliate-consent-error": "Nie udało się włączyć śledzenia polecenia. Możesz kontynuować bez niego.",
             "price-personal-try-first": "Pobierz TayPE i wypróbuj go przed zakupem.",
             "price-commercial-try-first": "Pobierz TayPE i wypróbuj go przed zakupem.",
+            "demo-heading": "Sprawa wygląda tak.",
+            "demo-trust-1": "Bez subskrypcji",
             "demo-trust-2": "Bez aktywacji online",
             "demo-trust-3": "Bez phone home",
             "demo-trust-4": "Nic nie blokuje twoich sesji",
+            "demo-connector": "Wypróbuj TayPE porządnie. Jeśli stanie się częścią tego, jak robisz muzykę, kup licencję wieczystą. To pozwala TayPE przecierać nowe szlaki i gnieść bugi.",
             "price-personal-title": "Osobisty",
             "moonbase-currency": "Waluta płatności",
             "moonbase-buy": "Kup za {price}",
@@ -2012,9 +2039,12 @@ const locales = {
             "affiliate-consent-error": "Не вдалося увімкнути партнерське відстеження. Ви можете продовжити без нього.",
             "price-personal-try-first": "Завантажте TayPE і спробуйте перед купівлею.",
             "price-commercial-try-first": "Завантажте TayPE і спробуйте перед купівлею.",
+            "demo-heading": "Угода така.",
+            "demo-trust-1": "Без підписок",
             "demo-trust-2": "Без онлайн-активації",
             "demo-trust-3": "Без phone home",
             "demo-trust-4": "Ніщо не блокує ваші сеанси",
+            "demo-connector": "Спробуйте TayPE як слід. Якщо він стане частиною того, як ви робите музику, купіть безстрокову ліцензію. Саме це тримає TayPE у русі вперед і чавить баги.",
             "price-personal-title": "Особистий",
             "moonbase-currency": "Валюта оплати",
             "moonbase-buy": "Купити за {price}",
@@ -2219,9 +2249,12 @@ const locales = {
             "affiliate-consent-error": "Δεν ήταν δυνατή η ενεργοποίηση της παρακολούθησης συνεργάτη. Μπορείτε να συνεχίσετε χωρίς αυτήν.",
             "price-personal-try-first": "Κατέβασε το TayPE και δοκίμασέ το πριν αγοράσεις.",
             "price-commercial-try-first": "Κατέβασε το TayPE και δοκίμασέ το πριν αγοράσεις.",
+            "demo-heading": "Αυτή είναι η συμφωνία.",
+            "demo-trust-1": "Χωρίς συνδρομές",
             "demo-trust-2": "Χωρίς ενεργοποίηση μέσω διαδικτύου",
             "demo-trust-3": "Χωρίς phone home",
             "demo-trust-4": "Τίποτα δεν κλειδώνει τις συνεδρίες σου",
+            "demo-connector": "Δοκίμασε σωστά το TayPE. Αν γίνει κομμάτι του τρόπου που φτιάχνεις μουσική, αγόρασε μια διηνεκή άδεια. Αυτό κρατάει το TayPE να ανοίγει νέους δρόμους και τα bugs να σπάνε.",
             "price-personal-title": "Προσωπικό",
             "moonbase-currency": "Νόμισμα πληρωμής",
             "moonbase-buy": "Αγορά με {price}",
@@ -2441,9 +2474,12 @@ defineSiteLocale("ar", {
         "affiliate-consent-error": "تعذّر تفعيل تتبع الإحالة. يمكنك المتابعة من دونه.",
         "price-personal-try-first": "حمّل وجرّب قبل أن تشتري.",
         "price-commercial-try-first": "حمّل وجرّب قبل أن تشتري.",
+        "demo-heading": "إليك الاتفاق.",
+        "demo-trust-1": "لا اشتراكات",
         "demo-trust-2": "لا تفعيل عبر الإنترنت",
         "demo-trust-3": "لا اتصال بالبيت",
         "demo-trust-4": "لا شيء يقفل جلساتك",
+        "demo-connector": "جرّب TayPE كما يجب. إذا أصبح جزءاً من طريقتك في صنع الموسيقى، فاشترِ رخصة دائمة. هذا ما يبقي TayPE يفتح أرضاً جديدة، ويسحق العلل.",
         "price-personal-title": "شخصية",
         "moonbase-currency": "عملة الدفع",
         "moonbase-buy": "شراء مقابل ⁦{price}⁩",
@@ -2608,9 +2644,12 @@ defineSiteLocale("zh-cn", {
         "affiliate-consent-error": "无法启用推荐跟踪。你仍可在不跟踪的情况下继续。",
         "price-personal-try-first": "购买前请先下载试用。",
         "price-commercial-try-first": "购买前请先下载试用。",
+        "demo-heading": "规则很简单。",
+        "demo-trust-1": "没有订阅",
         "demo-trust-2": "无需在线激活",
         "demo-trust-3": "不回传数据",
         "demo-trust-4": "会话永不锁定",
+        "demo-connector": "认真试用 TayPE。如果它成为你做音乐的一部分，请购买永久许可证。这让 TayPE 不断开拓新路，也让 bug 被消灭。",
         "price-personal-title": "个人",
         "moonbase-currency": "支付货币",
         "moonbase-buy": "以 {price} 购买",
@@ -2775,9 +2814,12 @@ defineSiteLocale("ko-kr", {
         "affiliate-consent-error": "추천 추적을 활성화하지 못했습니다. 추적 없이 계속할 수 있습니다.",
         "price-personal-try-first": "구매 전에 꼭 다운로드해서 사용해 보세요.",
         "price-commercial-try-first": "구매 전에 꼭 다운로드해서 사용해 보세요.",
+        "demo-heading": "조건은 이렇습니다.",
+        "demo-trust-1": "구독 없음",
         "demo-trust-2": "온라인 인증 없음",
         "demo-trust-3": "Phone Home 없음",
         "demo-trust-4": "세션이 잠기지 않음",
+        "demo-connector": "TayPE를 제대로 써 보세요. 음악을 만드는 방식의 일부가 되었다면 영구 라이선스를 구매하세요. 그것이 TayPE가 계속 새 길을 내고 버그를 잡게 해 줍니다.",
         "price-personal-title": "개인",
         "moonbase-currency": "결제 통화",
         "moonbase-buy": "{price}에 구매",
@@ -2884,7 +2926,6 @@ defineSiteLocale("ko-kr", {
 
 // licensing:start (generated by scripts/render_site_locales.py)
 Object.assign(locales["en-gb"].text, {
-    "pricing-lead": "2 major versions included",
     "pricing-ownership-note": "Your licensed versions never expire. No subscription or annual payment.",
     "pricing-upgrade": "Later major upgrades are optional and discounted for existing licence holders.",
     "pricing-entitlement": "Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included.",
@@ -2899,7 +2940,6 @@ Object.assign(locales["en-gb"].text, {
     "price-commercial-feature-2": "2 major versions included"
 });
 Object.assign(locales["fr-fr"].text, {
-    "pricing-lead": "2 versions majeures incluses",
     "pricing-ownership-note": "Vos versions sous licence n’expirent jamais. Aucun abonnement ni paiement annuel.",
     "pricing-upgrade": "Le passage à une version majeure ultérieure est facultatif. Les titulaires d’une licence bénéficient d’une réduction.",
     "pricing-entitlement": "Votre licence couvre la version majeure actuelle et la suivante dès sa sortie. Toutes les mises à jour de ces deux versions sont incluses.",
@@ -2914,7 +2954,6 @@ Object.assign(locales["fr-fr"].text, {
     "price-commercial-feature-2": "2 versions majeures incluses"
 });
 Object.assign(locales["de-de"].text, {
-    "pricing-lead": "2 Hauptversionen enthalten",
     "pricing-ownership-note": "Deine lizenzierten Versionen laufen nie ab. Kein Abo, keine jährliche Zahlung.",
     "pricing-upgrade": "Ein Upgrade auf eine spätere Hauptversion ist optional. Wer bereits eine Lizenz hat, erhält einen Rabatt.",
     "pricing-entitlement": "Deine Lizenz umfasst die aktuelle Hauptversion und die nächste, sobald sie erscheint. Alle Updates für beide Hauptversionen sind enthalten.",
@@ -2929,7 +2968,6 @@ Object.assign(locales["de-de"].text, {
     "price-commercial-feature-2": "2 Hauptversionen enthalten"
 });
 Object.assign(locales["es-es"].text, {
-    "pricing-lead": "2 versiones principales incluidas",
     "pricing-ownership-note": "Las versiones cubiertas por tu licencia nunca caducan. Sin suscripción ni pagos anuales.",
     "pricing-upgrade": "Pasar a una versión principal posterior es opcional. Si ya tienes licencia, obtendrás un descuento.",
     "pricing-entitlement": "Tu licencia cubre la versión principal actual y la siguiente cuando se publique. Incluye todas las actualizaciones de ambas versiones.",
@@ -2944,7 +2982,6 @@ Object.assign(locales["es-es"].text, {
     "price-commercial-feature-2": "2 versiones principales incluidas"
 });
 Object.assign(locales["it-it"].text, {
-    "pricing-lead": "2 versioni principali incluse",
     "pricing-ownership-note": "Le versioni coperte dalla licenza non scadono mai. Nessun abbonamento o pagamento annuale.",
     "pricing-upgrade": "Il passaggio a una versione principale successiva è facoltativo. Chi ha già una licenza ha diritto a uno sconto.",
     "pricing-entitlement": "La licenza copre la versione principale attuale e la successiva non appena uscirà. Sono inclusi tutti gli aggiornamenti di entrambe le versioni.",
@@ -2959,7 +2996,6 @@ Object.assign(locales["it-it"].text, {
     "price-commercial-feature-2": "2 versioni principali incluse"
 });
 Object.assign(locales["nl-nl"].text, {
-    "pricing-lead": "2 hoofdversies inbegrepen",
     "pricing-ownership-note": "Je licentie voor deze versies verloopt nooit. Geen abonnement of jaarlijkse betaling.",
     "pricing-upgrade": "Upgraden naar een latere hoofdversie is optioneel. Bestaande licentiehouders krijgen korting.",
     "pricing-entitlement": "Je licentie geldt voor de huidige hoofdversie en de volgende zodra die uitkomt. Alle updates voor beide hoofdversies zijn inbegrepen.",
@@ -2974,7 +3010,6 @@ Object.assign(locales["nl-nl"].text, {
     "price-commercial-feature-2": "2 hoofdversies inbegrepen"
 });
 Object.assign(locales["is-is"].text, {
-    "pricing-lead": "2 aðalútgáfur innifaldar",
     "pricing-ownership-note": "Leyfið fyrir þessar útgáfur rennur aldrei út. Engin áskrift eða árgjald.",
     "pricing-upgrade": "Þú ræður hvort þú uppfærir í síðari aðalútgáfur. Leyfishafar fá afslátt.",
     "pricing-entitlement": "Leyfið nær til núverandi aðalútgáfu og þeirrar næstu þegar hún kemur út. Allar uppfærslur fyrir báðar aðalútgáfur eru innifaldar.",
@@ -2989,7 +3024,6 @@ Object.assign(locales["is-is"].text, {
     "price-commercial-feature-2": "2 aðalútgáfur innifaldar"
 });
 Object.assign(locales["pl-pl"].text, {
-    "pricing-lead": "2 główne wersje w cenie",
     "pricing-ownership-note": "Prawo do korzystania z tych wersji nigdy nie wygasa. Bez abonamentu i opłat rocznych.",
     "pricing-upgrade": "Przejście na późniejszą wersję główną jest dobrowolne. Posiadacze licencji otrzymują zniżkę.",
     "pricing-entitlement": "Licencja obejmuje obecną wersję główną i następną od dnia jej premiery. W cenie są wszystkie aktualizacje obu wersji.",
@@ -3004,7 +3038,6 @@ Object.assign(locales["pl-pl"].text, {
     "price-commercial-feature-2": "2 główne wersje w cenie"
 });
 Object.assign(locales["uk-ua"].text, {
-    "pricing-lead": "Включено 2 основні версії",
     "pricing-ownership-note": "Право користуватися цими версіями не спливає. Без підписки та щорічної плати.",
     "pricing-upgrade": "Перехід на пізніші основні версії добровільний. Власники ліцензій отримують знижку.",
     "pricing-entitlement": "Ліцензія охоплює поточну основну версію та наступну з дня її виходу. Усі оновлення обох версій входять у вартість.",
@@ -3019,7 +3052,6 @@ Object.assign(locales["uk-ua"].text, {
     "price-commercial-feature-2": "Включено 2 основні версії"
 });
 Object.assign(locales["el-gr"].text, {
-    "pricing-lead": "Περιλαμβάνονται 2 κύριες εκδόσεις",
     "pricing-ownership-note": "Το δικαίωμα χρήσης αυτών των εκδόσεων δεν λήγει ποτέ. Χωρίς συνδρομή ή ετήσια χρέωση.",
     "pricing-upgrade": "Η αναβάθμιση σε μεταγενέστερη κύρια έκδοση είναι προαιρετική. Οι κάτοχοι άδειας δικαιούνται έκπτωση.",
     "pricing-entitlement": "Η άδειά σου καλύπτει την τρέχουσα κύρια έκδοση και την επόμενη μόλις κυκλοφορήσει. Περιλαμβάνονται όλες οι ενημερώσεις και των δύο εκδόσεων.",
@@ -3034,7 +3066,6 @@ Object.assign(locales["el-gr"].text, {
     "price-commercial-feature-2": "Περιλαμβάνονται 2 κύριες εκδόσεις"
 });
 Object.assign(locales["ja-jp"].text, {
-    "pricing-lead": "メジャーバージョン2つが対象",
     "pricing-ownership-note": "対象バージョンの使用期限はありません。サブスクリプションや年会費もありません。",
     "pricing-upgrade": "それ以降のメジャーバージョンへのアップグレードは任意です。ライセンスをお持ちの方には割引が適用されます。",
     "pricing-entitlement": "現在のメジャーバージョンに加え、次のメジャーバージョンもリリース時から利用できます。両方のメジャーバージョンのすべてのアップデートが含まれます。",
@@ -3049,7 +3080,6 @@ Object.assign(locales["ja-jp"].text, {
     "price-commercial-feature-2": "メジャーバージョン2つが対象"
 });
 Object.assign(locales["ko-kr"].text, {
-    "pricing-lead": "주요 버전 2개 포함",
     "pricing-ownership-note": "라이선스에 포함된 버전은 만료되지 않습니다. 구독이나 연간 결제가 필요 없습니다.",
     "pricing-upgrade": "이후 주요 버전으로의 업그레이드는 선택 사항입니다. 기존 라이선스 보유자에게는 할인이 적용됩니다.",
     "pricing-entitlement": "현재 주요 버전과 다음 주요 버전이 라이선스에 포함됩니다. 다음 주요 버전은 출시일부터 사용할 수 있으며 두 버전의 모든 업데이트가 포함됩니다.",
@@ -3064,7 +3094,6 @@ Object.assign(locales["ko-kr"].text, {
     "price-commercial-feature-2": "주요 버전 2개 포함"
 });
 Object.assign(locales["zh-cn"].text, {
-    "pricing-lead": "包含 2 个主版本",
     "pricing-ownership-note": "已获许可的版本永不过期。无需订阅或按年付费。",
     "pricing-upgrade": "是否升级到后续主版本由你决定。已有许可的用户可享受升级折扣。",
     "pricing-entitlement": "许可涵盖当前主版本和下一个主版本，后者发布后即可使用。两个主版本的所有更新均已包含在内。",
@@ -3079,7 +3108,6 @@ Object.assign(locales["zh-cn"].text, {
     "price-commercial-feature-2": "包含 2 个主版本"
 });
 Object.assign(locales["ar"].text, {
-    "pricing-lead": "يشمل الترخيص إصدارين رئيسيين",
     "pricing-ownership-note": "لا تنتهي صلاحية الإصدارات المرخّصة لك. لا اشتراك ولا رسوم سنوية.",
     "pricing-upgrade": "الترقية إلى إصدار رئيسي لاحق اختيارية. يحصل حاملو التراخيص على خصم.",
     "pricing-entitlement": "يشمل ترخيصك الإصدار الرئيسي الحالي والإصدار الرئيسي التالي عند صدوره، وجميع تحديثات كلا الإصدارين.",

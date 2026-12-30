@@ -69,7 +69,6 @@ def licensing_pages(entries: dict, product: str) -> dict:
 
 def pricing_copy(copy: dict) -> dict:
     return {
-        "pricing-lead": copy["lead"],
         "pricing-ownership-note": copy["ownership"],
         "pricing-upgrade": copy["upgrade"],
         "pricing-entitlement": copy["entitlement"],
