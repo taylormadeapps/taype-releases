@@ -43,13 +43,18 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
         const landing = page.locator('.session-licensing');
         const dealHeading = await page.locator('#taype-trustware-heading').innerText();
         assert.equal(dealHeading, 'Here’s the deal.');
-        assert.equal(await landing.locator('strong').innerText(), '2 major versions included');
+        const updateLine = landing.locator('p:first-child > span');
+        assert.equal(await updateLine.innerText(), 'Includes 2 major versions of updates');
+        assert.equal(await updateLine.evaluate(el => getComputedStyle(el).fontWeight),
+            await landing.locator('p:last-child').evaluate(el => getComputedStyle(el).fontWeight));
         assert.ok((await landing.innerText()).includes(copy['en-gb'].entitlement));
         assert.match(await landing.innerText(), /current major version and the next one when it’s released/);
         assert.match(await landing.innerText(), /All updates to both major versions are included/);
         assert.doesNotMatch(await landing.innerText(), /\d+\.x|support/i);
-        assert.equal(await landing.locator('a').innerText(), 'Licensing');
-        assert.equal(await landing.locator('a').getAttribute('href'), '/licensing/');
+        const details = landing.locator('p:first-child > span + a');
+        assert.equal(await details.innerText(), 'Details');
+        assert.equal(await details.getAttribute('href'), '/licensing/');
+        assert.ok(await details.isVisible());
         await checkWidth(page, '.session-licensing');
         await page.goto(origin + '/terms/');
         assert.equal(await page.locator('.short-version a[href="/licensing/"]').count(), 1);
@@ -81,12 +86,37 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
             }
             const cards = page.locator('#pricing .price-card');
             assert.deepEqual(await cards.locator('.price-note').allTextContents(), [locale.note, locale.note]);
-            assert.deepEqual(await cards.locator('li:first-child').allTextContents(), [locale.lead, locale.lead]);
-            for (const link of [page.locator('#pricing-licensing'), cards.nth(0).locator('.licensing-link'),
-                cards.nth(1).locator('.licensing-link')]) {
+            const firstFeature = cards.locator('li:first-child');
+            assert.deepEqual(await firstFeature.locator(':scope > span').allTextContents(), [locale.lead, locale.lead]);
+            const matchesList = await firstFeature.evaluateAll(items => items.map(item => {
+                const lead = getComputedStyle(item.querySelector('span'));
+                const next = getComputedStyle(item.nextElementSibling);
+                return lead.fontWeight === next.fontWeight && lead.color === next.color &&
+                    lead.fontSize === next.fontSize;
+            }));
+            assert.deepEqual(matchesList, [true, true], key);
+            const cardLinks = firstFeature.locator(':scope > span + a.licensing-link');
+            assert.deepEqual(await cardLinks.evaluateAll(links => links.map(a => a.id)),
+                ['personal-licensing', 'commercial-licensing']);
+            // Both links fit alongside the version count on desktop, including in RTL.
+            await page.setViewportSize({ width: 1280, height: 844 });
+            await page.evaluate(() => document.fonts.ready);
+            const beside = await cardLinks.evaluateAll(links => links.map(link => {
+                const text = link.previousElementSibling.getBoundingClientRect();
+                const box = link.getBoundingClientRect();
+                const rtl = getComputedStyle(link).direction === 'rtl';
+                return text.top < box.bottom && box.top < text.bottom &&
+                    (rtl ? box.right < text.left : text.right < box.left);
+            }));
+            assert.deepEqual(beside, [true, true], key);
+            for (const [link, label] of [
+                [page.locator('#pricing-licensing'), locale.title],
+                [cardLinks.nth(0), locale.details],
+                [cardLinks.nth(1), locale.details],
+            ]) {
                 assert.ok(await link.isVisible());
                 assert.equal(await link.getAttribute('href'), guide);
-                assert.equal(await link.innerText(), locale.title);
+                assert.equal(await link.innerText(), label);
             }
             for (const [selector, text] of Object.entries({
                 '#pricing-ownership-note': locale.ownership,
@@ -100,8 +130,6 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
             assert.ok(await note.isVisible());
             assert.equal(await page.locator('.price-accessibility span:visible').count(), 1);
             if (key === 'en-gb') {
-                await page.setViewportSize({ width: 1280, height: 844 });
-                await page.evaluate(() => document.fonts.ready);
                 assert.equal(await note.evaluate(el => el.getClientRects().length), 1);
             }
             await checkWidth(page, '#pricing, .trustware-notice, #pricing-cadence-note, .pricing-cards, .price-card, .price-accessibility');
@@ -123,6 +151,7 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
             assert.doesNotMatch(body, /support/i);
             if (key === 'en-gb') {
                 assert.equal(locale.title, 'Licensing');
+                assert.equal(locale.details, 'Details');
                 assert.ok(body.includes('TayPE ' + major + '.x is available now.'));
                 assert.ok(body.includes('TayPE ' + (major + 1) + '.x when it’s released.'));
             }
