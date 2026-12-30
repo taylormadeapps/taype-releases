@@ -7,7 +7,7 @@ import re
 
 from render_community import ROOT
 from render_landing import render as render_landing
-from render_licensing import catalogue, product_copy, licensing_pages
+from render_licensing import catalogue, product_copy, licensing_pages, render_text
 
 
 SOURCE = ROOT / "product/index.html"
@@ -28,6 +28,11 @@ def main() -> None:
     outputs = licensing_pages(entries, product)
     outputs[SCRIPT] = script
     outputs[HOME] = render_landing(HOME.read_text(encoding="utf-8"), licence=entries["en-gb"])
+    footer = {"footer-label": entries["en-gb"]["footerLabel"]}
+    outputs[HOME] = render_text(outputs[HOME], footer)
+    for section in ("cookies", "made-in-taype", "privacy", "ruminant-audio-works", "site-data", "terms"):
+        page = ROOT / section / "index.html"
+        outputs[page] = render_text(page.read_text(encoding="utf-8"), footer)
     outputs[SOURCE] = render_landing(product, product=True, licence=entries["en-gb"])
     for locale in entries:
         if locale != "en-gb":

@@ -20,7 +20,7 @@ body {
 a, summary { color: var(--brass); text-underline-offset: .2em; }
 a:hover, summary:hover { color: #fff; }
 :focus-visible { outline: .15rem solid var(--brass); outline-offset: .25rem; }
-header, .links, nav {
+header, .links, nav, .footer-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -41,4 +41,5 @@ p { margin: 0; }
 .links { margin-top: 1rem; }
 .links a { padding-block: .6rem; }
 footer { text-align: center; padding-block: 1.5rem; border-top: 1px solid #3a3025; font-size: .9rem; }
+.footer-links { justify-content: center; }
 footer a { color: inherit; }

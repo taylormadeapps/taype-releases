@@ -1,5 +1,6 @@
 {
   "en-gb": {
+    "footerLabel": "The Label",
     "title": "Licensing",
     "note": "perpetual licence",
     "versions": "TayPE {current} is available now. Your licence includes TayPE {next} when it’s released.",
@@ -24,6 +25,7 @@
     "manualConcessions": "For bulk licensing, education discounts, other ways to pay, help with the price or a Commercial upgrade, email us at:"
   },
   "fr-fr": {
+    "footerLabel": "Le label",
     "title": "Licences",
     "note": "licence perpétuelle",
     "versions": "TayPE {current} est disponible aujourd’hui. Votre licence inclut TayPE {next} dès sa sortie.",
@@ -48,6 +50,7 @@
     "manualConcessions": "Écrivez-nous pour les licences en volume, les tarifs éducation, un autre mode de paiement, une aide sur le prix ou le passage à la licence Commerciale."
   },
   "de-de": {
+    "footerLabel": "Das Label",
     "title": "Lizenzierung",
     "note": "unbefristete Lizenz",
     "versions": "TayPE {current} ist jetzt verfügbar. Deine Lizenz umfasst TayPE {next}, sobald es erscheint.",
@@ -72,6 +75,7 @@
     "manualConcessions": "Schreib uns zu Mengenlizenzen, Bildungsrabatten, anderen Zahlungsarten, Hilfe beim Preis oder dem Wechsel zur gewerblichen Lizenz."
   },
   "es-es": {
+    "footerLabel": "El sello",
     "title": "Licencias",
     "note": "licencia perpetua",
     "versions": "TayPE {current} ya está disponible. Tu licencia incluye TayPE {next} cuando se publique.",
@@ -96,6 +100,7 @@
     "manualConcessions": "Escríbenos sobre licencias por volumen, descuentos educativos, otras formas de pago, ayuda con el precio o el paso a la licencia Comercial."
   },
   "it-it": {
+    "footerLabel": "L’etichetta",
     "title": "Licenze",
     "note": "licenza perpetua",
     "versions": "TayPE {current} è disponibile ora. La licenza include TayPE {next} fin dalla sua uscita.",
@@ -120,6 +125,7 @@
     "manualConcessions": "Scrivici per licenze multiple, sconti per l’istruzione, altri metodi di pagamento, difficoltà con il prezzo o per passare alla licenza Commerciale."
   },
   "nl-nl": {
+    "footerLabel": "Het label",
     "title": "Licenties",
     "note": "permanente licentie",
     "versions": "TayPE {current} is nu beschikbaar. Je licentie omvat ook TayPE {next} zodra die versie uitkomt.",
@@ -144,6 +150,7 @@
     "manualConcessions": "Mail ons voor volumelicenties, onderwijskorting, andere betaalwijzen, hulp met de prijs of een overstap naar een commerciële licentie."
   },
   "is-is": {
+    "footerLabel": "Plötuútgáfan",
     "title": "Leyfi",
     "note": "ótímabundið leyfi",
     "versions": "TayPE {current} er í boði núna. Leyfið nær einnig til TayPE {next} þegar sú útgáfa kemur út.",
@@ -168,6 +175,7 @@
     "manualConcessions": "Sendu okkur tölvupóst um magnkaup, námsafslátt, aðrar greiðsluleiðir, aðstoð vegna verðs eða uppfærslu í atvinnuleyfi."
   },
   "pl-pl": {
+    "footerLabel": "Wytwórnia",
     "title": "Licencje",
     "note": "licencja bezterminowa",
     "versions": "TayPE {current} jest już dostępne. Licencja obejmie też TayPE {next} w dniu premiery.",
@@ -192,6 +200,7 @@
     "manualConcessions": "Napisz do nas w sprawie licencji zbiorczych, zniżek edukacyjnych, innych form płatności, zbyt wysokiej ceny lub przejścia na licencję komercyjną."
   },
   "uk-ua": {
+    "footerLabel": "Лейбл",
     "title": "Ліцензування",
     "note": "безстрокова ліцензія",
     "versions": "TayPE {current} уже доступна. Ліцензія також охоплюватиме TayPE {next} з дня її виходу.",
@@ -216,6 +225,7 @@
     "manualConcessions": "Напишіть нам щодо гуртового придбання ліцензій, освітніх знижок, інших способів оплати, зависокої ціни чи переходу на комерційну ліцензію."
   },
   "el-gr": {
+    "footerLabel": "Η δισκογραφική",
     "title": "Άδειες χρήσης",
     "note": "άδεια χρήσης αορίστου χρόνου",
     "versions": "Το TayPE {current} είναι διαθέσιμο τώρα. Η άδειά σου καλύπτει και το TayPE {next} μόλις κυκλοφορήσει.",
@@ -240,6 +250,7 @@
     "manualConcessions": "Γράψε μας για μαζικές αγορές αδειών, εκπαιδευτικές εκπτώσεις, άλλους τρόπους πληρωμής, δυσκολίες με την τιμή ή μετάβαση σε εμπορική άδεια."
   },
   "ja-jp": {
+    "footerLabel": "レーベル",
     "title": "ライセンス",
     "note": "永続ライセンス",
     "versions": "現在利用できるのは TayPE {current} です。TayPE {next} もリリース時に同じライセンスで利用できます。",
@@ -264,6 +275,7 @@
     "manualConcessions": "ボリュームライセンス、教育割引、その他のお支払い方法、ご予算や商用ライセンスへの変更については、メールでご相談ください。"
   },
   "ko-kr": {
+    "footerLabel": "음반 레이블",
     "title": "라이선스",
     "note": "영구 라이선스",
     "versions": "현재 TayPE {current}를 이용할 수 있습니다. TayPE {next}가 출시되면 같은 라이선스로 이용할 수 있습니다.",
@@ -288,6 +300,7 @@
     "manualConcessions": "대량 라이선스, 교육 할인, 다른 결제 방법, 가격 부담 또는 상업용 라이선스로의 전환에 관해 이메일로 문의해 주세요."
   },
   "zh-cn": {
+    "footerLabel": "唱片厂牌",
     "title": "许可",
     "note": "永久许可",
     "versions": "目前可用的是 TayPE {current}。TayPE {next} 发布后，你可以使用同一许可获取该版本。",
@@ -312,6 +325,7 @@
     "manualConcessions": "如需批量购买许可、申请教育优惠、使用其他付款方式、商量价格或升级到商业许可，请给我们发邮件。"
   },
   "ar": {
+    "footerLabel": "شركة التسجيلات",
     "title": "الترخيص",
     "note": "ترخيص دائم",
     "versions": "يتوفر TayPE ⁦{current}⁩ الآن. ويشمل ترخيصك TayPE ⁦{next}⁩ عند صدوره.",
