@@ -88,8 +88,10 @@ To get a deleted reel back:
 
 To start from a template, choose **From Template...**, pick one and choose **Select Template**. Then choose a name and location. The new reel is separate, so changing it does not change the template. The same commands are in the **File** menu as **Create from Template...** and **Manage Reel > Save Reel as Template...**.
 
+If a newer version of TayPE has upgraded a template, an older version can still use it. TayPE makes the new reel from the template's last compatible checkpoint. If there is none, it uses its own built-in default template. A message tells you which one was used, and the template itself does not change.
+
 ### Starter Reels
 
 TayPE normally opens with a new reel, ready to record. The reel browser lists these reels under **Starter Reels**; in Finder the folder is called **Starters**. If you leave a starter reel untouched, TayPE removes it when you open another reel or quit.
 
-To carry on where you left off instead, turn on **Open last reel on startup** in the reel browser. It is off by default.
+To carry on where you left off instead, turn on **Open last reel on startup** in the reel browser. It is off by default. If that reel needs a newer version of TayPE, the reel browser opens instead.

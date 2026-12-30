@@ -2,14 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://taype.ruminantaudioworks.com/</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://taype.ruminantaudioworks.com/product/</loc>
-        <lastmod>2026-12-16</lastmod>
+        <lastmod>2026-12-30</lastmod>
     </url>
     <url>
         <loc>https://taype.ruminantaudioworks.com/made-in-taype/</loc>
         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/fr-fr/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/de-de/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/es-es/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/it-it/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/nl-nl/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/is-is/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/pl-pl/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/uk-ua/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/el-gr/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/ja-jp/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/ko-kr/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/zh-cn/licensing/</loc>
+    </url>
+    <url>
+        <loc>https://taype.ruminantaudioworks.com/ar/licensing/</loc>
     </url>
 </urlset>

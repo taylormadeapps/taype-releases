@@ -16,6 +16,13 @@ The website takes its displayed version and the matching **Release notes** link
 from the installer URL in `assets/site.js`. The existing release procedure
 updates that URL and the static installer links together.
 
+The pricing cards state the number of major versions included. The
+[Licensing](https://taype.ruminantaudioworks.com/licensing/) page uses
+`release.toml` to distinguish the current release from the next one. Edit `locales/licensing.json` for shared copy. The Era 1
+example is historical and stays fixed. Run `scripts/render_site_locales.py`
+after changing the release or copy, then run it with `--check` to check the
+homepage, product pages, generated strings and licensing pages together.
+
 `product/pluginhub.json` is the shared PluginHub feed. The six stock plug-ins
 take TayPE's version from `release.toml`. Vintage Vocoder FX follows its
 standalone release in `vintage-vocoder/release.json`. LaForge uses its own
@@ -99,9 +106,9 @@ MCP Registry and local server setup instructions: [mcp/README.md](mcp/README.md)
 
 [Check your local price](https://taype.ruminantaudioworks.com/product/#pricing) in EUR or USD. Prices include tax. Your billing country determines the final price at checkout.
 
-Both tiers have identical functionality. All licenses include 2 major versions (Eras) of included updates.
+Both licences are perpetual and include the same features. Each licence covers 2 major versions. Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included. Neither version expires. There is no subscription or annual payment. Later major upgrades are optional and discounted for existing licence holders. See [Licensing](https://taype.ruminantaudioworks.com/licensing/).
 
-**Concessions:** If you really want to use TayPE but can’t afford our prices, drop me a line at [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com). We may be able to sort something out.
+**Concessions:** For bulk licensing, education discounts, other ways to pay or help if the price is out of reach, email [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com). We may be able to sort something out.
 
 ## About
 

@@ -10,6 +10,7 @@
 ## Products
 
 - [TayPE](https://taype.ruminantaudioworks.com/product/): Multitrack tape DAW for macOS. Features, requirements, pricing and download.
+- [TayPE Licensing](https://taype.ruminantaudioworks.com/licensing/): Perpetual licences, included major versions, optional upgrades and maintenance.
 - [Harmonculus](https://taype.ruminantaudioworks.com/harmonculus/): Additive synthesis and resynthesis instrument for macOS, Windows and Linux.
 - [Harmonculus for Akai MPC](https://mpc.ruminantaudioworks.com/harmonculus/): Standalone MPC edition, with compatibility and installation details.
 - [Vintage Vocoder](https://taype.ruminantaudioworks.com/vintage-vocoder/): Desktop vocoder download, installation guide and mode reference.
