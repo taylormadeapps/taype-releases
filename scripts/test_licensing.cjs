@@ -41,6 +41,8 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(origin);
         const landing = page.locator('.session-licensing');
+        const dealHeading = await page.locator('#taype-trustware-heading').innerText();
+        assert.equal(dealHeading, 'Here’s the deal.');
         assert.equal(await landing.locator('strong').innerText(), '2 major versions included');
         assert.ok((await landing.innerText()).includes(copy['en-gb'].entitlement));
         assert.match(await landing.innerText(), /current major version and the next one when it’s released/);
@@ -57,6 +59,26 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
             const product = key === 'en-gb' ? '/product/' : '/' + key + '/';
             const guide = key === 'en-gb' ? '/licensing/' : product + 'licensing/';
             await page.goto(origin + product + '#pricing');
+            const panel = page.locator('#pricing .trustware-notice');
+            const heading = panel.locator('h3#demo-heading');
+            const connector = panel.locator('#demo-connector');
+            assert.ok(await heading.isVisible() && await connector.isVisible(), key);
+            assert.equal(await panel.locator('li').count(), 5);
+            assert.ok(await panel.locator('#demo-trust-1').isVisible(), key);
+            assert.equal(await panel.locator('a, [id^="pricing-"]').count(), 0);
+            assert.ok(!(await panel.innerText()).includes(locale.lead));
+            assert.equal(await page.locator('#pricing').getByText(locale.lead, {exact: true}).count(), 2);
+            assert.ok(await page.locator('.pricing-cards + #pricing-cadence-note').isVisible());
+            if (key === 'en-gb') {
+                assert.equal(await heading.innerText(), "Here's the deal.");
+                assert.equal(await panel.locator('#demo-trust-1').innerText(), 'No subscriptions');
+                assert.equal(await connector.innerText(), 'Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.');
+            } else {
+                for (const item of [heading, panel.locator('#demo-trust-1'), connector]) {
+                    assert.ok((await item.innerText()).trim(), key);
+                    assert.doesNotMatch(await item.innerText(), /Here's the deal|No subscriptions|Try TayPE properly/);
+                }
+            }
             const cards = page.locator('#pricing .price-card');
             assert.deepEqual(await cards.locator('.price-note').allTextContents(), [locale.note, locale.note]);
             assert.deepEqual(await cards.locator('li:first-child').allTextContents(), [locale.lead, locale.lead]);
@@ -67,7 +89,7 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
                 assert.equal(await link.innerText(), locale.title);
             }
             for (const [selector, text] of Object.entries({
-                '#pricing-lead': locale.lead, '#pricing-ownership-note': locale.ownership,
+                '#pricing-ownership-note': locale.ownership,
                 '#pricing-upgrade': locale.upgrade, '#pricing-entitlement': locale.entitlement,
                 '#moonbase-accessibility-note': locale.concessions, '#accessibility-note': locale.manualConcessions,
             })) {
@@ -82,7 +104,7 @@ test('perpetual licence cards link to the matching two-Era guide in every langua
                 await page.evaluate(() => document.fonts.ready);
                 assert.equal(await note.evaluate(el => el.getClientRects().length), 1);
             }
-            await checkWidth(page, '#pricing, .trustware-notice, .pricing-cards, .price-card, .price-accessibility');
+            await checkWidth(page, '#pricing, .trustware-notice, #pricing-cadence-note, .pricing-cards, .price-card, .price-accessibility');
             assert.ok(!/\bEras?\b|one-time purchase|lifetime free updates|support|\d+\.x/i.test(await page.locator('#pricing').innerText()));
             const link = page.locator('#pricing-licensing');
             assert.equal(await link.getAttribute('href'), guide);

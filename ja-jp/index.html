@@ -976,15 +976,14 @@ dialog#screenshot-zoom img {
 
 .trustware-notice h3 {
     color: var(--text);
-    font-size: 1.2rem;
+    font-size: 0.95rem;
     margin-bottom: 0.5rem;
 }
 
 .trustware-notice p {
     color: var(--text-muted);
-    font-size: 0.95rem;
-    text-wrap: balance;
-    max-width: 42rem;
+    font-size: 0.9rem;
+    max-width: 600px;
     margin: 0 auto;
 }
 
@@ -999,7 +998,7 @@ dialog#screenshot-zoom img {
     list-style: none;
     padding: 0;
     margin: 0.25rem auto 0.75rem;
-    max-width: 100%;
+    max-width: 600px;
     color: var(--text-muted);
     font-size: 0.9rem;
     display: flex;
@@ -1011,6 +1010,19 @@ dialog#screenshot-zoom img {
 .trustware-notice ul.trustware-trust-list li::before {
     content: "\2713\00a0";
     color: var(--accent, #f0c96a);
+}
+
+.trustware-notice #demo-connector {
+    margin-top: 0.5rem;
+}
+
+#pricing-cadence-note {
+    margin: 2rem auto 0;
+    max-width: 42rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    text-align: center;
+    text-wrap: balance;
 }
 
 #pricing-licensing {
@@ -1757,18 +1769,16 @@ with a different kind of DAW</p>
         </div>
     </div>
 
-    <div class="trustware-notice" id="pricing-cadence-note">
-        <h3 id="pricing-lead">2 major versions included</h3>
-        <p id="pricing-entitlement">Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included.</p>
-        <a id="pricing-licensing" class="licensing-link" href="/licensing/">Licensing</a>
+    <div class="trustware-notice">
+        <h3 id="demo-heading">Here's the deal.</h3>
         <ul class="trustware-trust-list">
             <li id="demo-trust-5">No DRM</li>
+            <li id="demo-trust-1">No subscriptions</li>
             <li id="demo-trust-2">No online activation</li>
             <li id="demo-trust-3">No phone home</li>
             <li id="demo-trust-4">Nothing locks your sessions</li>
         </ul>
-        <p id="pricing-ownership-note">Your licensed versions never expire. No subscription or annual payment.</p>
-        <p id="pricing-upgrade">Later major upgrades are optional and discounted for existing licence holders.</p>
+        <p id="demo-connector">Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.</p>
     </div>
 
     <div class="checkout-currencies" role="radiogroup" aria-label="Payment currency" dir="ltr" hidden>
@@ -1823,6 +1833,13 @@ with a different kind of DAW</p>
             </div>
             <p class="try-first-note"><a id="price-commercial-try-first" href="#download">Be sure to download and try before you buy.</a></p>
         </div>
+    </div>
+
+    <div id="pricing-cadence-note">
+        <p id="pricing-entitlement">Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included.</p>
+        <p id="pricing-ownership-note">Your licensed versions never expire. No subscription or annual payment.</p>
+        <p id="pricing-upgrade">Later major upgrades are optional and discounted for existing licence holders.</p>
+        <a id="pricing-licensing" class="licensing-link" href="/licensing/">Licensing</a>
     </div>
 
     <div class="price-accessibility">
@@ -1987,7 +2004,7 @@ with a different kind of DAW</p>
     </picture>
 </dialog>
 
-<script src="/assets/site.js?v=152232f0"></script>
+<script src="/assets/site.js?v=8ba44ec9"></script>
 <script src="/assets/session-screenshots.js" defer></script>
 
 </body>
