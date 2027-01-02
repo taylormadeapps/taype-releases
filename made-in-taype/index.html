@@ -8,7 +8,7 @@
 <script defer src="/assets/youtube-embed.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Made in Taype - Works made in TayPE</title>
-<meta name="description" content="Works made in TayPE, including Wudeva by The Rugged and Shanti by FAAFOE.">
+<meta name="description" content="Works made in TayPE include Chanson Bleue and Shanti by FAAFOE and Wudeva by The Rugged.">
 <meta property="og:title" content="Made in Taype">
 <meta property="og:description" content="Works made in TayPE.">
 <meta property="og:url" content="https://taype.ruminantaudioworks.com/made-in-taype/">
@@ -171,6 +171,25 @@ h1 {
     border: 1px solid var(--border);
 }
 
+.bandcamp-player {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.bandcamp-player > * {
+    grid-area: 1 / 1;
+}
+
+.bandcamp-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 4px;
+}
+
 .record h2 {
     color: var(--text);
     font-size: 1.6rem;
@@ -199,6 +218,10 @@ h1 {
 
 .record-actions a {
     font-weight: 700;
+}
+
+.bandcamp-player + div .record-actions a {
+    text-wrap: balance;
 }
 
 .record-video-link {
@@ -329,6 +352,7 @@ footer {
         overflow-wrap: break-word;
     }
 
+    .record-header .bandcamp-player,
     .record-header picture,
     .record-header img {
         max-width: 220px;
@@ -395,18 +419,48 @@ footer {
         <p class="record-video-link"><a href="https://www.youtube.com/watch?v=xz0eMapY_00" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></p>
     </article>
 
+    <article class="record" id="chanson-bleue" aria-labelledby="chanson-bleue-title">
+        <div class="record-header">
+            <div class="bandcamp-player" data-embed-player>
+                <picture>
+                    <source type="image/webp" srcset="/assets/img/made-in-taype/chanson-bleue-320.webp 320w, /assets/img/made-in-taype/chanson-bleue-640.webp 640w" sizes="(max-width: 720px) 220px, 280px">
+                    <img src="/assets/img/made-in-taype/chanson-bleue-640.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+                <button class="youtube-load" type="button" aria-describedby="chanson-bleue-notice" data-embed-load data-player-copy="load-bandcamp" hidden></button>
+                <template>
+                    <iframe src="https://bandcamp.com/EmbeddedPlayer/track=621590038/size=large/bgcol=333333/linkcol=f0c96a/tracklist=false/artwork=only/transparent=true/" title="Chanson Bleue · FAAFOE · Bandcamp" referrerpolicy="no-referrer"></iframe>
+                </template>
+            </div>
+            <div>
+                <h2 id="chanson-bleue-title">Chanson Bleue</h2>
+                <p class="record-artist">FAAFOE</p>
+                <div class="record-actions">
+                    <a href="https://label.ruminantaudioworks.com/" target="_blank" rel="noopener"><span data-player-copy="label-link">Released on the RAW imprint</span>&nbsp;&rarr;</a>
+                </div>
+                <p id="chanson-bleue-notice" class="youtube-notice" data-player-copy="bandcamp-notice"></p>
+            </div>
+        </div>
+    </article>
+
     <article class="record" id="shanti" aria-labelledby="shanti-title">
         <div class="record-header">
-            <picture>
-                <source type="image/webp" srcset="/assets/img/made-in-taype/shanti-320.webp 320w, /assets/img/made-in-taype/shanti-640.webp 640w" sizes="(max-width: 720px) 220px, 280px">
-                <img src="/assets/img/made-in-taype/shanti-640.jpg" alt="Cover artwork for Shanti by FAAFOE" width="640" height="640" loading="lazy" decoding="async">
-            </picture>
+            <div class="bandcamp-player" data-embed-player>
+                <picture>
+                    <source type="image/webp" srcset="/assets/img/made-in-taype/shanti-320.webp 320w, /assets/img/made-in-taype/shanti-640.webp 640w" sizes="(max-width: 720px) 220px, 280px">
+                    <img src="/assets/img/made-in-taype/shanti-640.jpg" alt="Cover artwork for Shanti by FAAFOE" width="640" height="640" loading="lazy" decoding="async">
+                </picture>
+                <button class="youtube-load" type="button" aria-describedby="shanti-notice" data-embed-load data-player-copy="load-bandcamp" hidden></button>
+                <template>
+                    <iframe src="https://bandcamp.com/EmbeddedPlayer/track=1271501180/size=large/bgcol=333333/linkcol=f0c96a/tracklist=false/artwork=only/transparent=true/" title="Shanti · FAAFOE · Bandcamp" referrerpolicy="no-referrer"></iframe>
+                </template>
+            </div>
             <div>
                 <h2 id="shanti-title">Shanti</h2>
                 <p class="record-artist">FAAFOE</p>
                 <div class="record-actions">
-                    <a href="https://faafoe.bandcamp.com/track/shanti" target="_blank" rel="noopener">Bandcamp &rarr;</a>
+                    <a href="https://label.ruminantaudioworks.com/" target="_blank" rel="noopener"><span data-player-copy="label-link">Released on the RAW imprint</span>&nbsp;&rarr;</a>
                 </div>
+                <p id="shanti-notice" class="youtube-notice" data-player-copy="bandcamp-notice"></p>
             </div>
         </div>
     </article>
@@ -424,6 +478,7 @@ footer {
     </div>
     <div class="footer-links">
         <a href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank" rel="noopener">Docs</a>
+        <a id="footer-label" href="https://label.ruminantaudioworks.com/" target="_blank" rel="noopener noreferrer">The Label</a>
         <a href="/site-data/#affiliate-tracking" target="_blank" rel="noopener noreferrer">Affiliates</a>
         <a href="/terms/">T&amp;Cs</a>
         <a href="/privacy/">Privacy</a>

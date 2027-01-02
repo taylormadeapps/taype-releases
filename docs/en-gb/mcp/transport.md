@@ -20,21 +20,44 @@ timeline anchors. It is not a transport limit and may be less than `position`.
 
 ### `print_mix`
 
-Render the current mix to an audio file. The call with `enabled: false` that
-stops the print answers once the print's files are closed and playback has
-stopped. It reports a print that failed as an error, including one stopped
-before any audio reached its file, which is deleted. Otherwise it returns
-`stopped_plugins_passed_through`: one `{track, plugin}` entry for each plug-in
-stopped until reload whose input the print passed through in its place, or an
-empty list. By then the print's report is saved beside its file, as for a print
-from the menu, even when the print failed, and Finder shows what it wrote, but
-no window opens in TayPE. If the report could not be saved, the answer's
-`warning` says so. If you quit TayPE during an MCP print, the print ends as
-cancelled, and its report says so.
+Print the current reel to audio files. Call it with `enabled: true` to start.
 
-A start that cannot begin is answered as an error, in English, saying why: the
-print folder could not be created, Playback could not start, or the print pass
-could not start. Nothing is printed, and the Session Log gives the reason.
+- `range`: `mix` prints the whole mix and is the default. `loop` prints the
+  loop. `marker_ranges` prints one file for each marker range.
+- `render_mode`: `live` plays the reel in real time and is the default.
+  `offline` renders it without playback.
+- `format`: a list of `wav`, `flac`, `aac` and `mp3`. The default is `wav`.
+- `destination`: an existing folder to print into, for this print only.
+
+The answer comes back as soon as the print starts. The print ends by itself:
+call `get_state` until `printing` is `false`, then call `print_mix` with
+`enabled: false` to read the result. It gives the `status` (`completed`,
+`completed_with_issues` or `cancelled`), the finished `files` and the print's
+`report`. It also returns `stopped_plugins_passed_through`: one
+`{track, plugin}` entry for each plug-in stopped until reload whose input the
+print passed through in its place, or an empty list. A failed print is reported
+as an error that names its report. If the report could not be saved, the
+answer's `warning` says so.
+
+Call `enabled: false` during a print to stop it. The call answers once the
+print has ended. A live mix or loop keeps what it printed up to that point. An
+offline print, or marker ranges, is cancelled and keeps the files it finished.
+A live mix or loop stopped before any audio reached its file is reported as an
+error, and that file is deleted.
+
+`print_mix` does not stop an offline print you started from the File menu. The
+call is refused and the print goes on. Use `stop` to cancel it.
+
+Finder shows what the print wrote, but no window opens in TayPE, and the folder
+chosen in the export window stays as it was. If you quit TayPE during an MCP
+print, the print ends as cancelled, and its report says so.
+
+If the print cannot start, the answer is an error saying why. Nothing is
+printed, and the last print's result can still be read. If marker ranges start
+but none can be printed, `enabled: false` gives the error. An offline print
+cannot send audio to outboard gear, so it is refused while a Hardware Insert is
+on: print live, or turn the insert off. Stems, JD's Law and Seldon's Law are
+printed from the File menu.
 
 ### `seek`
 

@@ -40,6 +40,9 @@ The Vintage Vocoder, Harmonculus and Ruminant Audio Works pages share a
 **Community & Support** section with links to the newsletter, Instagram,
 YouTube, Reddit and Discord. Choose **Newsletter** to open the Ruminant Audio
 Works signup form on the same page. Close it to return to the links.
+Choose **The Label** in the footer to explore the
+[Ruminant Audio Works artists](https://label.ruminantaudioworks.com/) in a new tab.
+
 Use **Get in Touch** for bugs, questions or
 suggestions. For Vintage Vocoder queries, choose **Vintage Vocoder** in the
 required **Product** dropdown. Website links start at **N/A**. Email is

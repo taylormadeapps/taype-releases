@@ -1,18 +1,21 @@
 (() => {
-    const videoCopy = {
+    const playerCopy = {
         "en-GB": {
+            "load-bandcamp": "Load player",
+            "bandcamp-notice": "Loading the player connects to Bandcamp, which may use cookies or browser storage.",
+            "label-link": "Released on the RAW imprint",
             "load-video": "Load video",
             "video-notice": "Loading the video connects to YouTube. Google may use cookies and browser storage when you use the player.",
         },
     };
 
-    const copy = videoCopy[document.documentElement.lang] || videoCopy["en-GB"];
-    document.querySelectorAll("[data-youtube-copy]").forEach((node) => {
-        node.textContent = copy[node.dataset.youtubeCopy];
+    const copy = playerCopy[document.documentElement.lang] || playerCopy["en-GB"];
+    document.querySelectorAll("[data-player-copy], [data-youtube-copy]").forEach((node) => {
+        node.textContent = copy[node.dataset.playerCopy || node.dataset.youtubeCopy];
     });
 
-    document.querySelectorAll("[data-youtube-player]").forEach((player) => {
-        const button = player.querySelector("[data-youtube-load]");
+    document.querySelectorAll("[data-embed-player], [data-youtube-player]").forEach((player) => {
+        const button = player.querySelector("[data-embed-load], [data-youtube-load]");
         const embed = player.querySelector("template");
         if (!button || !embed) return;
 

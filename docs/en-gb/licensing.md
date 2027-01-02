@@ -1,6 +1,8 @@
 # Licensing
 
-TayPE uses a trustware licence model. Try TayPE properly. If it becomes part of how you make music, buy a perpetual licence. That keeps TayPE breaking new ground, and bugs squashed.
+Both Personal and Commercial are perpetual licences. Each covers 2 major versions of TayPE. Your licence covers the current major version and the next one when it’s released. All updates to both major versions are included. Neither version expires. There’s no subscription or annual payment.
+
+Later major upgrades are optional. Existing licence holders get a discount. See [Licensing](https://taype.ruminantaudioworks.com/licensing/) for details of both versions and how updates work.
 
 ## Licence tiers
 
@@ -14,7 +16,7 @@ changing the price.
 - **Personal — €75:** non-commercial use, including non-monetised publishing.
 - **Commercial — €150:** commercial publishing, monetised releases (including your own music), paid client work, work-for-hire, paid production services, and use on behalf of studios, businesses, labels and organisations.
 
-Both tiers include the full application with identical functionality and updates for the current major version (Era) and the next. The difference is the permitted use. If your use becomes commercial, obtain a Commercial licence before continuing that use. Both tiers also include unrestricted use of TayPE's stock plug-ins in other DAWs.
+Both tiers include the full application with identical functionality. The difference is the permitted use. If your use becomes commercial, obtain a Commercial licence before continuing that use. Both tiers also include unrestricted use of TayPE's stock plug-ins in other DAWs.
 
 Use TayPE alongside your existing DAW, or make the whole record here. See the [licence agreement](https://taype.ruminantaudioworks.com/terms/) for the full terms.
 
@@ -37,7 +39,7 @@ Personal file before replacing it. Reopen TayPE and check that
 
 ## Concessions
 
-If you really want to use TayPE but can’t afford our prices, or you’d like to discuss another way to pay, drop me a line at [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com). We may be able to sort something out.
+For bulk licensing, education discounts, other ways to pay or help with the price, email us at [concessions@ruminantaudioworks.com](mailto:concessions@ruminantaudioworks.com).
 
 ## Trustware Demo
 

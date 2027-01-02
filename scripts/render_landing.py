@@ -4,15 +4,21 @@
 import argparse
 import html
 import json
+from typing import Optional
 
 from render_community import ROOT, TOKEN
+from render_licensing import catalogue as licensing_catalogue
 
 
-SECTIONS = ("new-tricks", "safety", "actions", "account")
+SECTIONS = ("new-tricks", "safety", "licensing", "actions", "account")
 
 
-def render(source: str) -> str:
+def render(source: str, *, licence: Optional[dict] = None) -> str:
     catalogue = json.loads((ROOT / "locales/landing.en-GB.json").read_text(encoding="utf-8"))
+    if licence is None:
+        licence = licensing_catalogue()["en-gb"]
+    for key in ("lead", "entitlement", "upgrade", "details"):
+        catalogue[f"licensing.{key}"] = licence[key]
     templates = {
         section: (ROOT / f"templates/landing-{section}.html").read_text(encoding="utf-8")
         for section in SECTIONS
