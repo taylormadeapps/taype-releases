@@ -96,6 +96,19 @@ accounts for the stretcher's latency separately from instrument and insert
 latency, so the repeat head, hosted plug-in transport, and visible playhead stay
 on the same musical position.
 
+## Prints and Bounces
+
+An offline print plays at your varispeed setting, with the pitch preserved. At
+`0.5x`, a three-minute song prints as six minutes. A print keeps the speed it
+started with: if you change varispeed while it runs, the change takes effect
+when the print ends. JD's Law, Seldon's Law and named-marker prints run several
+passes, and each pass uses the speed set when it starts. Leave varispeed alone
+until such a print has finished.
+
+Bouncing clips or tracks to a stem and flattening a comp always render at
+`1.0x`, because the new clip plays at your varispeed setting like every other
+clip. Your setting stays as it is.
+
 ## What Varispeed Is For
 
 Use varispeed to rehearse hard sections slower, check feel faster, or capture a pass against a slower playback without changing the reel's project tempo.
